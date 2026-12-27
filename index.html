@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>光聖 (6442.TW) AI 戰情室 v2.0｜極簡高效旗艦版</title>
+  <meta name="color-scheme" content="dark light" />
+  <meta name="description" content="光聖 (6442.TW) AI 戰情室：隔日每分鐘走勢、籌碼K、三大法人日/週/月、估值河流與回測儀表板" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0f172a;
+      --foreground: #f1f5f9;
+      --card: #1e293b;
+      --card-border: #334155;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #334155;
+      --secondary-foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --link: #60a5fa;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    :root.light {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --muted-foreground: #475569;
+      --link: #2563eb;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    canvas { touch-action: pan-y; }
+    .tab-btn.active, .sub-btn.active, .filter-pill.active, .mode-btn.active,
+    .chip-pill.active, .chip-tf-btn.active, .peer-pill.active, .scen-btn.active,
+    .calc-mode.active, .tbl-view-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    canvas { display: block; width: 100%; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- ==================== STICKY COMPACT QUOTE HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2 space-y-2">
+      <!-- Top Single Compact Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-1.5">
+            <span class="text-base sm:text-lg font-bold tracking-tight">光聖</span>
+            <span class="px-1.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">6442</span>
+          </div>
+          <div class="flex items-baseline gap-1.5 font-mono tabular">
+            <span class="text-lg sm:text-xl font-bold" style="color:#ef4444;">893.00</span>
+            <span class="text-xs font-bold" style="color:#ef4444;">▲+0.45%</span>
+          </div>
+          <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-xs font-semibold border border-[var(--warning)] text-[var(--warning)]">🔴→🟡 短線觀察</span>
+          <span class="hidden md:inline-block text-xs text-[var(--muted-foreground)] font-mono">12/28預估 <strong style="color:#ef4444;">914(+2.35%)</strong>｜PE <strong style="color:#10b981;">18.2x</strong>｜當沖 <strong style="color:#ef4444;">70.4%</strong></span>
+        </div>
+
+        <div class="flex items-center gap-1.5 text-xs">
+          <!-- Standalone Web Theme Toggle -->
+          <button id="theme-toggle-btn" title="切換淺色／深色模式" class="px-2 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--primary)] transition">
+            ☀️
+          </button>
+
+          <!-- Floating Risk Calculator Trigger -->
+          <button id="open-calc-btn" class="px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-90 transition">
+            🧮 風控計算機
+          </button>
+
+          <!-- Compact Portal Dropdown -->
+          <div class="relative">
+            <button id="portal-menu-btn" class="px-2.5 py-1.5 rounded-lg font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[var(--primary)] transition">
+              🔗 看盤捷徑 ▾
+            </button>
+            <div id="portal-menu" class="hidden absolute right-0 mt-1.5 w-48 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg p-1.5 space-y-0.5 z-40 text-xs">
+              <a href="https://tw.stock.yahoo.com/quote/6442.TW" target="_blank" rel="noopener noreferrer" class="block px-2.5 py-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--link)]">Yahoo 即時走勢 ↗</a>
+              <a href="https://tw.stock.yahoo.com/quote/6442.TW/technical-analysis" target="_blank" rel="noopener noreferrer" class="block px-2.5 py-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--link)]">Yahoo 技術分析 ↗</a>
+              <a href="https://www.fugle.tw/ai/6442" target="_blank" rel="noopener noreferrer" class="block px-2.5 py-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--link)]">富果 Fugle 總覽 ↗</a>
+              <a href="https://goodinfo.tw/tw/ShowBuySaleChart.asp?STOCK_ID=6442" target="_blank" rel="noopener noreferrer" class="block px-2.5 py-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--link)]">Goodinfo 三大法人 ↗</a>
+              <a href="https://goodinfo.tw/tw/ShowMarginChart.asp?STOCK_ID=6442" target="_blank" rel="noopener noreferrer" class="block px-2.5 py-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--link)]">Goodinfo 融資融券 ↗</a>
+              <a href="https://www.wantgoo.com/stock/6442/technical-chart" target="_blank" rel="noopener noreferrer" class="block px-2.5 py-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--link)]">玩股網技術面 ↗</a>
+              <a href="https://www.cmoney.tw/forum/stock/6442" target="_blank" rel="noopener noreferrer" class="block px-2.5 py-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--link)]">CMoney 籌碼K線 ↗</a>
+              <a href="https://www.twse.com.tw/zh/trading/sbl/t13sa710.html" target="_blank" rel="noopener noreferrer" class="block px-2.5 py-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--link)]">證交所借券資訊 ↗</a>
+              <a href="https://www.tdcc.com.tw/portal/zh/smWeb/qryStock" target="_blank" rel="noopener noreferrer" class="block px-2.5 py-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--link)]">集保千張大戶 ↗</a>
+              <a href="https://mops.twse.com.tw/mops/web/t05sr01_1" target="_blank" rel="noopener noreferrer" class="block px-2.5 py-1.5 rounded-lg hover:bg-[var(--background)] text-[var(--link)]">公開資訊觀測站 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Golden Tabs Bar -->
+      <nav class="flex gap-1.5 overflow-x-auto whitespace-nowrap" role="tablist">
+        <button class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] cursor-pointer transition" data-tab="warroom">
+          🎯 今日戰情（分鐘走勢＆整週）
+        </button>
+        <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] cursor-pointer transition" data-tab="chipk">
+          📈 K線・籌碼・同業（一體化）
+        </button>
+        <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] cursor-pointer transition" data-tab="intel">
+          📰 新聞・估值基本面
+        </button>
+        <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] cursor-pointer transition" data-tab="lab">
+          🧪 模型回測實驗室
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- ==================== TAB 1: 今日戰情（開盤 60 秒決策室） ==================== -->
+    <section id="tab-warroom" class="tab-panel space-y-4">
+
+      <!-- Top Row: 3 Anti-Bias Warning Checklist + 7-Factor Compact Score Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs">
+        <!-- 3-Item Devil's Advocate Checklist -->
+        <div id="checklist-card" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-sm">🛡️ 12/28 開盤看錯反面預警檢核（觸發即嚴守防守）</span>
+            <span id="checklist-status" class="px-2 py-0.5 rounded-full font-semibold bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)]">0/3 觸發・正常觀察</span>
+          </div>
+          <div class="space-y-1.5">
+            <label class="flex items-start gap-2 p-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] cursor-pointer">
+              <input type="checkbox" class="warn-chk mt-0.5 accent-[var(--error)]" />
+              <span><strong>量能不足警訊：</strong>09:15 前預估全天量 &lt; 1,800 張（撤銷 GDR 利多無量追價，易開高走低）。</span>
+            </label>
+            <label class="flex items-start gap-2 p-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] cursor-pointer">
+              <input type="checkbox" class="warn-chk mt-0.5 accent-[var(--error)]" />
+              <span><strong>結構翻弱警訊：</strong>跌破開盤價且盤中均價 VWAP 下彎（70.36% 當沖多單套牢反殺）。</span>
+            </label>
+            <label class="flex items-start gap-2 p-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] cursor-pointer">
+              <input type="checkbox" class="warn-chk mt-0.5 accent-[var(--error)]" />
+              <span><strong>防守破位鐵律：</strong>有效跌破 880 元（放棄短多，嚴禁攤平，下方防守退守 862 前低）。</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 7-Factor Executive Summary + Collapsible Radar -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="font-bold text-sm">🧭 7 因子綜合戰情評分</div>
+              <div class="text-[var(--muted-foreground)]">12/24 基準：利多催化 vs 高當沖／政經阻力</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-mono font-bold text-sm" style="background:rgba(239,68,68,0.14); color:#ef4444;">62 / 100</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 font-mono">
+            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F1 重訊(撤GDR)</span><strong style="color:#ef4444;">92</strong></div>
+            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F6 PE估值(18x)</span><strong style="color:#ef4444;">85</strong></div>
+            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F2 法人/借券</span><strong style="color:#f59e0b;">54</strong></div>
+            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F3 美股/同業</span><strong style="color:#f59e0b;">52</strong></div>
+            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F4 均線反壓</span><strong style="color:#10b981;">44</strong></div>
+            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F7 政經/匯率</span><strong style="color:#10b981;">42</strong></div>
+            <div class="col-span-2 px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F5 當沖熱度 (70.36% 過熱警戒)</span><strong style="color:#10b981;">38</strong></div>
+          </div>
+          <details class="pt-1">
+            <summary class="cursor-pointer font-semibold text-[var(--link)] hover:underline">📐 展開 7 因子多空雷達圖 ▾</summary>
+            <div class="pt-2"><canvas id="radar-canvas" height="215"></canvas></div>
+          </details>
+        </div>
+      </div>
+
+      <!-- HERO: 12/28 271-Minute Intraday Prediction -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">⏱️ 隔日（2026/12/28 週一）全天 09:00–13:30 每分鐘盤勢走向預測</h2>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button class="quick-to-calc px-2.5 py-1 rounded-md border border-[var(--primary)] text-[var(--link)] font-semibold cursor-pointer hover:bg-[var(--background)]" data-entry="900" data-stop="880" data-target="936">🧮 帶入 12/28 基準點位試算</button>
+            <details class="relative inline-block">
+              <summary class="cursor-pointer px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-semibold text-[var(--link)]">📖 詳細說明＆超連結 ▾</summary>
+              <div class="mt-1.5 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg space-y-1.5 text-xs max-w-md sm:absolute sm:right-0 sm:w-96 z-20">
+                <div class="font-bold">每分鐘走勢圖讀法（共 271 分鐘）</div>
+                <p class="text-[var(--muted-foreground)]">紅底區為高於昨收平盤（893）之上漲區、綠底區為下跌區；橘實線為盤中成交均價（VWAP），為台股當沖多空生命線；13:25–13:30 為尾盤 5 分鐘集合競價撮合。</p>
+                <div class="flex flex-wrap gap-2 pt-1 border-t border-[var(--card-border)]">
+                  <a href="https://tw.stock.yahoo.com/quote/6442.TW" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">Yahoo 6442 即時走勢 ↗</a>
+                  <a href="https://www.cmoney.tw/learn/course/technicalanalysisfast/topic/148" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">VWAP 當沖均價教學 ↗</a>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Scenario Switcher + Compact Single-Line Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap gap-1.5" id="scen-switcher">
+            <button class="scen-btn active px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-scen="base">🎯 基準 (55%｜收914)</button>
+            <button class="scen-btn px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-scen="bull">🚀 軋空 (20%｜收952)</button>
+            <button class="scen-btn px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-scen="bear">⚠️ 洗盤 (25%｜收874)</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[var(--muted-foreground)]">
+            <span><span class="w-2.5 h-2.5 inline-block mr-1" style="background:rgba(239,68,68,0.35);border:1px solid #ef4444;"></span>漲區</span>
+            <span><span class="w-2.5 h-2.5 inline-block mr-1" style="background:rgba(16,185,129,0.35);border:1px solid #10b981;"></span>跌區</span>
+            <span style="color:#f59e0b;" class="font-semibold">━━ VWAP</span>
+            <span style="color:#a855f7;" class="font-semibold">┄┄ 5MA(944)</span>
+          </div>
+        </div>
+
+        <!-- Live Minute Readout + Time Slider -->
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+          <div id="min-readout" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono tabular"></div>
+          <div class="flex items-center gap-2.5 text-xs"><span class="font-mono text-[var(--muted-foreground)]">09:00</span><input id="min-slider" type="range" min="0" max="270" value="22" class="w-full accent-[var(--primary)] cursor-pointer" /><span class="font-mono text-[var(--muted-foreground)]">13:30</span></div>
+        </div>
+
+        <div class="w-full overflow-x-auto"><div class="min-w-[580px] space-y-1"><canvas id="intraday-price-canvas" height="225"></canvas><canvas id="intraday-vol-canvas" height="75"></canvas></div></div>
+
+        <details class="text-xs">
+          <summary class="cursor-pointer font-bold py-1 text-[var(--link)] hover:underline">📋 展開每 15 分鐘關鍵時段戰術表（09:00–13:30） ▾</summary>
+          <div class="overflow-x-auto mt-2"><table class="w-full text-xs text-right border-collapse font-mono tabular"><thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5 pr-2 text-left">時間</th><th class="py-1.5 px-1.5">預估價</th><th class="py-1.5 px-1.5">漲跌%</th><th class="py-1.5 px-1.5">VWAP</th><th class="py-1.5 px-1.5">15分量</th><th class="py-1.5 pl-2 text-left">盤勢判讀</th></tr></thead><tbody id="intraday-table-body" class="divide-y divide-[var(--card-border)]"></tbody></table></div>
+        </details>
+      </div>
+
+      <!-- Full Week Path + 4-Week Outlook -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">🗓️ 一整週逐日走勢推演（12/28–01/04）＆ 未來 4 週趨勢</h2>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="text-[var(--muted-foreground)]"><strong style="color:#ef4444;">● 實收</strong>｜<strong style="color:#3b82f6;">┄┄ 預估收盤</strong>｜淺藍帶＝震幅</span>
+            <details class="relative inline-block">
+              <summary class="cursor-pointer px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--link)] font-semibold">📖 央行＆政策連結 ▾</summary>
+              <div class="mt-1.5 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg space-y-1 text-xs sm:absolute sm:right-0 sm:w-56 z-20">
+                <a href="https://www.cbc.gov.tw/" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">中央銀行匯率統計 ↗</a>
+                <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">美國 Fed FOMC 會議 ↗</a>
+                <a href="https://www.boj.or.jp/en/mopo/index.htm" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">日本央行 BOJ 政策 ↗</a>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="w-full overflow-x-auto"><div class="min-w-[560px]"><canvas id="weekly-canvas" height="185"></canvas></div></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs" id="weekly-cards"></div>
+        <!-- 4-Week Compact Strip -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-2.5 pt-2 border-t border-[var(--border)] text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-bold text-[var(--warning)]">第 1 週 (12/28–31)｜🔴→🟡 築底週 (872–955)</div><p class="text-[var(--muted-foreground)] mt-1">GDR 撤銷借券回補對抗投信年底結帳尾聲與台幣破 33 匯出，溫和打底。</p></div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-bold" style="color:#ef4444;">第 2 週 (01/04–08)｜🟡→🟢 營收決戰月線 (915–1,020)</div><p class="text-[var(--muted-foreground)] mt-1">1/10 前 12 月營收 MoM 若翻正，有望複製 8 月估值修復，站穩 983 轉月持！</p></div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-bold" style="color:#3b82f6;">第 3–4 週 (01/11–29)｜財報 vs FOMC (940–1,120)</div><p class="text-[var(--muted-foreground)] mt-1">美系 CSP 資本支出對決 1 月底 FOMC、BOJ 1.5% 與美中出口法案細節。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: K線・籌碼・同業（真正的籌碼K線一體化） ==================== -->
+    <section id="tab-chipk" class="tab-panel hidden space-y-4">
+      <!-- Integrated Chip-K Card: K-Line + Event Bubbles + Volume Profile + 8-in-1 Aligned Subchart -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold text-sm">📈 籌碼K線一體化（日K＋事件氣泡＋右側分價量＋8合1對齊副圖）</span>
+            <label class="inline-flex items-center gap-1 cursor-pointer px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><input type="checkbox" id="chk-ma5" checked /><span style="color:#3b82f6;" class="font-mono font-bold">MA5</span></label>
+            <label class="inline-flex items-center gap-1 cursor-pointer px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><input type="checkbox" id="chk-ma10" checked /><span style="color:#f59e0b;" class="font-mono font-bold">MA10</span></label>
+            <label class="inline-flex items-center gap-1 cursor-pointer px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><input type="checkbox" id="chk-vp" checked /><span style="color:#a855f7;" class="font-bold">分價量</span></label>
+            <label class="inline-flex items-center gap-1 cursor-pointer px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><input type="checkbox" id="chk-ev" checked /><span style="color:#ef4444;" class="font-bold">事件氣泡</span></label>
+          </div>
+          <details class="relative inline-block text-xs">
+            <summary class="cursor-pointer px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--link)] font-semibold">📖 圖例詳解＆連結 ▾</summary>
+            <div class="mt-1.5 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg space-y-1.5 text-xs sm:absolute sm:right-0 sm:w-80 z-20">
+              <div class="font-bold">籌碼K線與分價量表說明</div>
+              <p class="text-[var(--muted-foreground)]">紅K(收≥開)／綠K(收&lt;開)；右側紫條為現價上方套牢壓力牆、藍條為支撐區、橘條為最大量 POC；下方副圖可直接切換「外資／投信／融資／借券」與 K 線精準日期對齊！</p>
+              <div class="flex flex-wrap gap-2 pt-1 border-t border-[var(--card-border)]">
+                <a href="https://tw.stock.yahoo.com/quote/6442.TW/technical-analysis" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">Yahoo 技術 ↗</a>
+                <a href="https://www.cmoney.tw/learn/course/technicalanalysisfast/topic/113" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">KD 教學 ↗</a>
+                <a href="https://www.cmoney.tw/learn/course/technicalanalysisfast/topic/114" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">RSI/MACD 教學 ↗</a>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Single-Line Legend + 8-in-1 Subchart Switcher (Technical + Direct Chips Alignment!) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap gap-1" id="subchart-switcher">
+            <button class="sub-btn active px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer font-semibold" data-sub="vol">成交量</button>
+            <button class="sub-btn px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer font-semibold" data-sub="t">投信 ⚠️</button>
+            <button class="sub-btn px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer font-semibold" data-sub="f">外資</button>
+            <button class="sub-btn px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer font-semibold" data-sub="mc">融資</button>
+            <button class="sub-btn px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer font-semibold" data-sub="sbl">借券賣</button>
+            <button class="sub-btn px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer font-semibold" data-sub="kd">KD</button>
+            <button class="sub-btn px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer font-semibold" data-sub="rsi">RSI</button>
+            <button class="sub-btn px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer font-semibold" data-sub="macd">MACD</button>
+          </div>
+          <div id="subchart-legend" class="text-[var(--muted-foreground)]"></div>
+        </div>
+
+        <!-- Event Quick Jump Strip -->
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[var(--muted-foreground)] font-semibold">📍 事件：</span>
+          <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="2">12/03 漲停1200</button>
+          <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="6">12/09 Fed+1碼</button>
+          <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="7">12/10 投信-470</button>
+          <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="11">12/16 744 V轉</button>
+          <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="13">12/18 BOJ 1.5%</button>
+          <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="16">12/23 出口法案</button>
+          <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="17">12/24 撤銷GDR</button>
+        </div>
+
+        <div id="ohlc-readout" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono tabular px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"></div>
+        <div class="w-full overflow-x-auto"><div class="min-w-[620px] space-y-1"><canvas id="kline-canvas" height="285"></canvas><canvas id="sub-canvas" height="120"></canvas></div></div>
+      </div>
+
+      <!-- Unified Chips Explorer (Daily / Weekly / Monthly) + Consolidated Single 18-Day Super Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm font-bold">📊 籌碼多尺度彙總（日／週／月）＆ 綜合明細表</h2>
+            <div class="flex gap-1 text-xs" id="chip-tf-switcher">
+              <button class="chip-tf-btn active px-2.5 py-1 rounded-md border border-[var(--border)] font-bold cursor-pointer" data-tf="daily">每日</button>
+              <button class="chip-tf-btn px-2.5 py-1 rounded-md border border-[var(--border)] font-bold cursor-pointer" data-tf="weekly">每週</button>
+              <button class="chip-tf-btn px-2.5 py-1 rounded-md border border-[var(--border)] font-bold cursor-pointer" data-tf="monthly">每月/年度</button>
+            </div>
+          </div>
+          <div class="flex gap-1 text-xs" id="chip-selector">
+            <button class="chip-pill active px-2 py-1 rounded border border-[var(--border)] cursor-pointer" data-chip="instSum">三大合計</button>
+            <button class="chip-pill px-2 py-1 rounded border border-[var(--border)] cursor-pointer" data-chip="f">外資</button>
+            <button class="chip-pill px-2 py-1 rounded border border-[var(--border)] cursor-pointer" data-chip="t">投信</button>
+            <button class="chip-pill px-2 py-1 rounded border border-[var(--border)] cursor-pointer" data-chip="dl">自營</button>
+            <button class="chip-pill px-2 py-1 rounded border border-[var(--border)] cursor-pointer" data-chip="mc">融資</button>
+            <button class="chip-pill px-2 py-1 rounded border border-[var(--border)] cursor-pointer" data-chip="sbl">借券賣</button>
+          </div>
+        </div>
+        <div id="chip-readout" class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono tabular px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"></div>
+        <div class="w-full overflow-x-auto"><div class="min-w-[540px]"><canvas id="chip-canvas" height="170"></canvas></div></div>
+
+        <!-- Consolidated Super Table (Replaces Duplicate Daily Price & Chip Tables!) -->
+        <div class="pt-2 border-t border-[var(--border)] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5" id="tbl-view-switcher">
+              <span class="font-bold">整合明細視圖：</span>
+              <button class="tbl-view-btn active px-2 py-0.5 rounded border border-[var(--border)] cursor-pointer" data-view="all">全部精簡</button>
+              <button class="tbl-view-btn px-2 py-0.5 rounded border border-[var(--border)] cursor-pointer" data-view="price">價量與技術</button>
+              <button class="tbl-view-btn px-2 py-0.5 rounded border border-[var(--border)] cursor-pointer" data-view="chips">法人與借券</button>
+            </div>
+            <a href="https://goodinfo.tw/tw/ShowBuySaleChart.asp?STOCK_ID=6442" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">Goodinfo 完整匯出 ↗</a>
+          </div>
+          <div class="overflow-x-auto"><table class="w-full text-xs text-right border-collapse font-mono tabular"><thead id="super-table-head"></thead><tbody id="super-table-body" class="divide-y divide-[var(--card-border)]"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- Peer 5-Day Comparison + US Leaders -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">🌐 台股光通訊同業 5 日並排 ＆ 美股供應鏈直達</h2>
+          <div class="flex flex-wrap gap-1 text-xs" id="peer-selector">
+            <button class="peer-pill active px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="4979">華星光</button>
+            <button class="peer-pill px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="3363">上詮</button>
+            <button class="peer-pill px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="3450">聯鈞</button>
+            <button class="peer-pill px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="3163">波若威</button>
+            <button class="peer-pill px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="3081">聯亞</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div>
+            <div id="peer-legend-box" class="text-xs text-[var(--muted-foreground)] mb-1"></div>
+            <canvas id="peer-canvas" height="170"></canvas>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-right border-collapse font-mono tabular"><thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5 pr-2 text-left">日期</th><th class="py-1.5 px-1.5" id="peer-col-name">同業</th><th class="py-1.5 px-1.5">同業%</th><th class="py-1.5 px-1.5">光聖</th><th class="py-1.5 pl-1.5">光聖%</th></tr></thead><tbody id="peer-table-body" class="divide-y divide-[var(--card-border)]"></tbody></table>
+            <div id="peer-links" class="flex flex-wrap gap-2 mt-2 text-xs"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2 border-t border-[var(--border)] text-xs font-mono tabular">
+          <a href="https://finance.yahoo.com/quote/GOOG/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">GOOG ↗</div><div>$289.20</div></a>
+          <a href="https://finance.yahoo.com/quote/NVDA/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">NVDA ↗</div><div>$141.83</div></a>
+          <a href="https://finance.yahoo.com/quote/AVGO/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">AVGO ↗</div><div>$398.38</div></a>
+          <a href="https://finance.yahoo.com/quote/LITE/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">LITE ↗</div><div>$632.33</div></a>
+          <a href="https://finance.yahoo.com/quote/COHR/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">COHR ↗</div><div>$257.40</div></a>
+          <a href="https://finance.yahoo.com/quote/%5ESOX/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">^SOX ↗</div><div>9,743.25</div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 新聞・估值基本面（中長線情報站） ==================== -->
+    <section id="tab-intel" class="tab-panel hidden space-y-4">
+      <!-- Top Row: PE River + Monthly Revenue Alignment -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold">🌊 2026 本益比 (PE) 河流圖（現價 18.2x）</h2>
+            <details class="relative text-xs">
+              <summary class="cursor-pointer px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--link)]">📖 詳解 ▾</summary>
+              <div class="mt-1 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg sm:absolute sm:right-0 sm:w-72 z-20 space-y-1">
+                <p class="text-[var(--muted-foreground)]">以 2026 預估 EPS≈49 元推算 15x–50x 河道；紅區昂貴(40-50x)、橘區偏高(30-40x)、藍區合理(20-30x)、綠區便宜(15-20x)。</p>
+                <a href="https://statementdog.com/analysis/6442/pe" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">財報狗 6442 河流圖 ↗</a>
+              </div>
+            </details>
+          </div>
+          <div class="flex flex-wrap gap-2.5 text-xs text-[var(--muted-foreground)]">
+            <span><span class="w-2.5 h-2.5 inline-block mr-1" style="background:rgba(239,68,68,0.35);"></span>40-50x</span>
+            <span><span class="w-2.5 h-2.5 inline-block mr-1" style="background:rgba(245,158,11,0.32);"></span>30-40x</span>
+            <span><span class="w-2.5 h-2.5 inline-block mr-1" style="background:rgba(59,130,246,0.28);"></span>20-30x</span>
+            <span><span class="w-2.5 h-2.5 inline-block mr-1" style="background:rgba(16,185,129,0.32);"></span>15-20x便宜</span>
+          </div>
+          <canvas id="pe-river-canvas" height="215"></canvas>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold">📈 2026 單月營收（億元）對齊月收盤</h2>
+            <a href="https://www.wantgoo.com/stock/6442/financial-statements/monthly-revenue" target="_blank" rel="noopener noreferrer" class="text-xs text-[var(--link)] hover:underline">歷月營收明細 ↗</a>
+          </div>
+          <div class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)]">
+            <span><span class="w-2.5 h-2.5 inline-block mr-1" style="background:rgba(239,68,68,0.75);"></span>紅柱＝月增(億)</span>
+            <span><span class="w-2.5 h-2.5 inline-block mr-1" style="background:rgba(16,185,129,0.75);"></span>綠柱＝月減(億)</span>
+            <span style="color:#3b82f6;" class="font-semibold">━━ 藍線＝月收盤(元)</span>
+          </div>
+          <canvas id="rev-price-canvas" height="215"></canvas>
+        </div>
+      </div>
+
+      <!-- Minute-Timestamped Global & Local News Feed -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5 text-xs" id="news-filters">
+          <button class="filter-pill active px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer" data-filter="all">全部 (10)</button>
+          <button class="filter-pill px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer" data-filter="short">近期 1–2 週 (5)</button>
+          <button class="filter-pill px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer" data-filter="long">長遠 1–12 月 (5)</button>
+          <button class="filter-pill px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer" data-filter="important">僅看重要 ≥5分</button>
+          <button class="filter-pill px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer" data-filter="bull">偏多</button>
+          <button class="filter-pill px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer" data-filter="bear">偏空</button>
+        </div>
+        <span class="text-xs text-[var(--muted-foreground)]">台北時間 UTC+8・精確至分鐘</span>
+      </div>
+      <div id="news-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: 模型回測實驗室 ==================== -->
+    <section id="tab-lab" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2 text-xs" id="bt-mode-switcher">
+          <button class="mode-btn active px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-mode="ytd">📅 2026 全年年初至今 (12個月 v1.3)</button>
+          <button class="mode-btn px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-mode="dec">🔬 2026年12月 逐日回測 (17日 v1.2)</button>
+        </div>
+        <details class="relative text-xs">
+          <summary class="cursor-pointer px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--link)] font-semibold">📖 回測指標＆資料來源 ▾</summary>
+          <div class="mt-1 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg sm:absolute sm:right-0 sm:w-72 z-20 space-y-1">
+            <p class="text-[var(--muted-foreground)]">上圖紅粗實線為真實收盤、藍長虛線為最新模擬、橘空心點為上一版收盤點（不連線防混亂）；下圖左紅綠柱為實際漲跌%、右藍柱為模擬漲跌%。</p>
+            <a href="https://zh.wikipedia.org/zh-tw/%E5%B9%B3%E5%9D%87%E7%B5%95%E5%B0%8D%E8%AA%A4%E5%B7%AE" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">什麼是 MAE / RMSE ↗</a>
+            <a href="https://goodinfo.tw/tw/ShowK_Chart.asp?STOCK_ID=6442&CHT_CAT=MONTH" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">Goodinfo 6442 月K驗證 ↗</a>
+          </div>
+        </details>
+      </div>
+      <div id="bt-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <h2 id="bt-chart-title" class="text-sm font-bold"></h2>
+          <div class="flex flex-wrap gap-3 text-[var(--muted-foreground)]">
+            <span><strong style="color:#ef4444;">━━● 實際</strong></span>
+            <span><strong style="color:#3b82f6;">┄┄■ 最新模擬</strong></span>
+            <span><strong style="color:#f59e0b;">○ 上一版點</strong></span>
+            <span>｜下圖：左實際% / 右藍模擬%</span>
+          </div>
+        </div>
+        <div id="bt-readout" class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono tabular px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"></div>
+        <div class="w-full overflow-x-auto"><div class="min-w-[600px] space-y-2"><canvas id="bt-close-canvas" height="205"></canvas><canvas id="bt-bar-canvas" height="180"></canvas></div></div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+        <h3 id="bt-table-title" class="text-sm font-bold"></h3>
+        <div class="overflow-x-auto"><table class="w-full text-xs text-right border-collapse font-mono tabular"><thead id="bt-table-head"></thead><tbody id="bt-table-body" class="divide-y divide-[var(--card-border)]"></tbody></table></div>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] text-center pt-1 pb-3">
+      光聖（6442）AI 戰情室 v2.0｜4 大黃金分頁・常駐風控抽屜・籌碼K線一體化・每日 07:00 定案
+    </footer>
+  </main>
+
+  <!-- ==================== GLOBAL SLIDE-OVER RISK CALCULATOR DRAWER ==================== -->
+  <div id="calc-backdrop" class="hidden fixed inset-0 z-40" style="background:rgba(0,0,0,0.45);"></div>
+  <aside id="calc-drawer" class="fixed top-0 right-0 h-full w-full max-w-md z-50 bg-[var(--card)] border-l border-[var(--border)] shadow-2xl transform translate-x-full transition-transform duration-200 overflow-y-auto p-4 space-y-3 text-xs">
+    <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+      <div>
+        <h2 class="text-sm font-bold">🧮 光聖（6442）常駐風控計算機</h2>
+        <p class="text-[var(--muted-foreground)]">看任何圖表都能隨時試算股數、當沖稅費與千元 Tick</p>
+      </div>
+      <button id="close-calc-btn" class="px-2.5 py-1 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] font-bold cursor-pointer">✕ 關閉</button>
+    </div>
+
+    <div class="flex gap-1.5" id="calc-mode-bar">
+      <button class="calc-mode active flex-1 py-1.5 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-cmode="daytrade">⚡ 現股當沖 (0.15%稅)</button>
+      <button class="calc-mode flex-1 py-1.5 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-cmode="swing">📅 波段/月持 (0.30%稅)</button>
+    </div>
+
+    <div class="flex flex-wrap gap-1.5">
+      <button class="preset-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-entry="900" data-stop="880" data-target="936">12/28基準(900/880/936)</button>
+      <button class="preset-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-entry="946" data-stop="928" data-target="983">破5MA(946/928/983)</button>
+      <button class="preset-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-entry="1005" data-stop="980" data-target="1080">千元5元Tick測試</button>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2.5">
+      <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">最大可承受虧損 (元)</span><input id="c-maxloss" type="number" value="15000" step="1000" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
+      <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">交易方向</span><select id="c-side" class="w-full px-2 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold text-sm"><option value="long">做多（低買高賣）</option><option value="short">當沖放空（先賣後買）</option></select></label>
+      <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">進場價 (元)</span><input id="c-entry" type="number" value="900" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
+      <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">停損價 (元)</span><input id="c-stop" type="number" value="880" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
+      <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">目標停利價 (元)</span><input id="c-target" type="number" value="936" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
+      <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">手續費折數 (如0.28)</span><input id="c-disc" type="number" value="0.28" step="0.05" min="0.1" max="1" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
+    </div>
+
+    <div id="calc-output" class="grid grid-cols-2 gap-2.5"></div>
+    <div id="calc-alert" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1"></div>
+    <div class="pt-1 text-right"><a href="https://www.twse.com.tw/zh/trading/information/stock-tick.html" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">📖 證交所升降單位 (Tick) 規則 ↗</a></div>
+  </aside>
+
+  <script>
+    // ===== DATA =====
+    const DAILY = [
+      {d:'12/01',O:1130,H:1140,L:1085,C:1140,chg:100,pct:9.62,amp:5.29,vol:2850,f:-77,t:30,dl:28,instSum:-19,mc:184,mb:3157,rc:3,sbl:4,ma5:1140.0,ma10:1140.0,k:85.3,d9:77.8,rsi:100.0,osc:-3.6},
+      {d:'12/02',O:1180,H:1195,L:1070,C:1095,chg:-45,pct:-3.95,amp:10.96,vol:3800,f:-238,t:73,dl:-28,instSum:-193,mc:-104,mb:3053,rc:2,sbl:0,ma5:1117.5,ma10:1117.5,k:63.6,d9:73.0,rsi:69.0,osc:1.2},
+      {d:'12/03',O:1105,H:1200,L:1095,C:1200,chg:105,pct:9.59,amp:9.59,vol:2630,f:-190,t:0,dl:66,instSum:-124,mc:12,mb:3065,rc:7,sbl:21,ma5:1145.0,ma10:1145.0,k:75.7,d9:73.9,rsi:82.0,osc:11.0,ev:{lbl:'漲停1200',col:'#ef4444',txt:'12/03 漲停收 1,200，但外資賣超 -190 埋下反轉伏筆。'}},
+      {d:'12/04',O:1215,H:1230,L:1080,C:1115,chg:-85,pct:-7.08,amp:12.50,vol:3440,f:-297,t:-3,dl:-39,instSum:-339,mc:67,mb:3132,rc:-11,sbl:1,ma5:1137.5,ma10:1137.5,k:59.8,d9:69.2,rsi:61.2,osc:11.4},
+      {d:'12/07',O:1050,H:1055,L:1005,C:1005,chg:-110,pct:-9.87,amp:4.48,vol:1030,f:-82,t:73,dl:-21,instSum:-30,mc:-72,mb:3060,rc:-2,sbl:0,ma5:1111.0,ma10:1111.0,k:39.9,d9:59.5,rsi:46.1,osc:4.2},
+      {d:'12/08',O:961,H:1020,L:948,C:990,chg:-15,pct:-1.49,amp:7.16,vol:2420,f:217,t:-48,dl:-22,instSum:147,mc:35,mb:3095,rc:0,sbl:12,ma5:1081.0,ma10:1090.8,k:31.6,d9:50.2,rsi:44.6,osc:-1.4},
+      {d:'12/09',O:981,H:1015,L:967,C:1000,chg:10,pct:1.01,amp:4.85,vol:1860,f:63,t:1,dl:8,instSum:72,mc:-8,mb:3087,rc:3,sbl:22,ma5:1062.0,ma10:1077.9,k:27.2,d9:42.5,rsi:31.1,osc:-3.9,ev:{lbl:'Fed+1碼',col:'#f59e0b',txt:'美東 12/09 14:00 (台北 12/10 03:00) Fed 升息至 4.25% 轉鷹。'}},
+      {d:'12/10',O:1045,H:1070,L:995,C:997,chg:-3,pct:-0.30,amp:7.50,vol:2510,f:276,t:-470,dl:-3,instSum:-197,mc:61,mb:3148,rc:1,sbl:23,ma5:1021.4,ma10:1067.8,k:23.9,d9:36.3,rsi:35.1,osc:-5.3,ev:{lbl:'投信-470',col:'#10b981',txt:'12/10 投信單日狂賣 -470 張＋11月營收月減，隔日直接鎖跌停！'}},
+      {d:'12/11',O:915,H:928,L:898,C:898,chg:-99,pct:-9.93,amp:3.01,vol:795,f:17,t:0,dl:-30,instSum:-13,mc:-42,mb:3106,rc:-4,sbl:0,ma5:978.0,ma10:1048.9,k:15.9,d9:29.5,rsi:3.1,osc:-12.1},
+      {d:'12/14',O:903,H:916,L:864,C:870,chg:-28,pct:-3.12,amp:5.79,vol:1430,f:197,t:-70,dl:-9,instSum:118,mc:-41,mb:3065,rc:3,sbl:-8,ma5:951.0,ma10:1031.0,k:11.2,d9:23.4,rsi:3.8,osc:-17.2},
+      {d:'12/15',O:835,H:871,L:801,C:826,chg:-44,pct:-5.06,amp:8.05,vol:1420,f:210,t:-64,dl:-12,instSum:134,mc:-71,mb:2994,rc:-2,sbl:0,ma5:918.2,ma10:999.6,k:9.4,d9:18.7,rsi:5.0,osc:-22.1},
+      {d:'12/16',O:825,H:870,L:744,C:868,chg:42,pct:5.08,amp:15.25,vol:3812,f:182,t:-1,dl:-31,instSum:150,mc:-36,mb:2958,rc:0,sbl:15,ma5:891.8,ma10:976.9,k:14.8,d9:17.4,rsi:23.0,osc:-21.0,ev:{lbl:'744 V轉',col:'#3b82f6',txt:'12/16 殺至 744 爆量 3,812 張 V 轉（外資連買 +182），隔日漲停！'}},
+      {d:'12/17',O:870,H:954,L:870,C:954,chg:86,pct:9.91,amp:9.68,vol:4203,f:-278,t:0,dl:16,instSum:-262,mc:28,mb:2986,rc:6,sbl:15,ma5:883.2,ma10:952.3,k:31.3,d9:22.0,rsi:42.4,osc:-13.3},
+      {d:'12/18',O:985,H:1010,L:914,C:942,chg:-12,pct:-1.26,amp:10.06,vol:3638,f:44,t:-316,dl:-17,instSum:-289,mc:-65,mb:2921,rc:1,sbl:22,ma5:892.0,ma10:935.0,k:41.1,d9:28.4,rsi:41.2,osc:-8.2,ev:{lbl:'BOJ 1.5%',col:'#f59e0b',txt:'12/18 日本央行升息至 1.5% 創 31 年新高＋投信大賣 -316 張。'}},
+      {d:'12/21',O:978,H:1030,L:953,C:1010,chg:68,pct:7.22,amp:8.17,vol:2328,f:47,t:-123,dl:44,instSum:-32,mc:-2,mb:2919,rc:2,sbl:22,ma5:920.0,ma10:935.5,k:54.6,d9:37.1,rsi:70.0,osc:0.2},
+      {d:'12/22',O:1000,H:1050,L:978,C:987,chg:-23,pct:-2.28,amp:7.13,vol:2328,f:-35,t:0,dl:-1,instSum:-36,mc:-105,mb:2814,rc:-3,sbl:5,ma5:952.2,ma10:935.2,k:61.3,d9:45.2,rsi:71.3,osc:4.4},
+      {d:'12/23',O:988,H:1005,L:889,C:889,chg:-98,pct:-9.93,amp:11.75,vol:1600,f:-17,t:-90,dl:-30,instSum:-137,mc:-10,mb:2804,rc:-4,sbl:-9,ma5:956.4,ma10:924.1,k:56.6,d9:49.0,rsi:59.6,osc:0.9,ev:{lbl:'出口法案',col:'#10b981',txt:'12/23 美對中出口管制法案＋台幣破 33，光通訊 5 檔集體跌停。'}},
+      {d:'12/24',O:909,H:909,L:862,C:893,chg:4,pct:0.45,amp:5.29,vol:1465,f:125,t:-82,dl:-2,instSum:41,mc:-20,mb:2784,rc:-3,sbl:20,ma5:944.2,ma10:913.7,k:54.0,d9:50.7,rsi:54.3,osc:-0.7,ev:{lbl:'撤銷GDR',col:'#ef4444',txt:'12/24 16:11:21 重訊撤銷 GDR！解除稀釋，3,297 張借券面臨回補。'}}
+    ];
+    const YTD_MONTHS = [
+      {m:'01月',p:1785,rev:9.55,mom:-19.5},{m:'02月',p:2145,rev:7.39,mom:-22.6},{m:'03月',p:1900,rev:10.13,mom:37.1},
+      {m:'04月',p:2110,rev:8.86,mom:-12.5},{m:'05月',p:1845,rev:17.26,mom:94.7},{m:'06月',p:1640,rev:10.69,mom:-38.0},
+      {m:'07月',p:1155,rev:12.29,mom:15.0},{m:'08月',p:1630,rev:16.28,mom:32.4},{m:'09月',p:1490,rev:20.61,mom:26.6},
+      {m:'10月',p:1230,rev:18.37,mom:-10.9},{m:'11月',p:1040,rev:16.27,mom:-11.5},{m:'12月',p:893,rev:null,mom:null}
+    ];
+    const CHIPS_WEEKLY = [
+      {d:'W1 (12/01-04)',C:1115,pct:7.21,f:-802,t:100,dl:27,instSum:-675,mc:159,mb:3132,rc:1,sbl:26,note:'千張大戶 35.74%'},
+      {d:'W2 (12/07-11)',C:898,pct:-19.46,f:491,t:-444,dl:-68,instSum:-21,mc:-26,mb:3106,rc:-2,sbl:57,note:'外資接 vs 投信重砍'},
+      {d:'W3 (12/14-18)',C:942,pct:4.90,f:355,t:-451,dl:-53,instSum:-149,mc:-185,mb:2921,rc:8,sbl:44,note:'千張大戶 35.02%'},
+      {d:'W4 (12/21-24)',C:893,pct:-5.20,f:120,t:-295,dl:11,instSum:-164,mc:-137,mb:2784,rc:-8,sbl:38,note:'融資清洗浮額'}
+    ];
+    const CHIPS_MONTHLY = [
+      {d:'2026/01-11累計',C:1040,pct:-23.53,f:-384,t:-4076,dl:-325,instSum:-4785,mc:0,mb:2973,rc:0,sbl:0,note:'前11月投信逢高大結帳'},
+      {d:'2026/12整月',C:893,pct:-14.13,f:164,t:-1090,dl:-83,instSum:-1009,mc:-189,mb:2784,rc:-1,sbl:165,note:'外資買+164、投信賣-1,090'},
+      {d:'2026全年(YTD)',C:893,pct:-34.34,f:-220,t:-5166,dl:-408,instSum:-5794,mc:-189,mb:2784,rc:-1,sbl:165,note:'Goodinfo年度實查合計'}
+    ];
+    const BT_YTD = [
+      {d:'26/01',act:1785,actRet:31.25,sim:1559.1,simRet:14.64,prevDot:1551.2,err:-12.66,note:'開年強攻'},
+      {d:'26/02',act:2145,actRet:20.17,sim:1847.8,simRet:3.52,prevDot:1905.8,err:-13.86,note:'CPO資金狂湧'},
+      {d:'26/03',act:1900,actRet:-11.42,sim:1862.3,simRet:-13.18,prevDot:1976.2,err:-1.98,note:'創2,540拉回'},
+      {d:'26/04',act:2110,actRet:11.05,sim:2072.6,simRet:9.09,prevDot:2144.4,err:-1.77,note:'3月營收+37%'},
+      {d:'26/05',act:1845,actRet:-12.56,sim:1825.2,simRet:-13.50,prevDot:1937.3,err:-1.07,note:'4月營收雙減'},
+      {d:'26/06',act:1640,actRet:-11.11,sim:1756.4,simRet:-4.80,prevDot:1839.3,err:7.10,note:'季底法人結帳'},
+      {d:'26/07',act:1155,actRet:-29.57,sim:1305.5,simRet:-20.40,prevDot:1333.6,err:13.03,note:'6月營收-38%'},
+      {d:'26/08',act:1630,actRet:41.13,sim:1388.3,simRet:20.20,prevDot:1329.3,err:-14.83,note:'MoM翻正噴+41%'},
+      {d:'26/09',act:1490,actRet:-8.59,sim:1524.3,simRet:-6.49,prevDot:1601.5,err:2.30,note:'Fed首升息'},
+      {d:'26/10',act:1230,actRet:-17.45,sim:1402.1,simRet:-5.90,prevDot:1426.7,err:13.99,note:'創高利多出盡'},
+      {d:'26/11',act:1040,actRet:-15.45,sim:1087.1,simRet:-11.62,prevDot:1074.1,err:4.53,note:'首月減＋借券'},
+      {d:'26/12',act:893,actRet:-14.13,sim:908.7,simRet:-12.63,prevDot:881.5,err:1.76,note:'雙升息＋法案'}
+    ];
+    const BT_DEC = [
+      {d:'12/02',act:1095,actRet:-3.95,sim:1108.9,simRet:-2.73,prevDot:1106.9,err:1.27,dh:true,ah:false},
+      {d:'12/03',act:1200,actRet:9.59,sim:1099.2,simRet:0.39,prevDot:1100.5,err:-8.40,dh:true,ah:true},
+      {d:'12/04',act:1115,actRet:-7.08,sim:1163.8,simRet:-3.02,prevDot:1160.0,err:4.38,dh:true,ah:true},
+      {d:'12/07',act:1005,actRet:-9.87,sim:1045.5,simRet:-6.23,prevDot:1071.5,err:4.03,dh:true,ah:false},
+      {d:'12/08',act:990,actRet:-1.49,sim:982.6,simRet:-2.23,prevDot:994.4,err:-0.75,dh:true,ah:true},
+      {d:'12/09',act:1000,actRet:1.01,sim:994.6,simRet:0.46,prevDot:996.3,err:-0.54,dh:true,ah:false},
+      {d:'12/10',act:997,actRet:-0.30,sim:968.6,simRet:-3.14,prevDot:981.3,err:-2.85,dh:false,ah:true},
+      {d:'12/11',act:898,actRet:-9.93,sim:922.8,simRet:-7.44,prevDot:935.5,err:2.76,dh:true,ah:false},
+      {d:'12/14',act:870,actRet:-3.12,sim:872.5,simRet:-2.84,prevDot:882.6,err:0.29,dh:true,ah:true},
+      {d:'12/15',act:826,actRet:-5.06,sim:853.4,simRet:-1.91,prevDot:859.4,err:3.32,dh:true,ah:true},
+      {d:'12/16',act:868,actRet:5.08,sim:843.6,simRet:2.13,prevDot:838.8,err:-2.81,dh:true,ah:false},
+      {d:'12/17',act:954,actRet:9.91,sim:896.9,simRet:3.33,prevDot:888.2,err:-5.99,dh:true,ah:true},
+      {d:'12/18',act:942,actRet:-1.26,sim:915.5,simRet:-4.03,prevDot:924.2,err:-2.81,dh:true,ah:true},
+      {d:'12/21',act:1010,actRet:7.22,sim:931.7,simRet:-1.10,prevDot:927.4,err:-7.75,dh:false,ah:true},
+      {d:'12/22',act:987,actRet:-2.28,sim:978.5,simRet:-3.12,prevDot:985.2,err:-0.86,dh:true,ah:true},
+      {d:'12/23',act:889,actRet:-9.93,sim:930.5,simRet:-5.72,prevDot:961.2,err:4.67,dh:true,ah:true},
+      {d:'12/24',act:893,actRet:0.45,sim:883.8,simRet:-0.59,prevDot:886.8,err:-1.03,dh:false,ah:false}
+    ];
+    const PEER_DATES = ['12/18','12/21','12/22','12/23','12/24'], EZ_5D = [{c:942,p:-1.26},{c:1010,p:7.22},{c:987,p:-2.28},{c:889,p:-9.93},{c:893,p:0.45}];
+    const PEERS = {
+      '4979':{name:'華星光(4979)',yahoo:'https://tw.stock.yahoo.com/quote/4979.TWO',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=4979',data:[{c:270,p:2.08},{c:297,p:10.00},{c:309,p:4.04},{c:278.5,p:-9.87},{c:269,p:-3.41}]},
+      '3363':{name:'上詮(3363)',yahoo:'https://tw.stock.yahoo.com/quote/3363.TWO',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=3363',data:[{c:236,p:-1.26},{c:243,p:2.97},{c:239,p:-1.65},{c:215.5,p:-9.83},{c:218,p:1.16}]},
+      '3450':{name:'聯鈞(3450)',yahoo:'https://tw.stock.yahoo.com/quote/3450.TW',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=3450',data:[{c:261,p:-2.25},{c:287,p:9.96},{c:276,p:-3.83},{c:248.5,p:-9.96},{c:248.5,p:0.00}]},
+      '3163':{name:'波若威(3163)',yahoo:'https://tw.stock.yahoo.com/quote/3163.TWO',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=3163',data:[{c:345,p:-2.27},{c:379.5,p:10.00},{c:374.5,p:-1.32},{c:337.5,p:-9.88},{c:337.5,p:0.00}]},
+      '3081':{name:'聯亞(3081)',yahoo:'https://tw.stock.yahoo.com/quote/3081.TWO',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=3081',data:[{c:1580,p:0.00},{c:1580,p:0.00},{c:1490,p:-5.70},{c:1345,p:-9.73},{c:1285,p:-4.46}]}
+    };
+    const WEEKLY = [
+      {d:'12/28（一）',tag:'利多開高洗盤',close:914,ret:+2.35,rng:'872～944',reasons:['撤銷 GDR 解稀釋＋借券回補。','近 5MA 遇 70% 高當沖與投信結帳。'],action:'回測 895–900 量>2,200 試單，損 880。'},
+      {d:'12/29（二）',tag:'高當沖回測',close:903,ret:-1.20,rng:'880～935',reasons:['美股消化美中出口法案與中國反制。','反彈隔日回吐＋台幣破 33 外資匯出。'],action:'觀望守 890–895，看借券是否下降。'},
+      {d:'12/30（三）',tag:'借券回補測試',close:919,ret:+1.77,rng:'892～948',reasons:['借券空單回補推升再探 5MA。','投信與 ETF 換股賣壓步入尾聲。'],action:'帶量收復 5MA 可酌量留倉看封關。'},
+      {d:'12/31（四）',tag:'2026 封關日',close:927,ret:+0.87,rng:'900～955',reasons:['封關作帳護盤＋卡位 12 月營收。','元旦前丙種與當沖傾向溫和降倉。'],action:'短線獲利先落袋一半降連假風險。'},
+      {d:'01/01（五）',tag:'元旦休市',close:null,ret:0,rng:'休市',reasons:['元旦全球休市。'],action:'檢視假日國際政策與匯率動向。'},
+      {d:'01/04（一）',tag:'2027 開紅盤',close:947,ret:+2.16,rng:'915～983',reasons:['歐美外資歸隊、投信結帳歸零。','12 月營收倒數挑戰站穩 5MA 亮🟡黃燈。'],action:'帶量站穩 950 迎接營收翻多檢驗。'}
+    ];
+    const NEWS_DATA = [
+      {horizon:'short',rank:1,score:9.0,sign:'+',direction:'bull',tag:'官方重訊',date:'2026/12/24 16:11（MOPS 16:11:21）',source:'鉅亨網 / MOPS',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGnx6qZZccDOiqhkreNDmqYaDuGWFvtNKT9yoceWWlxnunGGzBUWySauY5oqFxEqbDCVkujPOVBdoAIQXDQsvgRAjLrYT_J4ABJCzPC5XCvhK8C1OSYJLhbTCfFBw==',title:'光聖正式公告撤銷 115 年度 GDR 募資案，解除稀釋與 3,297 張借券套利空壓',summary:'發言人莊國安於 12/24 16:11:21 公告撤銷 GDR 改採自有資金，直接瓦解避險放空邏輯。'},
+      {horizon:'short',rank:2,score:8.5,sign:'-',direction:'bear',tag:'各國政經政策',date:'2026/12/22 – 12/25 02:00（台北）',source:'風傳媒 / DigiTimes',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHvgh00OHbw9TWTsUc_DHblcCTLgNC1_Pgn1vgb5sPh0zKQA5pdgB8AzniImUH2ahe-L-z4POys8HF2KZEK03OuE5Xnr371nUmrke2yNEm4QD2tRqbHa8ElvGYms9U=',title:'美國國會全票通過《2026 出口管制現代化法案》，中國商務部警告恐以稀土反制',summary:'短線引爆 12/23 光通訊 5 檔集體跌停，長線加速美系 CSP 採用光聖非中產能。'},
+      {horizon:'short',rank:3,score:8.0,sign:'-',direction:'bear',tag:'籌碼・匯率',date:'2026/12/24 15:00 法人｜16:00 匯率',source:'中央銀行 / Goodinfo',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoGJyttppBVdmYerxA2ApOWNKWCJJWxAac-E-TLYwUKb5bn3YDxseCMD-olXouA36f_p_azUneuGdET77QoZFhqpwZjh_AJ9BNxJyVYfsmpDVVnwe4DFkidMYfCg==',title:'台幣貶破 33（收 33.043）外資年底匯出＋投信 ETF 結帳（12月賣 -1,090 張）',summary:'年底最後 4 交易日仍受投信結帳壓抑，惟美元走強長線有利美元營收毛利。'},
+      {horizon:'short',rank:4,score:6.0,sign:'±',direction:'bull',tag:'官方營收',date:'2026/12/10 17:00 前申報',source:'鉅亨網 / Fugle',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGfJUMA_T64EaNQmtprgTxjJ5-DeOfPXMe9KDooZy2W6S9WKvoPAvI_BNy9ojqrFT_L5fCns20o5VNYV2hP8DkekHbipUElJN8GEH7kcPP0SHJ7LZObPhGsXwtXdw==',title:'11 月營收 16.27 億元（YoY +100.88%、MoM -11.46%），1/10 前 12 月營收定勝負',summary:'2026 全年回測證實營收 MoM 翻正為翻多開關。'},
+      {horizon:'short',rank:5,score:2.5,sign:'±',direction:'neutral',tag:'市場耳語',date:'2026/12/03 調查（僅載日期）',source:'鉅亨網 FactSet',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmQCbTL7qkSAuT4T6I8GSpAgR4ZG7gmvBhySs6G5lJ7GGwbN1WqKwCeV4u3yPRi8edM16JbHDxJv6Rfso0KMzC3KE4Pdq00xSwuA9uysDGDb-bljmLG1A-iWxELHkDANLC0xhZcsUymr4E470=',title:'【小道消息 ≤3分】社群極端 3,000 元喊價回顧與停損耳語',summary:'理性定價回歸 FactSet 中位數 1,505 元與前瞻 PE 18.2x。'},
+      {horizon:'long',rank:1,score:9.5,sign:'+',direction:'bull',tag:'國際外媒',date:'2026/12 下旬（原文僅載日期）',source:'SDxCentral / Network World',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEazu5gn8iwmS9h9KdhjqjNT2Fax3KISltf1xYcvSePL_WeEBrzrR94FMPAiIAAEIubtDumwm4A45YffIhOi35AT1VHEi0PNW3W-k2rCX1Km9s-DP8uMp4GNghZzL58xuZ0euue8S_07fF1nEs29fOXwY3E1vbb6yRteq-0jjWE6HndHoZrMklqmGCpUNNL1TOTs7WRt3YG7993qdGwXh45-ChbCw==',title:'四大美系 CSP 2027 AI 資本支出續創天量，資料中心光互連成瓶頸',summary:'Google Mission Apollo 與光路交換支撐光聖 2027 長線訂單。'},
+      {horizon:'long',rank:2,score:9.0,sign:'-',direction:'bear',tag:'美日央行政策',date:'2026/12/10 03:00 (Fed) ＆ 12/18 11:00 (BOJ)',source:'Federal Reserve / BOJ',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQERlpLrDE4iBvCy_QBYF2r1ikf4b9VQuOU63ZgvwTEibmf8UIH3Kvc_VXVuDAE5-pfZh_FrymCJH_wzafgHHb0J1483D9ZunFqFJHgAkgF6poWOYYvdMpLpy4WE8fY2dxHpSNtJmkbpUbheIOXMHsCu1NchZgQiWBgVW2k16NDPVIRE',title:'美日雙升息夾擊：Fed 4.25%＋BOJ 1.5% 創 31 年新高',summary:'美日緊縮已將光聖 PE 由 50.8x 壓縮回 18.2x。'},
+      {horizon:'long',rank:3,score:9.0,sign:'+',direction:'bull',tag:'法說 / 研調',date:'2026/11/26 15:15 台北（法說會）',source:'光聖法說 / TrendForce',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGHBuuo3nyXOlbQl_oyrhTVKCexR0OgWN7RN7O5KD1lcCYUMFr7FBGMmIwQzEEbmrQdkYXV5SEs8OctThYtDpOkWQhglEwNU9S88rOzLFFE6sMe7nYzE7x58p7ubPaZXxNhT6t2YuuAi5_3b62bOut_zMqoytvC',title:'全球光纖吃緊；光聖 6912 芯魚雷光纜（毛利 59.4%）與美德州／菲律賓擴產',summary:'前三季 EPS 34.90 元創高，非中產能成最大護城河。'},
+      {horizon:'long',rank:4,score:8.0,sign:'+',direction:'bull',tag:'產業研調',date:'2026/11/26 15:15 法說 ＆ 12月研調',source:'Yole Group / MoneyDJ',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFawWlOfjx7ZGp5AH01GmyakxQYuGLUwqlWFe_MGtnjv1B2rW_RXfR3X6TrEJJzuXyk60degWmNG7BK01u7mW2xFEGdyTpUfRJvR0VFV0KE4FLHV3Ny2cfl7m1Bqd4BJdXTEEa922eOR8Zin0Ya3PRfqrl1ZHx36cCzo0CqwT4CgwooSdfHguMSXWVhy4-kcx-x1UCjul0A9Yjk-laW6XsF43Z_5IT3K3CbaGbCN5Qc_aYEGRVQWYuYLbx3NeZ1gcLk6ojexyzM8KVmojZwNN6yS2mN2Ov2uQ==',title:'CPO 2026H2–2027 進入商轉轉折期，光聖布局 CPO-ELS 外部光源',summary:'未來 2–4 季驗證進度決定下一輪估值重評。'},
+      {horizon:'long',rank:5,score:7.0,sign:'±',direction:'bull',tag:'各國貿易協議',date:'2026/12 月宣布（展延至 2027/07/10）',source:'天下雜誌 / Taipei Times',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFhzqUY2ysh-8ssM7gCkRBeo1QwiEgHFaGZXezAtP5ZJQqRYcqUbxfIwJHfV71YEBMMVSyDzOUDyuARXYR2DYmUnHUj4YV9oGxXuWUPftmFXLOiHEsAgm0DAqPJmFkQq176FOma3zhDIpuCXAfVcg==',title:'美中《釜山貿易休戰協議》展延 6 個月，為全面關稅與稀土斷鏈設緩衝期',summary:'部分對沖美國出口管制法案的系統性風險。'}
+    ];
+
+    // Intraday 271-min series
+    const PREV_CLOSE = 893.0;
+    const SCENARIOS = {
+      base: { kf: [[0,918,4.2,'09:00 撤銷 GDR 開高 +2.8%'],[12,936,3.6,'09:12 早盤急拉試探 5MA'],[22,941.5,3.0,'09:22 逼近 5MA 遇 70% 當沖獲利賣壓'],[42,915,2.2,'09:42 回測盤中均價 VWAP'],[65,926,1.8,'10:05 二次上攻量縮遇投信調節'],[95,905,1.5,'10:35 跌破 VWAP 壓回測 905'],[135,899,1.0,'11:15 午盤量縮守穩 900 關卡'],[175,906,0.9,'11:55 低檔承接與借券回補'],[215,916.5,1.3,'12:35 站回 VWAP 逼出空單回補'],[245,919,1.7,'13:05 尾盤前拉抬換手'],[265,913,2.2,'13:25 進入最後 5 分鐘集合競價'],[270,914,3.8,'13:30 收 914 (+2.35%) 換手築底']] },
+      bull: { kf: [[0,924,4.8,'09:00 強勢跳空 +3.47%'],[18,945.5,4.4,'09:18 爆量衝破 5MA (944.2)'],[35,964,3.6,'09:35 借券空單停損軋空急攻'],[75,948,2.0,'10:15 回測 5MA 有守'],[140,954,1.3,'11:20 守穩 VWAP 上方強勢整理'],[220,958,1.6,'12:40 午後再攻亮🟡黃燈'],[265,950.5,2.4,'13:25 集合競價'],[270,952,4.2,'13:30 強勢收 952 (+6.61%)']] },
+      bear: { kf: [[0,912,2.8,'09:00 開高但量能偏弱 (<1800張)'],[10,918.5,2.4,'09:10 遇投信趁利多倒貨見高'],[30,898,2.1,'09:30 跌破開盤與 VWAP'],[52,891,2.3,'09:52 正式翻黑破平盤 893'],[105,876,1.7,'10:45 破 880 觸發當沖停損'],[160,868,1.2,'11:40 下探 866-868 測底'],[225,878,1.1,'12:45 弱勢反彈不過平盤'],[265,875,1.6,'13:25 集合競價'],[270,874,2.5,'13:30 弱勢收 874 (-2.13%)']] }
+    };
+    function fmtMin(m) { return String(Math.floor((540+m)/60)).padStart(2,'0')+':'+String((540+m)%60).padStart(2,'0'); }
+    function buildIntraday(k) {
+      const kf=SCENARIOS[k].kf, pts=[]; let cpv=0,cv=0;
+      for (let m=0; m<=270; m++) {
+        let k0=kf[0],k1=kf[kf.length-1]; for(let j=0;j<kf.length-1;j++) if(m>=kf[j][0]&&m<=kf[j+1][0]){k0=kf[j];k1=kf[j+1];break;}
+        const t=(m-k0[0])/Math.max(1,k1[0]-k0[0]), sm=(1-Math.cos(t*Math.PI))/2;
+        const bp=k0[1]+(k1[1]-k0[1])*sm, mic=(m===0||m===270)?0:Math.sin(m*0.73)*1.1+Math.cos(m*0.31)*0.8;
+        const price=Math.round((bp+mic)*2)/2, vol=Math.max(2,Math.round((k0[2]+(k1[2]-k0[2])*t)*6.5+Math.abs(Math.sin(m*1.1))*4));
+        cpv+=price*vol; cv+=vol;
+        pts.push({m,time:fmtMin(m),price,vwap:Math.round((cpv/cv)*10)/10,vol,pct:Math.round(((price-PREV_CLOSE)/PREV_CLOSE)*10000)/100,desc:k0[3]});
+      }
+      return pts;
+    }
+    const INTRADAY_CACHE = { base:buildIntraday('base'), bull:buildIntraday('bull'), bear:buildIntraday('bear') };
+    const VP_BINS = (() => {
+      const bins=[]; for(let lo=740;lo<1220;lo+=40) bins.push({lo,hi:lo+40,mid:lo+20,vol:0});
+      DAILY.forEach(r=>{const ts=bins.filter(b=>b.hi>r.L&&b.lo<r.H), sh=r.vol/Math.max(1,ts.length); ts.forEach(b=>b.vol+=sh);});
+      return bins;
+    })();
+
+    // State
+    let calcMode='daytrade', activeScen='base', minIdx=22;
+    let activeSub='vol', hoverIdx=DAILY.length-1;
+    let chipTf='daily', activeChip='instSum', chipHoverIdx=DAILY.length-1, tblView='all';
+    let activePeer='4979', btMode='ytd', btHoverIdx=BT_YTD.length-1;
+
+    function isLight() { return document.documentElement.classList.contains('light'); }
+    function twColors() {
+      return isLight()
+        ? {up:'#dc2626',upStroke:'#991b1b',down:'#059669',downStroke:'#065f46',ma5:'#2563eb',ma10:'#d97706',ma20:'#9333ea',sim:'#2563eb'}
+        : {up:'#ef4444',upStroke:'#fca5a5',down:'#10b981',downStroke:'#6ee7b7',ma5:'#3b82f6',ma10:'#f59e0b',ma20:'#a855f7',sim:'#3b82f6'};
+    }
+    function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888'; }
+    function setupHiDPI(canvas, logicalH) {
+      const dpr=window.devicePixelRatio||1, w=canvas.parentElement.clientWidth||560;
+      canvas.width=Math.floor(w*dpr); canvas.height=Math.floor(logicalH*dpr); canvas.style.height=logicalH+'px';
+      const ctx=canvas.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); return {ctx,w,h:logicalH};
+    }
+
+    // ===== SLIDE-OVER CALCULATOR =====
+    function toggleCalc(open) {
+      const dr=document.getElementById('calc-drawer'), bd=document.getElementById('calc-backdrop');
+      if (open) { bd.classList.remove('hidden'); dr.classList.remove('translate-x-full'); }
+      else { bd.classList.add('hidden'); dr.classList.add('translate-x-full'); }
+    }
+    function runCalc() {
+      const maxLoss=Math.max(1000,parseFloat(document.getElementById('c-maxloss').value)||15000);
+      const entry=Math.max(1,parseFloat(document.getElementById('c-entry').value)||900);
+      const stop=Math.max(1,parseFloat(document.getElementById('c-stop').value)||880);
+      const target=Math.max(1,parseFloat(document.getElementById('c-target').value)||936);
+      const disc=Math.max(0.05,Math.min(1,parseFloat(document.getElementById('c-disc').value)||0.28));
+      const side=document.getElementById('c-side').value;
+      const taxRate=calcMode==='daytrade'?0.0015:0.003, feeRate=0.001425*disc;
+      const riskPS=Math.abs(entry-stop), rewPS=side==='long'?(target-entry):(entry-target);
+      const fricPS=entry*feeRate+stop*(feeRate+taxRate), recShares=Math.max(1,Math.floor(maxLoss/Math.max(0.5,riskPS+fricPS)));
+      const feeBuy=Math.max(20,Math.round(recShares*entry*feeRate)), feeSellT=Math.max(20,Math.round(recShares*target*feeRate)), taxT=Math.round(recShares*target*taxRate);
+      const costT=feeBuy+feeSellT+taxT, netP=Math.round(recShares*rewPS-costT);
+      const realStop=Math.round(recShares*riskPS+feeBuy+Math.max(20,Math.round(recShares*stop*feeRate))+Math.round(recShares*stop*taxRate));
+      const rr=(netP/Math.max(1,realStop)).toFixed(2);
+      const be=side==='long'?(entry*(1+feeRate)/(1-feeRate-taxRate)).toFixed(2):(entry*(1-feeRate-taxRate)/(1+feeRate)).toFixed(2);
+      document.getElementById('calc-output').innerHTML=`
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">建議股數／張數</div><div class="text-lg font-bold font-mono" style="color:#3b82f6;">${recShares.toLocaleString()} 股</div><div class="text-[var(--muted-foreground)]">${(recShares/1000).toFixed(2)} 張｜約 ${(recShares*entry/10000).toFixed(1)} 萬</div></div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">賺賠比 (R/R)</div><div class="text-lg font-bold font-mono" style="color:${parseFloat(rr)>=1.5?'#ef4444':'#f59e0b'};">${rr} : 1</div><div class="text-[var(--muted-foreground)]">兩平價 ${be} 元</div></div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">達標淨利 (扣稅費)</div><div class="text-base font-bold font-mono" style="color:${netP>=0?'#ef4444':'#10b981'};">${netP>=0?'+':''}${netP.toLocaleString()} 元</div><div class="text-[var(--muted-foreground)]">稅費 ${costT.toLocaleString()} 元</div></div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">真實停損虧損</div><div class="text-base font-bold font-mono" style="color:#10b981;">-${realStop.toLocaleString()} 元</div><div class="text-[var(--muted-foreground)]">嚴守設定上限</div></div>`;
+      const warn=(entry>=1000||target>=1000)?`<div class="font-bold" style="color:#ef4444;">⚠️ 千元 5 元 Tick 警報：達 1,000 元以上每檔跳 5 元（放大 5 倍），務必掛限價單！</div>`:`<div class="text-[var(--muted-foreground)]">✅ 500–999 元區間每檔 1 元（站上 1,000 元跳檔變 5 元）。</div>`;
+      document.getElementById('calc-alert').innerHTML=`${warn}<div class="text-[var(--muted-foreground)]">稅率：${calcMode==='daytrade'?'當沖 0.15%':'一般 0.30%'}｜折數：${disc*10} 折</div>`;
+    }
+
+    // ===== RADAR + PE RIVER + REV-PRICE =====
+    function drawRadar() {
+      const rCanvas=document.getElementById('radar-canvas'); if(!rCanvas||!rCanvas.offsetParent) return;
+      const {ctx,w,h}=setupHiDPI(rCanvas,215); ctx.clearRect(0,0,w,h);
+      const cx=w/2,cy=h/2+4,R=Math.min(w,h)*0.34,cMuted=cssVar('--muted-foreground'),cBorder=cssVar('--border'),tc=twColors();
+      const fs=[{l:'F1重訊(92)',v:92},{l:'F2法人(54)',v:54},{l:'F3美股(52)',v:52},{l:'F4技術(44)',v:44},{l:'F5當沖(38)',v:38},{l:'F6估值(85)',v:85},{l:'F7政經(42)',v:42}];
+      const N=fs.length;
+      [25,50,75,100].forEach(lv=>{ctx.strokeStyle=lv===50?cMuted:cBorder;ctx.setLineDash(lv===50?[4,3]:[]);ctx.beginPath();for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*Math.PI/N,r=lv/100*R;if(i===0)ctx.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a));else ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));}ctx.closePath();ctx.stroke();ctx.setLineDash([]);});
+      ctx.font='bold 10px sans-serif';
+      fs.forEach((f,i)=>{const a=-Math.PI/2+i*2*Math.PI/N;ctx.strokeStyle=cBorder;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));ctx.stroke();ctx.fillStyle=f.v>=60?tc.up:f.v<45?tc.down:cMuted;ctx.textAlign='center';ctx.fillText(f.l,cx+(R+22)*Math.cos(a),cy+(R+16)*Math.sin(a)+3);});
+      ctx.fillStyle=tc.sim+'44';ctx.strokeStyle=tc.sim;ctx.lineWidth=2.2;ctx.beginPath();
+      fs.forEach((f,i)=>{const a=-Math.PI/2+i*2*Math.PI/N,r=f.v/100*R;if(i===0)ctx.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a));else ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));});ctx.closePath();ctx.fill();ctx.stroke();
+    }
+
+    function drawIntelCharts() {
+      const pCanvas=document.getElementById('pe-river-canvas');
+      if(pCanvas&&pCanvas.offsetParent){
+        const {ctx,w,h}=setupHiDPI(pCanvas,215); ctx.clearRect(0,0,w,h);
+        const padL=46,padR=42,padT=14,padB=24,plotW=w-padL-padR,plotH=h-padT-padB,eps=49,xOf=i=>padL+(i/11)*plotW,yOf=p=>padT+((2600-p)/2000)*plotH;
+        [{lo:40,hi:50,c:'rgba(239,68,68,0.28)',l:'50x'},{lo:30,hi:40,c:'rgba(245,158,11,0.25)',l:'40x'},{lo:20,hi:30,c:'rgba(59,130,246,0.22)',l:'30x'},{lo:15,hi:20,c:'rgba(16,185,129,0.28)',l:'20x'}].forEach(b=>{const yt=yOf(b.hi*eps),yb=yOf(b.lo*eps);ctx.fillStyle=b.c;ctx.fillRect(padL,yt,plotW,yb-yt);ctx.fillStyle=cssVar('--muted-foreground');ctx.font='11px monospace';ctx.textAlign='left';ctx.fillText(b.l,w-padR+4,yt+4);});
+        [800,1400,2000].forEach(p=>{ctx.fillStyle=cssVar('--muted-foreground');ctx.textAlign='right';ctx.fillText(p.toString(),padL-5,yOf(p)+4);});
+        const cFg=cssVar('--foreground'); ctx.strokeStyle=cFg;ctx.lineWidth=2.5;ctx.beginPath();YTD_MONTHS.forEach((m,i)=>{if(i===0)ctx.moveTo(xOf(i),yOf(m.p));else ctx.lineTo(xOf(i),yOf(m.p));});ctx.stroke();
+        YTD_MONTHS.forEach((m,i)=>{ctx.fillStyle=i===11?'#10b981':cFg;ctx.beginPath();ctx.arc(xOf(i),yOf(m.p),i===11?4.5:2.8,0,Math.PI*2);ctx.fill();if(i%2===0||i===11){ctx.fillStyle=cssVar('--muted-foreground');ctx.textAlign='center';ctx.font='11px sans-serif';ctx.fillText(m.m,xOf(i),h-5);}});
+      }
+      const rvCanvas=document.getElementById('rev-price-canvas');
+      if(rvCanvas&&rvCanvas.offsetParent){
+        const {ctx,w,h}=setupHiDPI(rvCanvas,215); ctx.clearRect(0,0,w,h);
+        const tc=twColors(),cMuted=cssVar('--muted-foreground'),cBorder=cssVar('--border'),padL=44,padR=48,padT=14,padB=24,plotW=w-padL-padR,plotH=h-padT-padB,stepX=plotW/12,xOf=i=>padL+(i+0.5)*stepX,yRev=v=>padT+((24-v)/24)*plotH,yPr=p=>padT+((2300-p)/1500)*plotH;
+        ctx.font='11px monospace'; [8,16,24].forEach(v=>{const y=yRev(v);ctx.strokeStyle=cBorder;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(w-padR,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=cMuted;ctx.textAlign='right';ctx.fillText(v+'億',padL-4,y+4);});
+        [900,1500,2100].forEach(p=>{ctx.fillStyle=tc.sim;ctx.textAlign='left';ctx.fillText(p+'元',w-padR+4,yPr(p)+4);});
+        const bw=Math.max(8,Math.min(20,stepX*0.52));
+        YTD_MONTHS.forEach((m,i)=>{const cx=xOf(i);if(m.rev!==null){const top=yRev(m.rev);ctx.fillStyle=m.mom>=0?tc.up+'bb':tc.down+'bb';ctx.fillRect(cx-bw/2,top,bw,padT+plotH-top);}if(i%2===0||i===11){ctx.fillStyle=cMuted;ctx.textAlign='center';ctx.font='11px sans-serif';ctx.fillText(m.m,cx,h-5);}});
+        ctx.strokeStyle=tc.sim;ctx.lineWidth=2.3;ctx.beginPath();YTD_MONTHS.forEach((m,i)=>{if(i===0)ctx.moveTo(xOf(i),yPr(m.p));else ctx.lineTo(xOf(i),yPr(m.p));});ctx.stroke();
+      }
+    }
+
+    // ===== INTEGRATED CHIP-K (K-LINE + VOLUME PROFILE + 8-IN-1 ALIGNED SUBCHART!) =====
+    function drawTechCharts() {
+      const kCanvas=document.getElementById('kline-canvas'), sCanvas=document.getElementById('sub-canvas');
+      if(!kCanvas||!kCanvas.offsetParent) return;
+      const tc=twColors(),cFg=cssVar('--foreground'),cMuted=cssVar('--muted-foreground'),cBorder=cssVar('--border');
+      const showVP=document.getElementById('chk-vp').checked, showEV=document.getElementById('chk-ev').checked;
+      const padL=54, padR=showVP?110:18, padT=24, padB=24;
+      const {ctx,w,h}=setupHiDPI(kCanvas,285); ctx.clearRect(0,0,w,h);
+      const plotW=w-padL-padR, plotH=h-padT-padB, stepX=plotW/DAILY.length, yOf=p=>padT+((1260-p)/540)*plotH, xOf=i=>padL+(i+0.5)*stepX;
+      ctx.font='12px monospace';
+      [750,850,950,1050,1150,1250].forEach(p=>{const y=yOf(p);ctx.strokeStyle=cBorder;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+plotW,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=cMuted;ctx.textAlign='right';ctx.fillText(p.toString(),padL-6,y+4);});
+      if(showVP){
+        const vpX=padL+plotW+6, vpMaxW=padR-12, maxV=Math.max(...VP_BINS.map(b=>b.vol));
+        VP_BINS.forEach(b=>{const yt=yOf(b.hi),yb=yOf(b.lo),bw=(b.vol/maxV)*vpMaxW,isPOC=b.vol===maxV;ctx.fillStyle=isPOC?'#f59e0b':(b.mid>893?'rgba(168,85,247,0.48)':'rgba(59,130,246,0.48)');ctx.fillRect(vpX,yt+1,bw,Math.max(2,yb-yt-2));if(isPOC){ctx.fillStyle='#f59e0b';ctx.font='bold 10px monospace';ctx.textAlign='left';ctx.fillText('POC '+b.lo+'-'+b.hi,vpX+2,yt-2);}});
+      }
+      const cw=Math.max(9,Math.min(20,stepX*0.6));
+      DAILY.forEach((r,i)=>{
+        const cx=xOf(i),red=r.C>=r.O,fc=red?tc.up:tc.down,sc=red?tc.upStroke:tc.downStroke;
+        ctx.strokeStyle=fc;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,yOf(r.H));ctx.lineTo(cx,yOf(r.L));ctx.stroke();
+        const yt=yOf(Math.max(r.O,r.C)),yb=yOf(Math.min(r.O,r.C));ctx.fillStyle=fc;ctx.fillRect(cx-cw/2,yt,cw,Math.max(3,yb-yt));ctx.strokeStyle=sc;ctx.lineWidth=1;ctx.strokeRect(cx-cw/2,yt,cw,Math.max(3,yb-yt));
+        if(i%2===0||i===DAILY.length-1){ctx.fillStyle=cMuted;ctx.textAlign='center';ctx.font='11px monospace';ctx.fillText(r.d,cx,h-6);}
+        if(showEV&&r.ev){const by=Math.max(14,yOf(r.H)-15);ctx.font='bold 10px sans-serif';const tw=ctx.measureText(r.ev.lbl).width+10;ctx.fillStyle=r.ev.col;ctx.beginPath();ctx.roundRect(cx-tw/2,by-8,tw,16,5);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(r.ev.lbl,cx,by+3);}
+      });
+      const dm=(k,c)=>{ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();DAILY.forEach((r,i)=>{if(i===0)ctx.moveTo(xOf(i),yOf(r[k]));else ctx.lineTo(xOf(i),yOf(r[k]));});ctx.stroke();};
+      if(document.getElementById('chk-ma5').checked) dm('ma5',tc.ma5); if(document.getElementById('chk-ma10').checked) dm('ma10',tc.ma10);
+      const hx=xOf(hoverIdx); ctx.strokeStyle=cFg;ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(hx,padT);ctx.lineTo(hx,h-padB);ctx.stroke();ctx.setLineDash([]);
+
+      // 8-in-1 Subchart (includes Direct Chips: t, f, mc, sbl!)
+      const sub=setupHiDPI(sCanvas,120), sctx=sub.ctx; sctx.clearRect(0,0,sub.w,sub.h);
+      const sPadT=14,sPadB=16,sPlotH=sub.h-sPadT-sPadB; sctx.font='11px monospace';
+      const subLeg=document.getElementById('subchart-legend');
+      if(activeSub==='vol'){
+        subLeg.innerHTML=`成交量：紅漲／綠跌`; const sy=v=>sPadT+((4500-v)/4500)*sPlotH; sctx.fillStyle=cMuted;sctx.textAlign='right';sctx.fillText('4k',padL-6,sy(4000)+4);
+        DAILY.forEach((r,i)=>{const top=sy(r.vol);sctx.fillStyle=r.chg>=0?tc.up:tc.down;sctx.fillRect(xOf(i)-cw/2,top,cw,sPadT+sPlotH-top);});
+      } else if(['t','f','mc','sbl'].includes(activeSub)){
+        const lbls={t:'投信買賣超（紅買／綠賣）',f:'外資買賣超（紅買／綠賣）',mc:'融資增減（紅增／綠減）',sbl:'借券賣出增減（紅增空／綠回補）'};
+        subLeg.innerHTML=lbls[activeSub];
+        const vals=DAILY.map(r=>r[activeSub]), maxA=Math.max(25,...vals.map(v=>Math.abs(v)))*1.15;
+        const sy=v=>sPadT+((maxA-v)/(2*maxA))*sPlotH, y0=sy(0);
+        sctx.strokeStyle=cFg;sctx.beginPath();sctx.moveTo(padL,y0);sctx.lineTo(padL+plotW,y0);sctx.stroke();
+        sctx.fillStyle=cMuted;sctx.textAlign='right';sctx.fillText('+'+Math.round(maxA*0.7),padL-5,sy(maxA*0.7)+4);sctx.fillText('-'+Math.round(maxA*0.7),padL-5,sy(-maxA*0.7)+4);
+        DAILY.forEach((r,i)=>{const v=r[activeSub],yv=sy(v);sctx.fillStyle=v>=0?tc.up:tc.down;sctx.fillRect(xOf(i)-cw/2,Math.min(y0,yv),cw,Math.max(2,Math.abs(yv-y0)));});
+      } else if(activeSub==='kd'||activeSub==='rsi'){
+        subLeg.innerHTML=activeSub==='kd'?`<span style="color:#3b82f6;">━━K9</span> <span style="color:#a855f7;">━━D9</span>`:`<span style="color:#f59e0b;">━━RSI6</span>`;
+        const sy=v=>sPadT+((100-v)/100)*sPlotH; [20,50,80].forEach(lv=>{const y=sy(lv);sctx.strokeStyle=cBorder;sctx.setLineDash([3,3]);sctx.beginPath();sctx.moveTo(padL,y);sctx.lineTo(padL+plotW,y);sctx.stroke();sctx.setLineDash([]);sctx.fillStyle=cMuted;sctx.textAlign='right';sctx.fillText(lv.toString(),padL-5,y+4);});
+        const ps=(k,c)=>{sctx.strokeStyle=c;sctx.lineWidth=2;sctx.beginPath();DAILY.forEach((r,i)=>{if(i===0)sctx.moveTo(xOf(i),sy(r[k]));else sctx.lineTo(xOf(i),sy(r[k]));});sctx.stroke();};
+        if(activeSub==='kd'){ps('k',tc.ma5);ps('d9',tc.ma20);}else ps('rsi',tc.ma10);
+      } else {
+        subLeg.innerHTML=`MACD OSC：紅多／綠空`; const sy=v=>sPadT+((16-v)/42)*sPlotH, y0=sy(0); sctx.strokeStyle=cBorder;sctx.beginPath();sctx.moveTo(padL,y0);sctx.lineTo(padL+plotW,y0);sctx.stroke();
+        DAILY.forEach((r,i)=>{const yv=sy(r.osc);sctx.fillStyle=r.osc>=0?tc.up:tc.down;sctx.fillRect(xOf(i)-cw/2,Math.min(y0,yv),cw,Math.max(2,Math.abs(yv-y0)));});
+      }
+      sctx.strokeStyle=cFg;sctx.lineWidth=1;sctx.setLineDash([3,3]);sctx.beginPath();sctx.moveTo(hx,sPadT);sctx.lineTo(hx,sub.h-sPadB);sctx.stroke();sctx.setLineDash([]);
+
+      const r=DAILY[hoverIdx], col=r.chg>=0?tc.up:tc.down, s=r.chg>=0?'+':'';
+      const evHtml=r.ev?`<span class="w-full pt-1 mt-1 border-t border-[var(--card-border)] font-sans font-semibold" style="color:${r.ev.col}">📍 ${r.ev.txt}</span>`:'';
+      document.getElementById('ohlc-readout').innerHTML=`<span class="font-bold">2026/${r.d}</span><span>開 <strong>${r.O}</strong></span><span>高 <strong style="color:${tc.up}">${r.H}</strong></span><span>低 <strong style="color:${tc.down}">${r.L}</strong></span><span>收 <strong style="color:${col}">${r.C}</strong></span><span style="color:${col}" class="font-bold">${s}${r.chg}(${s}${r.pct.toFixed(2)}%)</span><span>量 <strong>${r.vol}</strong></span><span>外資 ${r.f>0?'+':''}${r.f}｜投信 ${r.t>0?'+':''}${r.t}｜借券 ${r.sbl>0?'+':''}${r.sbl}</span>${evHtml}`;
+    }
+
+    // ===== CONSOLIDATED SUPER TABLE (ZERO DUPLICATION!) =====
+    function getChipDataset() { return chipTf==='daily'?DAILY:chipTf==='weekly'?CHIPS_WEEKLY:CHIPS_MONTHLY; }
+    function renderSuperTable() {
+      const data=getChipDataset(), fmt=v=>`<span style="color:${v>0?'#ef4444':v<0?'#10b981':'var(--muted-foreground)'};font-weight:${Math.abs(v)>=100?700:500}">${v>0?'+':''}${v.toLocaleString()}</span>`;
+      if(chipTf!=='daily'){
+        document.getElementById('super-table-head').innerHTML=`<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5 pr-2 text-left">區間</th><th class="py-1.5 px-1.5">期末收盤</th><th class="py-1.5 px-1.5">漲跌%</th><th class="py-1.5 px-1.5">外資</th><th class="py-1.5 px-1.5">投信</th><th class="py-1.5 px-1.5">自營</th><th class="py-1.5 px-1.5">三大合計</th><th class="py-1.5 px-1.5">融資</th><th class="py-1.5 pl-2 text-left">重點備註</th></tr>`;
+        document.getElementById('super-table-body').innerHTML=(chipTf==='weekly'?[...data].reverse():data).map(r=>`<tr><td class="py-1.5 pr-2 text-left font-sans font-bold">${r.d}</td><td class="py-1.5 px-1.5 font-bold">${r.C}</td><td class="py-1.5 px-1.5" style="color:${r.pct>=0?'#ef4444':'#10b981'}">${r.pct>0?'+':''}${r.pct.toFixed(2)}%</td><td class="py-1.5 px-1.5">${fmt(r.f)}</td><td class="py-1.5 px-1.5">${fmt(r.t)}</td><td class="py-1.5 px-1.5">${fmt(r.dl)}</td><td class="py-1.5 px-1.5 font-bold">${fmt(r.instSum)}</td><td class="py-1.5 px-1.5">${fmt(r.mc)}</td><td class="py-1.5 pl-2 text-left font-sans text-[var(--muted-foreground)]">${r.note}</td></tr>`).join('');
+        return;
+      }
+      const rev=[...DAILY].reverse();
+      if(tblView==='price'){
+        document.getElementById('super-table-head').innerHTML=`<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5 pr-2 text-left">日期</th><th class="py-1.5 px-1.5">開</th><th class="py-1.5 px-1.5">高</th><th class="py-1.5 px-1.5">低</th><th class="py-1.5 px-1.5">收盤</th><th class="py-1.5 px-1.5">漲跌%</th><th class="py-1.5 px-1.5">震幅%</th><th class="py-1.5 px-1.5">量(張)</th><th class="py-1.5 px-1.5">K9/D9</th><th class="py-1.5 pl-1.5">RSI6</th></tr>`;
+        document.getElementById('super-table-body').innerHTML=rev.map(r=>`<tr><td class="py-1.5 pr-2 text-left font-sans">${r.d}</td><td class="py-1.5 px-1.5">${r.O}</td><td class="py-1.5 px-1.5">${r.H}</td><td class="py-1.5 px-1.5">${r.L}</td><td class="py-1.5 px-1.5 font-bold" style="color:${r.chg>=0?'#ef4444':'#10b981'}">${r.C}</td><td class="py-1.5 px-1.5 font-bold" style="color:${r.chg>=0?'#ef4444':'#10b981'}">${r.pct>0?'+':''}${r.pct.toFixed(2)}%</td><td class="py-1.5 px-1.5">${r.amp.toFixed(2)}%</td><td class="py-1.5 px-1.5">${r.vol.toLocaleString()}</td><td class="py-1.5 px-1.5">${r.k}/${r.d9}</td><td class="py-1.5 pl-1.5">${r.rsi}</td></tr>`).join('');
+      } else if(tblView==='chips'){
+        document.getElementById('super-table-head').innerHTML=`<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5 pr-2 text-left">日期</th><th class="py-1.5 px-1.5">收盤</th><th class="py-1.5 px-1.5">外資</th><th class="py-1.5 px-1.5">投信</th><th class="py-1.5 px-1.5">自營</th><th class="py-1.5 px-1.5">三大合計</th><th class="py-1.5 px-1.5">融資增減</th><th class="py-1.5 px-1.5">融資餘額</th><th class="py-1.5 px-1.5">融券</th><th class="py-1.5 pl-1.5">借券賣</th></tr>`;
+        document.getElementById('super-table-body').innerHTML=rev.map(r=>`<tr><td class="py-1.5 pr-2 text-left font-sans">${r.d}</td><td class="py-1.5 px-1.5 font-bold">${r.C}</td><td class="py-1.5 px-1.5">${fmt(r.f)}</td><td class="py-1.5 px-1.5">${fmt(r.t)}</td><td class="py-1.5 px-1.5">${fmt(r.dl)}</td><td class="py-1.5 px-1.5 font-bold">${fmt(r.instSum)}</td><td class="py-1.5 px-1.5">${fmt(r.mc)}</td><td class="py-1.5 px-1.5">${r.mb.toLocaleString()}</td><td class="py-1.5 px-1.5">${fmt(r.rc)}</td><td class="py-1.5 pl-1.5">${fmt(r.sbl)}</td></tr>`).join('');
+      } else {
+        document.getElementById('super-table-head').innerHTML=`<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5 pr-2 text-left">日期</th><th class="py-1.5 px-1.5">收盤</th><th class="py-1.5 px-1.5">漲跌%</th><th class="py-1.5 px-1.5">震幅%</th><th class="py-1.5 px-1.5">量(張)</th><th class="py-1.5 px-1.5">外資</th><th class="py-1.5 px-1.5">投信</th><th class="py-1.5 px-1.5">融資</th><th class="py-1.5 pl-1.5">借券賣</th></tr>`;
+        document.getElementById('super-table-body').innerHTML=rev.map(r=>`<tr><td class="py-1.5 pr-2 text-left font-sans">${r.d}</td><td class="py-1.5 px-1.5 font-bold" style="color:${r.chg>=0?'#ef4444':'#10b981'}">${r.C}</td><td class="py-1.5 px-1.5 font-bold" style="color:${r.chg>=0?'#ef4444':'#10b981'}">${r.pct>0?'+':''}${r.pct.toFixed(2)}%</td><td class="py-1.5 px-1.5">${r.amp.toFixed(2)}%</td><td class="py-1.5 px-1.5">${r.vol.toLocaleString()}</td><td class="py-1.5 px-1.5">${fmt(r.f)}</td><td class="py-1.5 px-1.5">${fmt(r.t)}</td><td class="py-1.5 px-1.5">${fmt(r.mc)}</td><td class="py-1.5 pl-1.5">${fmt(r.sbl)}</td></tr>`).join('');
+      }
+    }
+
+    // ===== REMAINING CHART RENDERERS (INTRADAY, WEEKLY, CHIPS, PEERS, BACKTEST, NEWS) =====
+    function renderIntradayTable() {
+      const s=INTRADAY_CACHE[activeScen], rows=[];
+      for(let m=0;m<=270;m+=15){const pt=s[m];let sv=0;for(let k=m;k<=Math.min(270,m+14);k++)sv+=s[k].vol;const col=pt.pct>=0?'#ef4444':'#10b981';rows.push(`<tr><td class="py-1.5 pr-2 text-left font-bold">${pt.time}</td><td class="py-1.5 px-1.5 font-bold" style="color:${col}">${pt.price.toFixed(1)}</td><td class="py-1.5 px-1.5" style="color:${col}">${pt.pct>0?'+':''}${pt.pct.toFixed(2)}%</td><td class="py-1.5 px-1.5" style="color:#f59e0b">${pt.vwap.toFixed(1)}</td><td class="py-1.5 px-1.5">${sv}</td><td class="py-1.5 pl-2 text-left font-sans text-[var(--muted-foreground)]">${pt.desc}</td></tr>`);}
+      document.getElementById('intraday-table-body').innerHTML=rows.join('');
+    }
+    function drawIntradayCharts() {
+      const pCanvas=document.getElementById('intraday-price-canvas'), vCanvas=document.getElementById('intraday-vol-canvas');
+      if(!pCanvas||!pCanvas.offsetParent) return;
+      const series=INTRADAY_CACHE[activeScen], tc=twColors(), cFg=cssVar('--foreground'), cMuted=cssVar('--muted-foreground'), cBorder=cssVar('--border');
+      const padL=54,padR=18,padT=14,padB=22, p1=setupHiDPI(pCanvas,225), ctx=p1.ctx; ctx.clearRect(0,0,p1.w,p1.h);
+      const plotW=p1.w-padL-padR, plotH=p1.h-padT-padB, xOf=m=>padL+(m/270)*plotW, yOf=p=>padT+((975-p)/120)*plotH, yPrev=yOf(PREV_CLOSE);
+      ctx.font='11px monospace';
+      [865,893,920,944.2,965].forEach(lv=>{const y=yOf(lv);ctx.strokeStyle=lv===893?cMuted:lv===944.2?tc.ma20:cBorder;ctx.lineWidth=lv===893||lv===944.2?1.4:1;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(p1.w-padR,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=lv===944.2?tc.ma20:cMuted;ctx.textAlign='right';ctx.fillText(lv===893?'平893':lv===944.2?'5MA':lv.toString(),padL-5,y+4);});
+      ctx.save();ctx.beginPath();ctx.rect(padL,padT,plotW,yPrev-padT);ctx.clip();ctx.fillStyle=tc.up+'26';ctx.beginPath();ctx.moveTo(xOf(0),yPrev);series.forEach(pt=>ctx.lineTo(xOf(pt.m),yOf(pt.price)));ctx.lineTo(xOf(270),yPrev);ctx.closePath();ctx.fill();ctx.restore();
+      ctx.save();ctx.beginPath();ctx.rect(padL,yPrev,plotW,padT+plotH-yPrev);ctx.clip();ctx.fillStyle=tc.down+'26';ctx.beginPath();ctx.moveTo(xOf(0),yPrev);series.forEach(pt=>ctx.lineTo(xOf(pt.m),yOf(pt.price)));ctx.lineTo(xOf(270),yPrev);ctx.closePath();ctx.fill();ctx.restore();
+      ctx.strokeStyle=tc.ma10;ctx.lineWidth=1.8;ctx.beginPath();series.forEach((pt,i)=>{if(i===0)ctx.moveTo(xOf(pt.m),yOf(pt.vwap));else ctx.lineTo(xOf(pt.m),yOf(pt.vwap));});ctx.stroke();
+      for(let i=1;i<series.length;i++){const a=series[i-1],b=series[i];ctx.strokeStyle=b.price>=PREV_CLOSE?tc.up:tc.down;ctx.lineWidth=2.3;ctx.beginPath();ctx.moveTo(xOf(a.m),yOf(a.price));ctx.lineTo(xOf(b.m),yOf(b.price));ctx.stroke();}
+      [0,30,60,90,120,150,180,210,240,270].forEach(m=>{ctx.fillStyle=cMuted;ctx.textAlign='center';ctx.fillText(fmtMin(m),xOf(m),p1.h-5);});
+      const cur=series[minIdx], hx=xOf(cur.m), hy=yOf(cur.price);
+      ctx.strokeStyle=cFg;ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(hx,padT);ctx.lineTo(hx,p1.h-padB);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=cur.price>=PREV_CLOSE?tc.up:tc.down;ctx.beginPath();ctx.arc(hx,hy,4.5,0,Math.PI*2);ctx.fill();
+      const v1=setupHiDPI(vCanvas,75), vctx=v1.ctx; vctx.clearRect(0,0,v1.w,v1.h); const maxV=Math.max(...series.map(p=>p.vol))*1.15;
+      for(let m=0;m<=270;m+=2){const pt=series[m],top=6+((maxV-pt.vol)/maxV)*56;vctx.fillStyle=pt.price>=PREV_CLOSE?tc.up:tc.down;vctx.fillRect(xOf(m)-1,top,Math.max(2,plotW/145),62-top);}
+      vctx.strokeStyle=cFg;vctx.lineWidth=1;vctx.setLineDash([3,3]);vctx.beginPath();vctx.moveTo(hx,6);vctx.lineTo(hx,62);vctx.stroke();vctx.setLineDash([]);
+      const col=cur.pct>=0?tc.up:tc.down;
+      document.getElementById('min-readout').innerHTML=`<span class="px-2 py-0.5 rounded font-bold bg-[var(--secondary)]">⏱️ ${cur.time}</span><span>預估價：<strong style="color:${col}">${cur.price.toFixed(1)} (${cur.pct>0?'+':''}${cur.pct.toFixed(2)}%)</strong></span><span>VWAP：<strong style="color:${tc.ma10}">${cur.vwap.toFixed(1)}</strong></span><span>量：<strong>${cur.vol}張</strong></span><span class="font-sans text-[var(--muted-foreground)]">｜${cur.desc}</span>`;
+      document.getElementById('min-slider').value=minIdx;
+    }
+    function drawWeeklyChart() {
+      const canvas=document.getElementById('weekly-canvas'); if(!canvas||!canvas.offsetParent) return;
+      const {ctx,w,h}=setupHiDPI(canvas,185); ctx.clearRect(0,0,w,h);
+      const tc=twColors(),cMuted=cssVar('--muted-foreground'),cBorder=cssVar('--border');
+      const pts=[{lbl:'12/24(實)',p:893,lo:862,hi:909,real:true},{lbl:'12/28(一)',p:914,lo:872,hi:944},{lbl:'12/29(二)',p:903,lo:880,hi:935},{lbl:'12/30(三)',p:919,lo:892,hi:948},{lbl:'12/31(封關)',p:927,lo:900,hi:955},{lbl:'01/04(紅盤)',p:947,lo:915,hi:983}];
+      const padL=52,padR=20,padT=16,padB=26,plotW=w-padL-padR,plotH=h-padT-padB,xOf=i=>padL+(i/5)*plotW,yOf=p=>padT+((1000-p)/150)*plotH;
+      ctx.font='11px monospace'; [860,900,944,983].forEach(lv=>{const y=yOf(lv);ctx.strokeStyle=lv===944?tc.ma10:lv===983?tc.down:cBorder;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(w-padR,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=lv===944?tc.ma10:lv===983?tc.down:cMuted;ctx.textAlign='right';ctx.fillText(lv===944?'5MA':lv===983?'月線':lv.toString(),padL-5,y+4);});
+      ctx.fillStyle=tc.sim+'26';ctx.beginPath();pts.forEach((pt,i)=>{if(i===0)ctx.moveTo(xOf(i),yOf(pt.hi));else ctx.lineTo(xOf(i),yOf(pt.hi));});for(let i=5;i>=0;i--)ctx.lineTo(xOf(i),yOf(pts[i].lo));ctx.closePath();ctx.fill();
+      ctx.strokeStyle=tc.sim;ctx.lineWidth=2.5;ctx.setLineDash([7,4]);ctx.beginPath();pts.forEach((pt,i)=>{if(i===0)ctx.moveTo(xOf(i),yOf(pt.p));else ctx.lineTo(xOf(i),yOf(pt.p));});ctx.stroke();ctx.setLineDash([]);
+      pts.forEach((pt,i)=>{const x=xOf(i),y=yOf(pt.p);ctx.fillStyle=pt.real?tc.up:tc.sim;ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();ctx.fillStyle=pt.real?tc.up:cssVar('--foreground');ctx.textAlign='center';ctx.font='bold 11px monospace';ctx.fillText(pt.p.toString(),x,y-8);ctx.fillStyle=cMuted;ctx.font='11px sans-serif';ctx.fillText(pt.lbl,x,h-5);});
+    }
+    function drawChipChart() {
+      const canvas=document.getElementById('chip-canvas'); if(!canvas||!canvas.offsetParent) return;
+      const data=getChipDataset(), tc=twColors(), cFg=cssVar('--foreground'), cMuted=cssVar('--muted-foreground'), cBorder=cssVar('--border');
+      if(chipHoverIdx>=data.length) chipHoverIdx=data.length-1;
+      const {ctx,w,h}=setupHiDPI(canvas,170); ctx.clearRect(0,0,w,h);
+      const padL=60,padR=16,padT=16,padB=24,plotW=w-padL-padR,plotH=h-padT-padB,vals=data.map(r=>r[activeChip]||0),maxA=Math.max(20,...vals.map(v=>Math.abs(v)))*1.18,stepX=plotW/data.length,xOf=i=>padL+(i+0.5)*stepX,yOf=v=>padT+((maxA-v)/(2*maxA))*plotH,y0=yOf(0);
+      ctx.font='11px monospace'; [-maxA*0.7,0,maxA*0.7].forEach(lv=>{const y=yOf(lv);ctx.strokeStyle=lv===0?cFg:cBorder;ctx.lineWidth=lv===0?1.2:1;ctx.setLineDash(lv===0?[]:[3,3]);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(w-padR,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=cMuted;ctx.textAlign='right';ctx.fillText(Math.round(lv).toLocaleString(),padL-5,y+4);});
+      const bw=Math.max(12,Math.min(44,stepX*0.52));
+      data.forEach((r,i)=>{const v=r[activeChip]||0,cx=xOf(i),yv=yOf(v);ctx.fillStyle=v>=0?tc.up:tc.down;ctx.fillRect(cx-bw/2,Math.min(y0,yv),bw,Math.max(2,Math.abs(yv-y0)));if(chipTf!=='daily'){ctx.fillStyle=v>=0?tc.up:tc.down;ctx.textAlign='center';ctx.font='bold 11px monospace';ctx.fillText((v>0?'+':'')+v.toLocaleString(),cx,v>=0?yv-4:yv+12);}if(chipTf!=='daily'||i%2===0||i===data.length-1){ctx.fillStyle=cMuted;ctx.textAlign='center';ctx.font='11px sans-serif';ctx.fillText(r.d,cx,h-5);}});
+      const dr=data[chipHoverIdx],dv=dr[activeChip]||0;
+      document.getElementById('chip-readout').innerHTML=`<span><strong>${dr.d}</strong>｜選定項目：<strong style="color:${dv>=0?tc.up:tc.down}">${dv>0?'+':''}${dv.toLocaleString()} 張</strong></span><span class="text-[var(--muted-foreground)]">外資 ${dr.f>0?'+':''}${dr.f}｜投信 ${dr.t>0?'+':''}${dr.t}｜三大合計 ${dr.instSum>0?'+':''}${dr.instSum}</span>`;
+    }
+    function drawPeerComparison() {
+      const peer=PEERS[activePeer], tc=twColors(), cFg=cssVar('--foreground'), cMuted=cssVar('--muted-foreground'), cBorder=cssVar('--border');
+      document.getElementById('peer-col-name').textContent=peer.name;
+      document.getElementById('peer-legend-box').innerHTML=`左紅綠柱＝${peer.name} 漲跌%｜右藍柱＝光聖 (6442) 漲跌%`;
+      document.getElementById('peer-table-body').innerHTML=PEER_DATES.map((dt,i)=>{const pd=peer.data[i],ez=EZ_5D[i];return `<tr><td class="py-1 pr-2 text-left font-sans">${dt}</td><td class="py-1 px-1.5 font-bold">${pd.c.toFixed(1)}</td><td class="py-1 px-1.5 font-bold" style="color:${pd.p>=0?'#ef4444':'#10b981'}">${pd.p>0?'+':''}${pd.p.toFixed(2)}%</td><td class="py-1 px-1.5">${ez.c}</td><td class="py-1 pl-1.5 font-bold" style="color:${ez.p>=0?'#ef4444':'#10b981'}">${ez.p>0?'+':''}${ez.p.toFixed(2)}%</td></tr>`;}).reverse().join('');
+      document.getElementById('peer-links').innerHTML=`<a href="${peer.yahoo}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">Yahoo ${peer.name} ↗</a><span>|</span><a href="${peer.goodinfo}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">Goodinfo ↗</a>`;
+      const canvas=document.getElementById('peer-canvas'); if(!canvas||!canvas.offsetParent) return;
+      const {ctx,w,h}=setupHiDPI(canvas,170); ctx.clearRect(0,0,w,h);
+      const padL=44,padR=14,padT=14,padB=24,plotW=w-padL-padR,plotH=h-padT-padB,stepX=plotW/5,xOf=i=>padL+(i+0.5)*stepX,yOf=v=>padT+((11.5-v)/23)*plotH,y0=yOf(0);
+      ctx.font='11px monospace'; [-10,0,10].forEach(lv=>{const y=yOf(lv);ctx.strokeStyle=lv===0?cFg:cBorder;ctx.setLineDash(lv===0?[]:[3,3]);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(w-padR,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=cMuted;ctx.textAlign='right';ctx.fillText((lv>0?'+':'')+lv+'%',padL-5,y+4);});
+      const bw=Math.max(10,Math.min(18,stepX*0.28));
+      PEER_DATES.forEach((dt,i)=>{const cx=xOf(i),pd=peer.data[i],ez=EZ_5D[i];ctx.fillStyle=pd.p>=0?tc.up:tc.down;ctx.fillRect(cx-bw-2,Math.min(y0,yOf(pd.p)),bw,Math.max(2,Math.abs(yOf(pd.p)-y0)));ctx.fillStyle=tc.sim;ctx.fillRect(cx+2,Math.min(y0,yOf(ez.p)),bw,Math.max(2,Math.abs(yOf(ez.p)-y0)));ctx.fillStyle=cMuted;ctx.textAlign='center';ctx.fillText(dt,cx,h-5);});
+    }
+    function renderBtMeta() {
+      const kpis=document.getElementById('bt-kpis');
+      if(btMode==='ytd'){document.getElementById('bt-chart-title').textContent='2026 全年（01月–12月）月度回測';document.getElementById('bt-table-title').textContent='2026 全年 12 個月明細（v1.3）';kpis.innerHTML=`<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">全年方向命中</div><div class="text-xl font-bold font-mono" style="color:#ef4444;">100%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">全年月 MAE</div><div class="text-xl font-bold font-mono" style="color:#3b82f6;">7.41%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">全年月 RMSE</div><div class="text-xl font-bold font-mono">9.24%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">PE 估值壓縮</div><div class="text-xl font-bold font-mono">50.8x→18.2x</div></div>`;document.getElementById('bt-table-head').innerHTML=`<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5 pr-2 text-left">月份</th><th class="py-1.5 px-1.5">實際</th><th class="py-1.5 px-1.5">v1.3</th><th class="py-1.5 px-1.5">v1.2點</th><th class="py-1.5 px-1.5">實際%</th><th class="py-1.5 px-1.5">模擬%</th><th class="py-1.5 px-1.5">誤差</th><th class="py-1.5 pl-2 text-left">轉折</th></tr>`;document.getElementById('bt-table-body').innerHTML=[...BT_YTD].reverse().map(r=>`<tr><td class="py-1.5 pr-2 text-left font-sans font-bold">${r.d}</td><td class="py-1.5 px-1.5 font-bold">${r.act}</td><td class="py-1.5 px-1.5 font-bold" style="color:#3b82f6;">${r.sim.toFixed(1)}</td><td class="py-1.5 px-1.5 text-[var(--muted-foreground)]">${r.prevDot.toFixed(1)}</td><td class="py-1.5 px-1.5" style="color:${r.actRet>=0?'#ef4444':'#10b981'}">${r.actRet>0?'+':''}${r.actRet.toFixed(2)}%</td><td class="py-1.5 px-1.5" style="color:${r.simRet>=0?'#ef4444':'#10b981'}">${r.simRet>0?'+':''}${r.simRet.toFixed(2)}%</td><td class="py-1.5 px-1.5">${r.err>0?'+':''}${r.err.toFixed(2)}%</td><td class="py-1.5 pl-2 text-left font-sans text-[var(--muted-foreground)]">${r.note}</td></tr>`).join('');}
+      else{document.getElementById('bt-chart-title').textContent='2026年12月 17 日逐日回測';document.getElementById('bt-table-title').textContent='2026年12月 17 日明細（v1.2）';kpis.innerHTML=`<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">12月逐日 MAE</div><div class="text-xl font-bold font-mono" style="color:#3b82f6;">3.21%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">12月逐日 RMSE</div><div class="text-xl font-bold font-mono" style="color:#3b82f6;">3.99%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">方向命中率</div><div class="text-xl font-bold font-mono" style="color:#ef4444;">82.4%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">平均日震幅</div><div class="text-xl font-bold font-mono">8.31%</div></div>`;document.getElementById('bt-table-head').innerHTML=`<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5 pr-2 text-left">日期</th><th class="py-1.5 px-1.5">實際</th><th class="py-1.5 px-1.5">v1.2</th><th class="py-1.5 px-1.5">v1.1點</th><th class="py-1.5 px-1.5">實際%</th><th class="py-1.5 px-1.5">模擬%</th><th class="py-1.5 px-1.5">誤差</th><th class="py-1.5 pl-1.5 text-center">命中</th></tr>`;document.getElementById('bt-table-body').innerHTML=[...BT_DEC].reverse().map(r=>`<tr><td class="py-1.5 pr-2 text-left font-sans">${r.d}</td><td class="py-1.5 px-1.5 font-bold">${r.act}</td><td class="py-1.5 px-1.5 font-bold" style="color:#3b82f6;">${r.sim.toFixed(1)}</td><td class="py-1.5 px-1.5 text-[var(--muted-foreground)]">${r.prevDot.toFixed(1)}</td><td class="py-1.5 px-1.5" style="color:${r.actRet>=0?'#ef4444':'#10b981'}">${r.actRet>0?'+':''}${r.actRet.toFixed(2)}%</td><td class="py-1.5 px-1.5" style="color:${r.simRet>=0?'#ef4444':'#10b981'}">${r.simRet>0?'+':''}${r.simRet.toFixed(2)}%</td><td class="py-1.5 px-1.5">${r.err>0?'+':''}${r.err.toFixed(2)}%</td><td class="py-1.5 pl-1.5 text-center">${r.dh?'✅':'❌'}/${r.ah?'✅':'❌'}</td></tr>`).join('');}
+    }
+    function drawBacktestCharts() {
+      const cCanvas=document.getElementById('bt-close-canvas'), bCanvas=document.getElementById('bt-bar-canvas'); if(!cCanvas||!cCanvas.offsetParent) return;
+      const arr=btMode==='ytd'?BT_YTD:BT_DEC; if(btHoverIdx>=arr.length) btHoverIdx=arr.length-1;
+      const tc=twColors(),cFg=cssVar('--foreground'),cMuted=cssVar('--muted-foreground'),cBorder=cssVar('--border');
+      const padL=54,padR=76,padT=14,padB=20, c1=setupHiDPI(cCanvas,205), ctx=c1.ctx; ctx.clearRect(0,0,c1.w,c1.h);
+      const plotW=c1.w-padL-padR, plotH=c1.h-padT-padB, stepX=plotW/arr.length, xOf=i=>padL+(i+0.5)*stepX, maxP=btMode==='ytd'?2300:1230, yOf=p=>padT+((maxP-p)/(maxP-800))*plotH;
+      ctx.font='11px monospace'; (btMode==='ytd'?[900,1300,1700,2100]:[850,950,1050,1150]).forEach(p=>{const y=yOf(p);ctx.strokeStyle=cBorder;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(c1.w-padR,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=cMuted;ctx.textAlign='right';ctx.fillText(p.toString(),padL-5,y+4);});
+      arr.forEach((r,i)=>{ctx.strokeStyle=tc.ma10;ctx.lineWidth=1.7;ctx.beginPath();ctx.arc(xOf(i),yOf(r.prevDot),3.2,0,Math.PI*2);ctx.stroke();});
+      ctx.strokeStyle=tc.sim;ctx.lineWidth=2.2;ctx.setLineDash([7,4]);ctx.beginPath();arr.forEach((r,i)=>{if(i===0)ctx.moveTo(xOf(i),yOf(r.sim));else ctx.lineTo(xOf(i),yOf(r.sim));});ctx.stroke();ctx.setLineDash([]);
+      ctx.strokeStyle=tc.up;ctx.lineWidth=2.8;ctx.beginPath();arr.forEach((r,i)=>{if(i===0)ctx.moveTo(xOf(i),yOf(r.act));else ctx.lineTo(xOf(i),yOf(r.act));});ctx.stroke();
+      const c2=setupHiDPI(bCanvas,180), bctx=c2.ctx; bctx.clearRect(0,0,c2.w,c2.h);
+      const minR=btMode==='ytd'?-36:-11.5, maxR=btMode==='ytd'?46:11.5, byOf=v=>14+((maxR-v)/(maxR-minR))*142, y0=byOf(0), barW=Math.max(6,Math.min(16,stepX*0.34));
+      bctx.font='11px monospace'; (btMode==='ytd'?[-30,-15,0,15,30]:[-10,-5,0,5,10]).forEach(lv=>{const y=byOf(lv);bctx.strokeStyle=lv===0?cFg:cBorder;bctx.setLineDash(lv===0?[]:[3,3]);bctx.beginPath();bctx.moveTo(padL,y);bctx.lineTo(c2.w-padR,y);bctx.stroke();bctx.setLineDash([]);bctx.fillStyle=cMuted;bctx.textAlign='right';bctx.fillText((lv>0?'+':'')+lv+'%',padL-5,y+4);});
+      arr.forEach((r,i)=>{const cx=xOf(i);bctx.fillStyle=r.actRet>=0?tc.up:tc.down;bctx.fillRect(cx-barW-1,Math.min(y0,byOf(r.actRet)),barW,Math.max(2,Math.abs(byOf(r.actRet)-y0)));bctx.fillStyle=tc.sim;bctx.fillRect(cx+1,Math.min(y0,byOf(r.simRet)),barW,Math.max(2,Math.abs(byOf(r.simRet)-y0)));if(btMode==='ytd'||i%2===0||i===arr.length-1){bctx.fillStyle=cMuted;bctx.textAlign='center';bctx.fillText(r.d,cx,c2.h-5);}});
+      const r=arr[btHoverIdx]; document.getElementById('bt-readout').innerHTML=`<span class="font-bold">${r.d}</span><span>實際：<strong>${r.act} (${r.actRet>0?'+':''}${r.actRet.toFixed(2)}%)</strong></span><span>模擬：<strong style="color:${tc.sim}">${r.sim.toFixed(1)} (${r.simRet>0?'+':''}${r.simRet.toFixed(2)}%)</strong></span><span>誤差：<strong>${r.err>0?'+':''}${r.err.toFixed(2)}%</strong></span><span class="text-[var(--muted-foreground)]">上一版點：${r.prevDot.toFixed(1)}</span>`;
+    }
+
+    // Static renders
+    document.getElementById('weekly-cards').innerHTML=WEEKLY.map(w=>{const col=w.close===null?'var(--muted-foreground)':w.ret>=0?'#ef4444':'#10b981';return `<div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5"><div class="flex items-center justify-between"><span class="font-bold">${w.d}</span><span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] font-semibold">${w.tag}</span></div><div class="flex justify-between font-mono"><span class="font-bold" style="color:${col};">${w.close===null?'休市':w.close+' 元'}</span><span class="font-bold" style="color:${col};">${w.close===null?'—':(w.ret>0?'+':'')+w.ret.toFixed(2)+'%'}</span></div><ul class="list-disc pl-4 space-y-0.5 text-[var(--muted-foreground)]">${w.reasons.map(rs=>`<li>${rs}</li>`).join('')}</ul><div class="pt-1 border-t border-[var(--border)]"><strong>操作：</strong>${w.action}</div></div>`;}).join('');
+    function renderNews(filter='all'){const fl=NEWS_DATA.filter(i=>filter==='all'?true:filter==='short'?i.horizon==='short':filter==='long'?i.horizon==='long':filter==='important'?i.score>=5:i.direction===filter);const secs=[];const s=fl.filter(i=>i.horizon==='short'),l=fl.filter(i=>i.horizon==='long');if(s.length)secs.push({t:'⚡ 近期 (1–2 週)',items:s});if(l.length)secs.push({t:'🔭 長遠 (1–12 月)',items:l});document.getElementById('news-list').innerHTML=secs.map(sec=>`<div class="space-y-2"><h2 class="text-xs font-bold text-[var(--muted-foreground)] px-1">${sec.t}</h2>${sec.items.map(it=>{const col=it.sign==='+'?'#ef4444':it.sign==='-'?'#10b981':'#f59e0b';return `<article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1.5"><div class="flex flex-wrap justify-between gap-2 text-xs"><div class="flex gap-1.5"><span class="px-1.5 py-0.5 rounded font-mono font-bold bg-[var(--secondary)]">#${it.rank}</span><span class="px-2 py-0.5 rounded font-mono font-bold border" style="border-color:${col};color:${col};">${it.sign}${it.score.toFixed(1)} 分</span><span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${it.tag}</span></div><span class="font-mono bg-[var(--background)] border border-[var(--card-border)] px-2 py-0.5 rounded">🕒 ${it.date}</span></div><h3 class="text-sm font-bold"><a href="${it.url}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--link)] hover:underline">${it.title} ↗</a></h3><p class="text-xs text-[var(--muted-foreground)]">${it.summary}</p><div class="text-xs text-[var(--muted-foreground)]">出處：<a href="${it.url}" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">${it.source} ↗</a></div></article>`;}).join('')}</div>`).join('');}
+
+    function redrawAll() { drawRadar(); drawIntradayCharts(); drawWeeklyChart(); drawTechCharts(); drawChipChart(); drawPeerComparison(); drawIntelCharts(); drawBacktestCharts(); }
+
+    // Event bindings
+    document.getElementById('open-calc-btn').addEventListener('click', () => toggleCalc(true));
+    document.getElementById('close-calc-btn').addEventListener('click', () => toggleCalc(false));
+    document.getElementById('calc-backdrop').addEventListener('click', () => toggleCalc(false));
+    document.querySelectorAll('.quick-to-calc').forEach(b=>b.addEventListener('click',()=>{document.getElementById('c-entry').value=b.dataset.entry;document.getElementById('c-stop').value=b.dataset.stop;document.getElementById('c-target').value=b.dataset.target;runCalc();toggleCalc(true);}));
+    document.getElementById('portal-menu-btn').addEventListener('click', e => { e.stopPropagation(); document.getElementById('portal-menu').classList.toggle('hidden'); });
+    document.addEventListener('click', () => document.getElementById('portal-menu').classList.add('hidden'));
+
+    // Checklist live warning counter
+    document.querySelectorAll('.warn-chk').forEach(chk => chk.addEventListener('change', () => {
+      const cnt = document.querySelectorAll('.warn-chk:checked').length;
+      const st = document.getElementById('checklist-status');
+      if (cnt === 0) { st.textContent = '0/3 觸發・正常觀察'; st.style.color = ''; st.style.borderColor = ''; }
+      else if (cnt === 1) { st.textContent = '⚠️ 1/3 觸發・提高警覺不追高'; st.style.color = '#f59e0b'; st.style.borderColor = '#f59e0b'; }
+      else { st.textContent = `🚨 ${cnt}/3 觸發・建議觀望／嚴格停損！`; st.style.color = '#ef4444'; st.style.borderColor = '#ef4444'; }
+    }));
+
+    document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));btn.classList.add('active');document.getElementById('tab-'+btn.dataset.tab).classList.remove('hidden');requestAnimationFrame(redrawAll);}));
+    document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>requestAnimationFrame(redrawAll)));
+    document.querySelectorAll('.scen-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.scen-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeScen=b.dataset.scen;renderIntradayTable();requestAnimationFrame(drawIntradayCharts);}));
+    document.getElementById('min-slider').addEventListener('input',e=>{minIdx=parseInt(e.target.value,10);drawIntradayCharts();});
+    ['intraday-price-canvas','intraday-vol-canvas'].forEach(id=>document.getElementById(id).addEventListener('mousemove',e=>{const rect=e.target.getBoundingClientRect(),m=Math.max(0,Math.min(270,Math.round(((e.clientX-rect.left-54)/(rect.width-72))*270)));if(m!==minIdx){minIdx=m;drawIntradayCharts();}}));
+    document.querySelectorAll('.ev-jump').forEach(b=>b.addEventListener('click',()=>{hoverIdx=parseInt(b.dataset.idx,10);drawTechCharts();}));
+    ['chk-ma5','chk-ma10','chk-vp','chk-ev'].forEach(id=>document.getElementById(id).addEventListener('change',drawTechCharts));
+    document.querySelectorAll('.sub-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sub-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeSub=b.dataset.sub;drawTechCharts();}));
+    ['kline-canvas','sub-canvas'].forEach(id=>document.getElementById(id).addEventListener('mousemove',e=>{const rect=e.target.getBoundingClientRect(),padL=54,padR=document.getElementById('chk-vp').checked?110:18,idx=Math.floor(((e.clientX-rect.left-padL)/(rect.width-padL-padR))*DAILY.length);if(idx>=0&&idx<DAILY.length&&idx!==hoverIdx){hoverIdx=idx;drawTechCharts();}}));
+    document.querySelectorAll('.chip-tf-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip-tf-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');chipTf=b.dataset.tf;chipHoverIdx=getChipDataset().length-1;renderSuperTable();requestAnimationFrame(drawChipChart);}));
+    document.querySelectorAll('.chip-pill').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip-pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeChip=b.dataset.chip;requestAnimationFrame(drawChipChart);}));
+    document.querySelectorAll('.tbl-view-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tbl-view-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');tblView=b.dataset.view;renderSuperTable();}));
+    document.getElementById('chip-canvas').addEventListener('mousemove',e=>{const rect=e.target.getBoundingClientRect(),d=getChipDataset(),idx=Math.floor(((e.clientX-rect.left-60)/(rect.width-76))*d.length);if(idx>=0&&idx<d.length&&idx!==chipHoverIdx){chipHoverIdx=idx;drawChipChart();}});
+    document.querySelectorAll('.peer-pill').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.peer-pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');activePeer=b.dataset.peer;requestAnimationFrame(drawPeerComparison);}));
+    document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mode-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');btMode=b.dataset.mode;btHoverIdx=(btMode==='ytd'?BT_YTD.length:BT_DEC.length)-1;renderBtMeta();requestAnimationFrame(drawBacktestCharts);}));
+    ['bt-close-canvas','bt-bar-canvas'].forEach(id=>document.getElementById(id).addEventListener('mousemove',e=>{const rect=e.target.getBoundingClientRect(),arr=btMode==='ytd'?BT_YTD:BT_DEC,idx=Math.floor(((e.clientX-rect.left-54)/(rect.width-130))*arr.length);if(idx>=0&&idx<arr.length&&idx!==btHoverIdx){btHoverIdx=idx;drawBacktestCharts();}}));
+    document.querySelectorAll('.calc-mode').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.calc-mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');calcMode=b.dataset.cmode;runCalc();}));
+    document.querySelectorAll('.preset-btn').forEach(b=>b.addEventListener('click',()=>{document.getElementById('c-entry').value=b.dataset.entry;document.getElementById('c-stop').value=b.dataset.stop;document.getElementById('c-target').value=b.dataset.target;runCalc();}));
+    ['c-maxloss','c-entry','c-stop','c-target','c-disc','c-side'].forEach(id=>document.getElementById(id).addEventListener('input',runCalc));
+    document.querySelectorAll('.filter-pill').forEach(p=>p.addEventListener('click',()=>{document.querySelectorAll('.filter-pill').forEach(x=>x.classList.remove('active'));p.classList.add('active');renderNews(p.dataset.filter);}));
+    window.addEventListener('resize',redrawAll); window.addEventListener('themechange',redrawAll);
+
+    runCalc(); renderIntradayTable(); renderSuperTable(); renderBtMeta(); renderNews('all');
+    requestAnimationFrame(redrawAll);
+  </script>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle-btn');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.classList.add('light');
+          if (btn) btn.textContent = '🌙';
+        } else {
+          root.classList.remove('light');
+          if (btn) btn.textContent = '☀️';
+        }
+        window.dispatchEvent(new Event('themechange'));
+      }
+      const saved = localStorage.getItem('ezconn_theme');
+      if (saved === 'light' || saved === 'dark') {
+        applyTheme(saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        applyTheme('light');
+      } else {
+        applyTheme('dark');
+      }
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const next = root.classList.contains('light') ? 'dark' : 'light';
+          localStorage.setItem('ezconn_theme', next);
+          applyTheme(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
