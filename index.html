@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>光聖 (6442.TW) AI 戰情室 v2.0｜12/29 07:00 盤前最終定案</title>
+  <title>光聖 (6442.TW) AI 戰情室 v2.0｜12/29 盤後復盤＆12/30 初版</title>
   <meta name="color-scheme" content="dark light" />
   <meta name="description" content="光聖 (6442.TW) AI 戰情室：隔日每分鐘走勢、籌碼K、三大法人日/週/月、估值河流與回測儀表板" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
@@ -58,7 +58,6 @@
   <!-- ==================== STICKY COMPACT QUOTE HEADER ==================== -->
   <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] shadow-sm">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2 space-y-2">
-      <!-- Top Single Compact Bar -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
           <div class="flex items-center gap-1.5">
@@ -66,11 +65,11 @@
             <span class="px-1.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)]">6442</span>
           </div>
           <div class="flex items-baseline gap-1.5 font-mono tabular">
-            <span class="text-lg sm:text-xl font-bold" style="color:#ef4444;">924.00</span>
-            <span class="text-xs font-bold" style="color:#ef4444;">▲+3.47% (+31)</span>
+            <span class="text-lg sm:text-xl font-bold" style="color:#ef4444;">995.00</span>
+            <span class="text-xs font-bold" style="color:#ef4444;">▲+7.68% (+71)</span>
           </div>
-          <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-xs font-semibold border border-[var(--warning)] text-[var(--warning)]">🔴 紅轉🟡黃觀察</span>
-          <span class="hidden md:inline-block text-xs text-[var(--muted-foreground)] font-mono">12/29定案 <strong style="color:#ef4444;">932(+0.87%)</strong>｜夜盤 <strong style="color:#ef4444;">V轉+644點</strong>｜沖 <strong style="color:#f59e0b;">75.3%</strong></span>
+          <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-xs font-semibold border border-[var(--warning)] text-[var(--warning)]">🟡 黃燈短波段（站上月線980）</span>
+          <span class="hidden md:inline-block text-xs text-[var(--muted-foreground)] font-mono">12/30初版 <strong style="color:#10b981;">982(-1.31%)</strong>｜外資 <strong style="color:#ef4444;">+204</strong>｜投信 <strong style="color:#10b981;">-285</strong></span>
         </div>
 
         <div class="flex items-center gap-1.5 text-xs">
@@ -108,7 +107,7 @@
       <!-- 4 Golden Tabs Bar -->
       <nav class="flex gap-1.5 overflow-x-auto whitespace-nowrap" role="tablist">
         <button class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] cursor-pointer transition" data-tab="warroom">
-          🎯 12/29 盤前定案（分鐘走勢＆整週）
+          🎯 12/30 戰情（分鐘走勢＆整週）
         </button>
         <button class="tab-btn px-3.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] cursor-pointer transition" data-tab="chipk">
           📈 K線・籌碼・同業（一體化）
@@ -129,30 +128,44 @@
     <!-- ==================== TAB 1: 今日戰情（開盤 60 秒決策室） ==================== -->
     <section id="tab-warroom" class="tab-panel space-y-4">
 
-      <!-- MORNING REVERSAL & DUAL-FORCE BANNER -->
+      <!-- POST-MARKET BREAKOUT & T+1 CAUTION BANNER -->
       <div class="bg-[var(--card)] border-2 border-[var(--warning)] rounded-xl p-3.5 space-y-1.5 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="font-bold text-sm" style="color:#f59e0b;">⚡ 07:17 盤前定案重校準：台指夜盤殺 550 點後狂飆 V 轉 +644 點 (38,627) ＆ 費半 ^SOX 翻紅 +0.84%！</span>
-          <span class="px-2 py-0.5 rounded font-mono font-bold" style="background:rgba(239,68,68,0.16); color:#ef4444;">12/29 定案 892 → 932 (+0.87%)</span>
+          <span class="font-bold text-sm" style="color:#ef4444;">🔥 12/29 爆量 2,838 張攻破 5MA ＆ 月線 (979.9) 摸 1,010 收 995 (+7.68%)；12/30 初版關注「投信 -285 張 ＆ 千元 5 元 Tick」回測換手</span>
+          <span class="px-2 py-0.5 rounded font-mono font-bold" style="background:rgba(16,185,129,0.16); color:#10b981;">12/30 初版基準 982 (-1.31%)</span>
         </div>
-        <p class="text-[var(--muted-foreground)]">① 昨夜古巴斷交＋伊朗拒談衝擊已由美股現貨消化（S&amp;P -0.16%、<strong>費半 9,825 +0.84%</strong>、<strong>AVGO +1.44%</strong>、<strong>FN +0.07%</strong>、WTI 平穩 ~$80.96），台指期夜盤強彈收 38,627（+644 點）；② 惟純光通訊受 1/1 出口法案壓抑仍收黑（<strong>LITE -1.95%、COHR -2.10%</strong>），疊加光聖 12/28 <strong>當沖比 75.26%、借券反增至 3,317 張</strong>＋今日 12/24 T+2 交割，預判今日「開高測 5MA (940.6) 後高檔震盪換手」，區間 <strong>888～958 元</strong>。</p>
+        <p class="text-[var(--muted-foreground)]">① 今日大盤暴漲 904 點（外資買 224 億）＋4 檔光通訊同業齊亮漲停，光聖完美觸發早盤偏強條件（量 &gt;2,300 張）收復月線；② 但<strong>投信逆勢重砍 -285 張</strong>（外資+204／三大合計-67），加上急漲 +7.68% 隔日慣性（12月4戰4次回踩）、台指夜盤衝 39,303 後回落至 ~38,859、UN 安理會召開古巴緊急會與荷莫茲油輪遇襲、1/1 出口法案僅剩 2 天，明（12/30）初版預估開高回測月線 <strong>979.9</strong> 換手（區間 <strong>950～1,035</strong>，明早 07:00 依美股收盤與資券 API 定案）。</p>
       </div>
 
       <!-- DATA FRESHNESS & 6-TRACK RADAR SELF-AUDIT GATE -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2 text-xs">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="font-bold text-sm">📋 8 大資料源新鮮度與 6 軌雙語雷達自檢（2026/12/29 07:17 盤前最終驗證）</span>
-          <span class="px-2 py-0.5 rounded-full font-semibold border" style="border-color:#10b981;color:#10b981;">✅ 8/8 全數最新・證交所 API ＋ 美股收盤終值零缺漏</span>
+          <span class="font-bold text-sm">📋 8 大資料源新鮮度與 6 軌雙語雷達自檢（2026/12/29 20:02 證交所 API 驗證）</span>
+          <span class="px-2 py-0.5 rounded-full font-semibold border border-[var(--warning)] text-[var(--warning)]">⚠️ 6/8 已最新・資券＆借券 20:02 證交所尚未釋出（嚴守不填 0 標待補）</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-1.5 font-mono">
-          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 1. 6軌地緣／5主線</div><div class="text-[var(--muted-foreground)]">12/29：古巴斷交／川普海峽說</div></div>
-          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 2. 夜盤終盤／油價</div><div class="text-[var(--muted-foreground)]">12/29晨：夜盤+644｜WTI $80.9</div></div>
-          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 3. 美股收盤(12/28)</div><div class="text-[var(--muted-foreground)]">SOX+0.84｜LITE-2%｜COHR-2.1%</div></div>
-          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 4. 光聖 OHLCV(API)</div><div class="text-[var(--muted-foreground)]">12/28：872/932/852/924</div></div>
-          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 5. 三大法人(T86 API)</div><div class="text-[var(--muted-foreground)]">12/28：外+95/投-50/自+9(+55)</div></div>
-          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 6. 資券/借券/當沖(API)</div><div class="text-[var(--muted-foreground)]">資+42｜借+20(3317)｜沖75.3%</div></div>
-          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 7. 同業與違約公告</div><div class="text-[var(--muted-foreground)]">12/28：5同業＋華星光/穩懋違約</div></div>
-          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 8. 匯率Δ／集保</div><div class="text-[var(--muted-foreground)]">台幣33.031(未&gt;33.2)／集保12/24</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 1. 6軌地緣／UN會議</div><div class="text-[var(--muted-foreground)]">12/29晚：UN緊急會/荷莫茲遇襲</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 2. 夜盤20:00／油價</div><div class="text-[var(--muted-foreground)]">夜盤38859震盪｜WTI $80.1–81.1</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 3. 美股盤前(22:30開)</div><div class="text-[var(--muted-foreground)]">NQ-0.34%｜US10Y 5.023%</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 4. 光聖 OHLCV(API)</div><div class="text-[var(--muted-foreground)]">12/29：929/1010/929/995</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 5. 三大法人(T86 API)</div><div class="text-[var(--muted-foreground)]">外+204/投-285/自+14(-67)</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--warning)]"><div class="font-sans font-bold text-[var(--warning)]">⚠️ 6. 12/29 資券／借券</div><div class="text-[var(--muted-foreground)]">當沖67.8%✅｜資券借券待07:00補</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 7. 同業與注意股</div><div class="text-[var(--muted-foreground)]">12/29：4同業漲停｜非注意股</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">✅ 8. 匯率Δ／集保</div><div class="text-[var(--muted-foreground)]">台幣33.025(+0.6分)／集保12/24</div></div>
+        </div>
+      </div>
+
+      <!-- 4-ALARM SYSTEMIC MONITOR STRIP -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold">🚨 外資歸隊／衝突失控 4 大提前警報線（截至 12/29 20:05 狀態）</span>
+          <span class="px-2 py-0.5 rounded font-semibold" style="background:rgba(16,185,129,0.14); color:#10b981;">目前 0/4 失控觸發（維持警覺）</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 font-mono">
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">1. 光通訊＆夜盤線</div><div class="text-[var(--muted-foreground)]">門檻：LITE/COHR≤-5%或夜殺≥300<br/>現況：夜盤 38,859 盤整 ✅</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">2. 能源與美債 10Y 線</div><div class="text-[var(--muted-foreground)]">門檻：WTI&gt;$85 或 US10Y&gt;5.15%<br/>現況：WTI $80.1–81｜10Y 5.02% ⚠️</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">3. 外資賣壓與匯率線</div><div class="text-[var(--muted-foreground)]">門檻：台幣破33.20且外資&lt;-200<br/>現況：台幣33.025／外資連3買+204 ✅</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]"><div class="font-sans font-bold">4. 借券＆防守位線</div><div class="text-[var(--muted-foreground)]">門檻：借券&gt;3,500且破20MA 980<br/>現況：收995站上月線｜借券待補 ⚠️</div></div>
         </div>
       </div>
 
@@ -160,13 +173,14 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
           <div>
-            <h2 class="text-sm font-bold">🔍 每日論點驗屍欄位（12/28 實盤核對 ＋ 昨夜緊急版 vs 今晨夜盤反轉自檢）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">12/28 收盤預估 909 vs 實收 924（誤差 -1.62%），且昨夜已透過官方 API 解密 12/28 急拉推手，今晨即時捕捉夜盤 -550 → +644 點大逆轉完成 07:17 雙時段校正。</p>
+            <h2 class="text-sm font-bold">🔍 每日論點驗屍欄位（12/29 盤前預估 vs 實盤 995 逐條驗屍：✅ 正確 / ❌ 錯誤 / ❓ 待定）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">12/29 收盤預估 932 vs 實收 995（誤差 -6.33%），方向（True）、震幅（8.77% 落於 6.5%–10.8%）、偏強觸發量能（&gt;2,300 張）皆命中，但嚴重低估同業 4 檔齊漲停外溢與投信倒貨 -285 張。</p>
           </div>
           <div class="flex flex-wrap gap-1 text-xs" id="audit-filters">
-            <button class="audit-pill active px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer font-semibold" data-af="all">全部 (12)</button>
-            <button class="audit-pill px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer font-semibold" data-af="right">✅ 正確/解密 (7)</button>
-            <button class="audit-pill px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer font-semibold" data-af="wrong">❌ 錯誤/待檢討 (5)</button>
+            <button class="audit-pill active px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer font-semibold" data-af="all">全部 (7)</button>
+            <button class="audit-pill px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer font-semibold" data-af="right">✅ 正確 (4)</button>
+            <button class="audit-pill px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer font-semibold" data-af="wrong">❌ 錯誤/低估 (2)</button>
+            <button class="audit-pill px-2.5 py-1 rounded-full border border-[var(--border)] cursor-pointer font-semibold" data-af="unknown">❓ 未知待定 (1)</button>
           </div>
         </div>
         <div id="audit-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
@@ -176,21 +190,21 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs">
         <div id="checklist-card" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-sm">🛡️ 今日（12/29）開盤看錯反面預警檢核（謹防開高走低當沖多殺多）</span>
+            <span class="font-bold text-sm">🛡️ 明日（12/30）開盤看錯反面預警檢核（千元 5 元 Tick ＆ 投信結帳戒備）</span>
             <span id="checklist-status" class="px-2 py-0.5 rounded-full font-semibold bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)]">0/3 觸發・正常觀察</span>
           </div>
           <div class="space-y-1.5">
             <label class="flex items-start gap-2 p-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] cursor-pointer">
               <input type="checkbox" class="warn-chk mt-0.5 accent-[var(--error)]" />
-              <span><strong>開高量縮警訊：</strong>隨夜盤 +644 點開高至 936–950，但 09:30 前預估全日量 &lt; 2,000 張 → 嚴禁追高，謹防 75.26% 當沖客逢高倒貨！</span>
+              <span><strong>千關爆量假突破警訊：</strong>早盤衝破 1,000 元（5 元一跳放大波動）但無法連續 15 分鐘站穩 VWAP，嚴禁追買防投信連砍＋當沖（67.8%）反手多殺多！</span>
             </label>
             <label class="flex items-start gap-2 p-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] cursor-pointer">
               <input type="checkbox" class="warn-chk mt-0.5 accent-[var(--error)]" />
-              <span><strong>光通訊分岐＋交割賣壓：</strong>LITE(-1.95%)/COHR(-2.10%) 收黑且華星光/波若威開低破平盤、光聖翻黑跌破 VWAP（防 12/24 順延 T+2 交割停損）。</span>
+              <span><strong>美股／地緣失控外溢：</strong>今晚美股大跌或 WTI 衝破 $85、UN 安理會後衝突升級，致明日早盤直接開低跌破月線 20MA（979.9）。</span>
             </label>
             <label class="flex items-start gap-2 p-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] cursor-pointer">
               <input type="checkbox" class="warn-chk mt-0.5 accent-[var(--error)]" />
-              <span><strong>破位停損鐵律：</strong>若 3,317 張借券續壓且有效跌破 10MA（916.3）／900 關卡，立即撤出短多，嚴禁攤平，退守 888–896。</span>
+              <span><strong>防守破位鐵律：</strong>有效跌破 965 元且同業漲停股出現開高翻黑，放棄隔日續攻假設，退守 5MA 937.6–942 停利／停損。</span>
             </label>
           </div>
         </div>
@@ -198,44 +212,44 @@
         <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="font-bold text-sm">🧭 v1.3 七因子評分（消息 42%＋夜盤費半 18%）</div>
-              <div class="text-[var(--muted-foreground)]">夜盤 +644/費半 +0.84% vs LITE -2%/當沖 75.3%</div>
+              <div class="font-bold text-sm">🧭 v1.3 七因子評分（消息 42%＋夜盤美期 18%）</div>
+              <div class="text-[var(--muted-foreground)]">站上月線 980＋同業齊噴 vs 投信-285＋急漲隔日拉回</div>
             </div>
             <span class="px-2.5 py-1 rounded-lg font-mono font-bold text-sm" style="background:rgba(245,158,11,0.16); color:#f59e0b;">52 / 100</span>
           </div>
           <div class="grid grid-cols-2 gap-1.5 font-mono">
-            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F7 地緣/消化(24%)</span><strong style="color:#10b981;">42</strong></div>
-            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F3 夜盤/矽光(18%)</span><strong style="color:#f59e0b;">58</strong></div>
-            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F1 直接事件(18%)</span><strong style="color:#ef4444;">62</strong></div>
-            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F2 法人/借券(18%)</span><strong style="color:#f59e0b;">50</strong></div>
-            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F4 技術/5MA(11%)</span><strong style="color:#f59e0b;">56</strong></div>
-            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F5 當沖/T+2(8%)</span><strong style="color:#10b981;">32</strong></div>
-            <div class="col-span-2 px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F6 大戶36%/PE底倉 (3%｜長線燈號主導)</span><strong style="color:#ef4444;">86</strong></div>
+            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F7 UN古巴/荷莫茲(24%)</span><strong style="color:#10b981;">40</strong></div>
+            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F3 夜盤/同業(18%)</span><strong style="color:#f59e0b;">58</strong></div>
+            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F1 直接事件(18%)</span><strong style="color:#ef4444;">64</strong></div>
+            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F2 投信-285(18%)</span><strong style="color:#10b981;">44</strong></div>
+            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F4 月線/乖離(11%)</span><strong style="color:#ef4444;">62</strong></div>
+            <div class="px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F5 當沖/5元Tick(8%)</span><strong style="color:#10b981;">45</strong></div>
+            <div class="col-span-2 px-2 py-1 rounded bg-[var(--background)] flex justify-between"><span class="font-sans">F6 大戶36%/PE 20.3x (3%｜長線燈號主導)</span><strong style="color:#ef4444;">86</strong></div>
           </div>
           <details class="pt-1">
             <summary class="cursor-pointer font-semibold text-[var(--link)] hover:underline">📐 展開 v1.3 七因子雷達圖＆多空拉鋸說明 ▾</summary>
             <div class="pt-2 space-y-1.5">
-              <div class="text-[var(--muted-foreground)]">美股現貨已消化古巴空襲且費半翻紅 +0.84%、台指夜盤狂飆 +644 點拉高 F3；但 LITE/COHR 收黑、當沖比 75.26%、借券 3,317 張零回補與 5MA(940.6) 反壓壓低 F5/F2，總分 52 分定位為「開高換手震盪盤」。</div>
+              <div class="text-[var(--muted-foreground)]">光聖收 995 站上月線(979.9)與 4 檔同業漲停大幅改善趨勢結構；但投信倒貨 -285 張、12月每次單日暴漲≥6.5%隔日皆呈震盪換手、加上 UN 安理會＆荷莫茲油輪遇襲與 1/1 出口法案倒數 2 天，初版定調「高檔回測月線 980 蓄勢」。</div>
               <canvas id="radar-canvas" height="215"></canvas>
             </div>
           </details>
         </div>
       </div>
 
-      <!-- HERO: 12/29 271-Minute Intraday Prediction -->
+      <!-- HERO: 12/30 271-Minute Intraday Prediction -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-bold">⏱️ 今日（2026/12/29 週二）全天 09:00–13:30 每分鐘盤勢走向預測（07:17 盤前定案）</h2>
+          <h2 class="text-sm font-bold">⏱️ 明日（2026/12/30 週三）全天 09:00–13:30 每分鐘盤勢走向預測（20:00 初版）</h2>
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <button class="quick-to-calc px-2.5 py-1 rounded-md border border-[var(--primary)] text-[var(--link)] font-semibold cursor-pointer hover:bg-[var(--background)]" data-entry="922" data-stop="905" data-target="954">🧮 帶入 12/29 實戰點位試算</button>
+            <button class="quick-to-calc px-2.5 py-1 rounded-md border border-[var(--primary)] text-[var(--link)] font-semibold cursor-pointer hover:bg-[var(--background)]" data-entry="978" data-stop="958" data-target="1020">🧮 帶入 12/30 回測月線試算</button>
             <details class="relative inline-block">
               <summary class="cursor-pointer px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] font-semibold text-[var(--link)]">📖 詳細說明＆超連結 ▾</summary>
               <div class="mt-1.5 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg space-y-1.5 text-xs max-w-md sm:absolute sm:right-0 sm:w-96 z-20">
                 <div class="font-bold">每分鐘走勢圖讀法（共 271 分鐘）</div>
-                <p class="text-[var(--muted-foreground)]">紅底區為高於昨日收盤（924）之上漲區、綠底區為下跌區；橘實線為盤中成交均價（VWAP）；紫色虛線為 5 日線反壓（940.6）；13:25–13:30 為尾盤 5 分鐘集合競價。</p>
+                <p class="text-[var(--muted-foreground)]">紅底區為高於今日收盤（995）之上漲區、綠底區為下跌區；橘實線為盤中成交均價（VWAP）；綠色虛線為 20 日月線支撐（979.9）；1,000 元以上每檔跳 5 元，務必改用限價單。</p>
                 <div class="flex flex-wrap gap-2 pt-1 border-t border-[var(--card-border)]">
                   <a href="https://tw.stock.yahoo.com/quote/6442.TW" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">Yahoo 6442 即時走勢 ↗</a>
-                  <a href="https://www.cmoney.tw/learn/course/technicalanalysisfast/topic/148" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">VWAP 當沖均價教學 ↗</a>
+                  <a href="https://www.twse.com.tw/zh/trading/information/stock-tick.html" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">千元 5 元 Tick 規則 ↗</a>
                 </div>
               </div>
             </details>
@@ -244,15 +258,15 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex flex-wrap gap-1.5" id="scen-switcher">
-            <button class="scen-btn active px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-scen="base">🎯 基準 (50%｜開高震盪收932)</button>
-            <button class="scen-btn px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-scen="bull">🚀 帶量破5MA (25%｜收958)</button>
-            <button class="scen-btn px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-scen="bear">🚨 開高走低 (25%｜收896)</button>
+            <button class="scen-btn active px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-scen="base">🎯 基準 (55%｜測月線收982)</button>
+            <button class="scen-btn px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-scen="bull">🚀 站穩千關 (25%｜收1,030)</button>
+            <button class="scen-btn px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-scen="bear">🚨 投信續壓 (20%｜收942)</button>
           </div>
           <div class="flex flex-wrap items-center gap-3 text-[var(--muted-foreground)]">
-            <span><span class="w-2.5 h-2.5 inline-block mr-1" style="background:rgba(239,68,68,0.35);border:1px solid #ef4444;"></span>漲區(&gt;924)</span>
-            <span><span class="w-2.5 h-2.5 inline-block mr-1" style="background:rgba(16,185,129,0.35);border:1px solid #10b981;"></span>跌區(&lt;924)</span>
+            <span><span class="w-2.5 h-2.5 inline-block mr-1" style="background:rgba(239,68,68,0.35);border:1px solid #ef4444;"></span>漲區(&gt;995)</span>
+            <span><span class="w-2.5 h-2.5 inline-block mr-1" style="background:rgba(16,185,129,0.35);border:1px solid #10b981;"></span>跌區(&lt;995)</span>
             <span style="color:#f59e0b;" class="font-semibold">━━ VWAP</span>
-            <span style="color:#a855f7;" class="font-semibold">┄┄ 5MA(940.6)</span>
+            <span style="color:#10b981;" class="font-semibold">┄┄ 20MA(979.9)</span>
           </div>
         </div>
 
@@ -272,14 +286,14 @@
       <!-- Full Week Path + 4-Week Outlook + 30-Day Calendar -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-bold">🗓️ 本週逐日走勢推演（12/28 實測 → 01/04）＆ 未來 4 週趨勢</h2>
+          <h2 class="text-sm font-bold">🗓️ 本週逐日走勢推演（12/28–29 實測 → 01/04）＆ 未來 4 週趨勢</h2>
           <div class="flex flex-wrap items-center gap-3 text-xs">
             <span class="text-[var(--muted-foreground)]"><strong style="color:#ef4444;">● 實收</strong>｜<strong style="color:#3b82f6;">┄┄ 預估收盤</strong>｜淺藍帶＝震幅</span>
             <details class="relative inline-block">
               <summary class="cursor-pointer px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--link)] font-semibold">📖 詳細說明＆央行連結 ▾</summary>
               <div class="mt-1.5 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg space-y-1.5 text-xs sm:absolute sm:right-0 sm:w-72 z-20">
                 <div class="font-bold">逐日路徑與轉折燈號說明</div>
-                <p class="text-[var(--muted-foreground)]">紅圓點為 12/24(893) 與 12/28(924) 實收，藍虛線為 v1.3 今晨定案之封關週至開紅盤收盤路徑，淺藍陰影帶為每日震幅區間；橘虛線為 5MA(940.6)、綠虛線為月線(983) 轉綠燈月持門檻。</p>
+                <p class="text-[var(--muted-foreground)]">紅圓點為 12/28(924) 與 12/29(995) 實收（今日已首度收復月線 979.9！），藍虛線為 v1.3 推估後續路徑，淺藍陰影帶為每日震幅區間；橘虛線為 5MA(937.6)、綠虛線為月線(979.9) 轉綠燈月持關鍵防守。</p>
                 <div class="space-y-1 pt-1 border-t border-[var(--card-border)]">
                   <a href="https://www.cbc.gov.tw/" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">中央銀行匯率統計 ↗</a>
                   <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">美國 Fed FOMC 會議 ↗</a>
@@ -292,17 +306,18 @@
         <div class="w-full overflow-x-auto"><div class="min-w-[560px]"><canvas id="weekly-canvas" height="185"></canvas></div></div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs" id="weekly-cards"></div>
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-2.5 pt-2 border-t border-[var(--border)] text-xs">
-          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-bold" style="color:#f59e0b;">第 1 週 (12/28–31)｜🔴→🟡 挑戰 5MA (888–972)</div><p class="text-[var(--muted-foreground)] mt-1">受夜盤 +644 點與費半 +0.84% 支撐上攻 5MA (940.6)，但須消化 75.26% 當沖＋3,317 借券空單與 1/1 出口法案落地。</p></div>
-          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-bold" style="color:#ef4444;">第 2 週 (01/04–08)｜🟡→🟢 營收決戰月線 (935–1,040)</div><p class="text-[var(--muted-foreground)] mt-1">1/10 前 12 月營收 MoM 若翻正，有望複製 8 月估值修復，帶量站穩月線 983 轉綠燈月持！</p></div>
-          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-bold" style="color:#3b82f6;">第 3–4 週 (01/11–29)｜財報 vs FOMC (950–1,140)</div><p class="text-[var(--muted-foreground)] mt-1">美系 CSP 資本支出展望對決 01/26–27 FOMC 決議、BOJ 1.5% 緊縮效應與古巴／美伊地緣變化。</p></div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-bold" style="color:#f59e0b;">第 1 週 (12/28–31)｜🟡 黃燈攻防月線 (950–1,035)</div><p class="text-[var(--muted-foreground)] mt-1">12/29 已收復月線 979.9，年底最後兩日觀察投信 -285 張是否停砍與能否守穩 980、避開 1/1 法案生效連假風險。</p></div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-bold" style="color:#ef4444;">第 2 週 (01/04–08)｜🟢 外資歸隊×12月營收決戰 (975–1,100)</div><p class="text-[var(--muted-foreground)] mt-1">01/04 歐美外資歸隊首日定價 1/1 出口法案＋1/10 前 12 月營收 MoM 檢驗，若營收翻正將正式確立 🟢 綠燈月持大波段！</p></div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="font-bold" style="color:#3b82f6;">第 3–4 週 (01/11–29)｜財報 vs FOMC (1,000–1,180)</div><p class="text-[var(--muted-foreground)] mt-1">美系 CSP 資本支出展望對決 01/26–27 FOMC 利率決議、US10Y 5% 壓力與古巴／中東局勢。</p></div>
         </div>
         <div class="pt-2 border-t border-[var(--border)] text-xs">
           <div class="font-bold mb-1.5">📅 近 30 日關鍵行事曆預警</div>
           <div class="flex flex-wrap gap-2 text-[var(--muted-foreground)]">
-            <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong style="color:#f59e0b;">12/29 今日</strong> 12/24 順延 T+2 交割日（留意早盤開高當沖）</span>
-            <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong class="text-[var(--foreground)]">12/31</strong> 2026 台股封關</span>
-            <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong class="text-[var(--foreground)]">01/01</strong> 元旦休市（美出口法案生效）</span>
-            <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong style="color:#ef4444;">01/10 前</strong> 12 月營收公布（MoM 翻正關鍵）</span>
+            <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong style="color:#f59e0b;">12/29 晚間</strong> UN 安理會古巴緊急會＋美股 12/29 開盤</span>
+            <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong class="text-[var(--foreground)]">12/31</strong> 2026 台股封關（嚴防節前降倉與投信最後結帳）</span>
+            <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong style="color:#ef4444;">01/01</strong> 元旦休市（美《2026 出口管制現代化法案》成法）</span>
+            <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong style="color:#ef4444;">01/04</strong> 2027 開紅盤（歐美外資長假結束集中反應）</span>
+            <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong style="color:#ef4444;">01/10 前</strong> 光聖 12 月營收公布（MoM 翻正關鍵）</span>
             <span class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--card-border)]"><strong style="color:#f59e0b;">01/26–27</strong> Fed FOMC 利率會議</span>
           </div>
         </div>
@@ -314,7 +329,7 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="font-bold text-sm">📈 籌碼K線一體化（19日K＋事件氣泡＋右側分價量＋8合1對齊副圖）</span>
+            <span class="font-bold text-sm">📈 籌碼K線一體化（20日K＋事件氣泡＋右側分價量＋8合1對齊副圖）</span>
             <label class="inline-flex items-center gap-1 cursor-pointer px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><input type="checkbox" id="chk-ma5" checked /><span style="color:#3b82f6;" class="font-mono font-bold">MA5</span></label>
             <label class="inline-flex items-center gap-1 cursor-pointer px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><input type="checkbox" id="chk-ma10" checked /><span style="color:#f59e0b;" class="font-mono font-bold">MA10</span></label>
             <label class="inline-flex items-center gap-1 cursor-pointer px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)]"><input type="checkbox" id="chk-vp" checked /><span style="color:#a855f7;" class="font-bold">分價量</span></label>
@@ -324,7 +339,7 @@
             <summary class="cursor-pointer px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--link)] font-semibold">📖 圖例詳解＆連結 ▾</summary>
             <div class="mt-1.5 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg space-y-1.5 text-xs sm:absolute sm:right-0 sm:w-80 z-20">
               <div class="font-bold">籌碼K線與分價量表說明</div>
-              <p class="text-[var(--muted-foreground)]">紅K(收≥開)／綠K(收&lt;開)；右側紫條為現價(924)上方套牢壓力牆、藍條為支撐區、橘條為最大量 POC；下方副圖可直接切換「外資／投信／融資／借券／KD／RSI／MACD」與 K 線精準對齊，12/28 數值皆為證交所官方 API 終值。</p>
+              <p class="text-[var(--muted-foreground)]">紅K(收≥開)／綠K(收&lt;開)；右側紫條為現價(995)上方套牢壓力牆、藍條為支撐區、橘條為最大量 POC；12/29 資券與借券因 20:02 證交所尚未公布標註 ?/待補（不填 0），明早 07:00 API 補齊。</p>
               <div class="flex flex-wrap gap-2 pt-1 border-t border-[var(--card-border)]">
                 <a href="https://tw.stock.yahoo.com/quote/6442.TW/technical-analysis" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">Yahoo 技術 ↗</a>
                 <a href="https://www.cmoney.tw/learn/course/technicalanalysisfast/topic/113" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">KD 教學 ↗</a>
@@ -351,13 +366,13 @@
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
           <span class="text-[var(--muted-foreground)] font-semibold">📍 事件：</span>
           <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="2">12/03 漲停1200</button>
-          <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="6">12/09 Fed+1碼</button>
           <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="7">12/10 投信-470</button>
           <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="11">12/16 744 V轉</button>
           <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="13">12/18 BOJ 1.5%</button>
           <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="16">12/23 出口法案</button>
           <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="17">12/24 撤銷GDR</button>
           <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="18">12/28 沖75%/外+95</button>
+          <button class="ev-jump px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] cursor-pointer" data-idx="19">12/29 破月線995</button>
         </div>
 
         <div id="ohlc-readout" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono tabular px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"></div>
@@ -388,7 +403,7 @@
               <summary class="cursor-pointer px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--link)] font-semibold">📖 說明＆官網 ▾</summary>
               <div class="mt-1.5 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg space-y-1.5 text-xs sm:absolute sm:right-0 sm:w-72 z-20">
                 <div class="font-bold">籌碼多尺度柱狀圖讀法</div>
-                <p class="text-[var(--muted-foreground)]">紅柱為買超／增加、綠柱為賣超／減少；12/28 數值已透過證交所官方 API 抓齊：外資 +95.22、投信 -50、自營 +9.41、融資 +42(2,826)、借券 +20(3,317，還券 0)。</p>
+                <p class="text-[var(--muted-foreground)]">紅柱為買超／增加、綠柱為賣超／減少；12/29 三大法人已透過證交所 API 抓齊（外資+204.31／投信-285／自營+14.02），資券與借券待 20:30 後釋出並於明早 07:00 補齊。</p>
                 <div class="space-y-1 pt-1 border-t border-[var(--card-border)]">
                   <a href="https://goodinfo.tw/tw/ShowBuySaleChart.asp?STOCK_ID=6442" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">Goodinfo 三大法人 ↗</a>
                   <a href="https://www.tdcc.com.tw/portal/zh/smWeb/qryStock" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">集保戶股權分散表 ↗</a>
@@ -400,10 +415,10 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
-            <span class="font-bold">🏛️ 最新集保週報（12/24）：</span>千張大戶逆勢升至 <strong style="color:#ef4444;">36.02%（+1.00%）</strong>・10 人；400 張以上 <strong>56.01%</strong>；總股東 <strong>72,519 人</strong>（週減 39 人）。
+            <span class="font-bold">🏛️ 最新集保週報（12/24）：</span>千張大戶逆勢升至 <strong style="color:#ef4444;">36.02%（+1.00%）</strong>・10 人；400 張以上 <strong>56.01%</strong>；總股東 <strong>72,519 人</strong>。
           </div>
           <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">
-            <span class="font-bold">🏦 12/28 證交所官方終值（API直連）：</span>外資 <strong style="color:#ef4444;">+95 張</strong>、投信 <strong style="color:#10b981;">-50 張</strong>、自營 <strong style="color:#ef4444;">+9 張</strong>（三大 <strong style="color:#ef4444;">+55 張</strong>）；融資 <strong style="color:#ef4444;">+42 張</strong>(2,826)、<strong>當沖比飆 75.26%</strong>、借券還券 0 反增空 <strong style="color:#10b981;">+20 張（3,317）</strong>！
+            <span class="font-bold">🏦 12/29 證交所 API 終值：</span>外資 <strong style="color:#ef4444;">+204 張</strong>（連3買）、投信 <strong style="color:#10b981;">-285 張</strong>、自營 <strong style="color:#ef4444;">+14 張</strong>（三大 <strong style="color:#10b981;">-67 張</strong>）；當沖比 <strong>67.83%</strong>；資券與借券 <span class="text-[var(--warning)] font-bold">待07:00補</span>！
           </div>
         </div>
 
@@ -424,23 +439,23 @@
         </div>
       </div>
 
-      <!-- Peer 5-Day Comparison + US Close (12/28 Final) -->
+      <!-- Peer 5-Day Comparison + US Quotes -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-bold">🌐 台股光通訊同業 5 日並排 ＆ 今晨美股 (12/28 收盤) 供應鏈直達</h2>
+          <h2 class="text-sm font-bold">🌐 台股光通訊同業 5 日並排（12/29 四檔漲停！）＆ 美股盤前/收盤供應鏈</h2>
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
             <div class="flex flex-wrap gap-1" id="peer-selector">
-              <button class="peer-pill active px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="4979">華星光 ⚠️</button>
-              <button class="peer-pill px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="3363">上詮</button>
-              <button class="peer-pill px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="3450">聯鈞</button>
-              <button class="peer-pill px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="3163">波若威</button>
+              <button class="peer-pill active px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="4979">華星光 漲停</button>
+              <button class="peer-pill px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="3363">上詮 漲停</button>
+              <button class="peer-pill px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="3450">聯鈞 漲停</button>
+              <button class="peer-pill px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="3163">波若威 漲停</button>
               <button class="peer-pill px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer" data-peer="3081">聯亞</button>
             </div>
             <details class="relative inline-block">
               <summary class="cursor-pointer px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--link)] font-semibold">📖 說明＆連結 ▾</summary>
               <div class="mt-1.5 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg space-y-1.5 text-xs sm:absolute sm:right-0 sm:w-72 z-20">
                 <div class="font-bold">同業並排與美股收盤對照</div>
-                <p class="text-[var(--muted-foreground)]">今晨美股分化：費半 SOX 逆勢翻紅 +0.84%、AVGO +1.44%、FN +0.07%，但純光通訊 LITE(-1.95%) 與 COHR(-2.10%) 仍受 1/1 出口法案壓抑收黑。</p>
+                <p class="text-[var(--muted-foreground)]">12/29 台股光通訊無視昨日違約利空全面軋空噴出：華星光(+9.89%)、上詮(+9.91%)、聯鈞(+9.86%)、波若威(+9.91%) 齊亮漲停，聯亞(+5.30%)、光聖(+7.68%) 同步大漲。</p>
                 <a href="https://www.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">臺灣證券交易所 ↗</a>
               </div>
             </details>
@@ -457,16 +472,16 @@
           </div>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2 pt-2 border-t border-[var(--border)] text-xs font-mono tabular">
-          <a href="https://finance.yahoo.com/quote/%5ESOX/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--primary)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">^SOX 費半 ↗</div><div>9,825 <span style="color:#ef4444;">+0.84%</span></div></a>
-          <a href="https://finance.yahoo.com/quote/LITE/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">LITE 矽光 ↗</div><div>$620.0 <span style="color:#10b981;">-1.95%</span></div></a>
-          <a href="https://finance.yahoo.com/quote/COHR/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">COHR 矽光 ↗</div><div>$252.0 <span style="color:#10b981;">-2.10%</span></div></a>
+          <a href="https://finance.yahoo.com/quote/%5ESOX/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--primary)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">^SOX 費半 ↗</div><div>9,825 <span style="color:#10b981;">盤前-1%</span></div></a>
+          <a href="https://finance.yahoo.com/quote/LITE/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">LITE 矽光 ↗</div><div>$620 <span class="text-[var(--muted-foreground)]">盤前穩</span></div></a>
+          <a href="https://finance.yahoo.com/quote/COHR/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">COHR 矽光 ↗</div><div>$252 <span class="text-[var(--muted-foreground)]">盤前平</span></div></a>
           <a href="https://finance.yahoo.com/quote/FN/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">FN 光代工 ↗</div><div>$348.7 <span style="color:#ef4444;">+0.07%</span></div></a>
           <a href="https://finance.yahoo.com/quote/MRVL/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">MRVL 網通 ↗</div><div>$158.8 <span style="color:#10b981;">-1.1%</span></div></a>
-          <a href="https://finance.yahoo.com/quote/NVDA/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">NVDA ↗</div><div>$141.81 <span class="text-[var(--muted-foreground)]">平盤</span></div></a>
+          <a href="https://finance.yahoo.com/quote/NVDA/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">NVDA ↗</div><div>$142.5 <span style="color:#ef4444;">盤前+0.5%</span></div></a>
           <a href="https://finance.yahoo.com/quote/AVGO/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">AVGO ↗</div><div>$404.12 <span style="color:#ef4444;">+1.44%</span></div></a>
-          <a href="https://finance.yahoo.com/quote/GOOG/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">GOOG ↗</div><div>$289.20 <span class="text-[var(--muted-foreground)]">持平</span></div></a>
-          <a href="https://finance.yahoo.com/quote/%5ETNX/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">US10Y ↗</div><div>5.03% <span class="text-[var(--muted-foreground)]">持平</span></div></a>
-          <a href="https://www.cbc.gov.tw/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">USD/TWD ↗</div><div>33.031 <span style="color:#ef4444;">-1.2分</span></div></a>
+          <a href="https://finance.yahoo.com/quote/GOOG/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">GOOG ↗</div><div>$289.20 <span class="text-[var(--muted-foreground)]">待22:30</span></div></a>
+          <a href="https://finance.yahoo.com/quote/%5ETNX/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">US10Y ↗</div><div>5.023% <span style="color:#f59e0b;">守5%上</span></div></a>
+          <a href="https://www.cbc.gov.tw/" target="_blank" rel="noopener noreferrer" class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--link)] block"><div class="text-[var(--link)] font-bold">USD/TWD ↗</div><div>33.025 <span style="color:#ef4444;">連4升</span></div></a>
         </div>
       </div>
     </section>
@@ -476,11 +491,11 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-bold">🌊 2026 本益比 (PE) 河流圖（現價 924｜18.9x）</h2>
+            <h2 class="text-sm font-bold">🌊 2026 本益比 (PE) 河流圖（現價 995｜20.3x）</h2>
             <details class="relative text-xs">
               <summary class="cursor-pointer px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--link)]">📖 詳解 ▾</summary>
               <div class="mt-1 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg sm:absolute sm:right-0 sm:w-72 z-20 space-y-1">
-                <p class="text-[var(--muted-foreground)]">以 2026 預估 EPS≈49 元推算 15x–50x 河道；紅區昂貴(40-50x)、橘區偏高(30-40x)、藍區合理(20-30x)、綠區便宜(15-20x)。現價 924 仍處便宜河道上緣。</p>
+                <p class="text-[var(--muted-foreground)]">以 2026 預估 EPS≈49 元推算 15x–50x 河道；現價 995 剛踏入藍區下緣 (20.3x)，若 12 月營收轉強將打開估值向上修復空間。</p>
                 <a href="https://statementdog.com/analysis/6442/pe" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">財報狗 6442 河流圖 ↗</a>
               </div>
             </details>
@@ -500,7 +515,7 @@
             <details class="relative text-xs">
               <summary class="cursor-pointer px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--link)]">📖 詳解 ▾</summary>
               <div class="mt-1 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg sm:absolute sm:right-0 sm:w-72 z-20 space-y-1">
-                <p class="text-[var(--muted-foreground)]">左軸柱狀圖為單月營收（紅柱＝月增 MoM≥0，綠柱＝月減 MoM&lt;0）；右軸藍線為月底收盤價（12月暫計 12/28 收 924）。12月營收將於 2027/01/10 前公告。</p>
+                <p class="text-[var(--muted-foreground)]">左軸柱狀圖為單月營收（紅柱＝月增 MoM≥0，綠柱＝月減 MoM&lt;0）；右軸藍線為月底收盤價（12月暫計 12/29 收 995）。12月營收將於 2027/01/10 前公告。</p>
                 <a href="https://www.wantgoo.com/stock/6442/financial-statements/monthly-revenue" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">玩股網 歷月營收明細 ↗</a>
                 <a href="https://mops.twse.com.tw/mops/web/t05sr01_1" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">MOPS 公開資訊觀測站 ↗</a>
               </div>
@@ -546,12 +561,12 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap gap-2 text-xs" id="bt-mode-switcher">
           <button class="mode-btn active px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-mode="ytd">📅 2026 全年年初至今 (12個月 v1.3)</button>
-          <button class="mode-btn px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-mode="dec">🔬 2026年12月 逐日回測 (18日含12/28實戰)</button>
+          <button class="mode-btn px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold cursor-pointer" data-mode="dec">🔬 2026年12月 逐日回測 (19日含12/29實戰)</button>
         </div>
         <details class="relative text-xs">
           <summary class="cursor-pointer px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--link)] font-semibold">📖 回測指標＆資料來源 ▾</summary>
           <div class="mt-1 p-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg sm:absolute sm:right-0 sm:w-72 z-20 space-y-1">
-            <p class="text-[var(--muted-foreground)]">上圖紅粗實線為真實收盤、藍長虛線為最新模擬、橘空心點為上一版收盤點（不連線防混亂）；下圖左紅綠柱為實際漲跌%、右藍柱為模擬漲跌%。12/28 實戰誤差僅 -1.62%，推升 12 月 MAE 降至 3.12%！</p>
+            <p class="text-[var(--muted-foreground)]">上圖紅粗實線為真實收盤、藍長虛線為最新模擬、橘空心點為上一版收盤點（不連線防混亂）；下圖左紅綠柱為實際漲跌%、右藍柱為模擬漲跌%。12/29 方向與震幅雙命中，19日累計 MAE 3.29%／方向命中 84.2%。</p>
             <a href="https://zh.wikipedia.org/zh-tw/%E5%B9%B3%E5%9D%87%E7%B5%95%E5%B0%8D%E8%AA%A4%E5%B7%AE" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">什麼是 MAE / RMSE ↗</a>
             <a href="https://goodinfo.tw/tw/ShowK_Chart.asp?STOCK_ID=6442&CHT_CAT=MONTH" target="_blank" rel="noopener noreferrer" class="block text-[var(--link)] hover:underline">Goodinfo 6442 月K驗證 ↗</a>
           </div>
@@ -578,7 +593,7 @@
     </section>
 
     <footer class="text-xs text-[var(--muted-foreground)] text-center pt-1 pb-3">
-      光聖（6442）AI 戰情室 v2.0｜2026/12/29 07:17 盤前定案 v1.3（6軌雙語雷達＋證交所官方 API 直連・每日 07:00 ＆ 20:00 雙時段更新）
+      光聖（6442）AI 戰情室 v2.0｜2026/12/29 20:00 盤後復盤＆12/30 初版（v1.3 6軌雙語雷達＋證交所官方 API 直連）
     </footer>
   </main>
 
@@ -588,7 +603,7 @@
     <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
       <div>
         <h2 class="text-sm font-bold">🧮 光聖（6442）常駐風控計算機</h2>
-        <p class="text-[var(--muted-foreground)]">看任何圖表都能隨時試算股數、當沖稅費與千元 Tick</p>
+        <p class="text-[var(--muted-foreground)]">看任何圖表都能隨時試算股數、當沖稅費與千元 5 元 Tick</p>
       </div>
       <button id="close-calc-btn" class="px-2.5 py-1 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] font-bold cursor-pointer">✕ 關閉</button>
     </div>
@@ -599,17 +614,17 @@
     </div>
 
     <div class="flex flex-wrap gap-1.5">
-      <button class="preset-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-entry="922" data-stop="905" data-target="954">12/29回接(922/905/954)</button>
-      <button class="preset-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-entry="942" data-stop="920" data-target="983">破5MA(942/920/983)</button>
-      <button class="preset-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-entry="1005" data-stop="980" data-target="1080">千元5元Tick測試</button>
+      <button class="preset-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-entry="978" data-stop="958" data-target="1020">回測月線(978/958/1020)</button>
+      <button class="preset-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-entry="1005" data-stop="980" data-target="1055">站穩千關5元Tick(1005/980/1055)</button>
+      <button class="preset-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-entry="942" data-stop="920" data-target="985">深回測5MA(942/920/985)</button>
     </div>
 
     <div class="grid grid-cols-2 gap-2.5">
       <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">最大可承受虧損 (元)</span><input id="c-maxloss" type="number" value="15000" step="1000" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
       <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">交易方向</span><select id="c-side" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold text-sm"><option value="long">做多（低買高賣）</option><option value="short">當沖放空（先賣後買）</option></select></label>
-      <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">進場價 (元)</span><input id="c-entry" type="number" value="922" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
-      <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">停損價 (元)</span><input id="c-stop" type="number" value="905" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
-      <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">目標停利價 (元)</span><input id="c-target" type="number" value="954" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
+      <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">進場價 (元)</span><input id="c-entry" type="number" value="978" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
+      <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">停損價 (元)</span><input id="c-stop" type="number" value="958" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
+      <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">目標停利價 (元)</span><input id="c-target" type="number" value="1020" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
       <label class="space-y-1 block"><span class="text-[var(--muted-foreground)]">手續費折數 (如0.28)</span><input id="c-disc" type="number" value="0.28" step="0.05" min="0.1" max="1" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] font-mono font-bold text-sm" /></label>
     </div>
 
@@ -638,25 +653,26 @@
       {d:'12/22',O:1000,H:1050,L:978,C:987,chg:-23,pct:-2.28,amp:7.13,vol:2328,f:-35,t:0,dl:-1,instSum:-36,mc:-105,mb:2814,rc:-3,sbl:5,ma5:952.2,ma10:935.2,k:61.3,d9:45.2,rsi:71.3,osc:4.4},
       {d:'12/23',O:988,H:1005,L:889,C:889,chg:-98,pct:-9.93,amp:11.75,vol:1600,f:-17,t:-90,dl:-30,instSum:-137,mc:-10,mb:2804,rc:-4,sbl:-9,ma5:956.4,ma10:924.1,k:56.6,d9:49.0,rsi:59.6,osc:0.9,ev:{lbl:'出口法案',col:'#10b981',txt:'12/23 美對中出口管制法案＋台幣破 33，光通訊 5 檔集體跌停。'}},
       {d:'12/24',O:909,H:909,L:862,C:893,chg:4,pct:0.45,amp:5.29,vol:1465,f:125,t:-82,dl:-2,instSum:41,mc:-20,mb:2784,rc:-3,sbl:20,ma5:944.2,ma10:913.7,k:54.0,d9:50.7,rsi:54.3,osc:-0.7,ev:{lbl:'撤銷GDR',col:'#ef4444',txt:'12/24 16:11:21 重訊撤銷 GDR！集保千張大戶升至 36.02%，3,297 張借券面臨回補。'}},
-      {d:'12/28',O:872,H:932,L:852,C:924,chg:31,pct:3.47,amp:8.96,vol:1578,f:95,t:-50,dl:9,instSum:55,mc:42,mb:2826,rc:2,sbl:20,ma5:940.6,ma10:916.3,k:55.6,d9:52.3,rsi:61.5,osc:1.8,ev:{lbl:'沖75%/外+95',col:'#f59e0b',txt:'12/28 證交所官方 API 終值：外資+95、投信-50、自營+9（三大+55）、融資+42(2,826)、當沖比飆75.26%、借券反增空+20張(餘額3,317，還券0張)！'}}
+      {d:'12/28',O:872,H:932,L:852,C:924,chg:31,pct:3.47,amp:8.96,vol:1578,f:95,t:-50,dl:9,instSum:55,mc:42,mb:2826,rc:2,sbl:20,ma5:940.6,ma10:916.3,k:55.6,d9:52.3,rsi:61.5,osc:1.8,ev:{lbl:'沖75%/外+95',col:'#f59e0b',txt:'12/28 外資+95、投信-50、融資+42、當沖比75.26%、借券反增空+20張(3,317)。'}},
+      {d:'12/29',O:929,H:1010,L:929,C:995,chg:71,pct:7.68,amp:8.77,vol:2838,f:204,t:-285,dl:14,instSum:-67,mc:null,mb:null,rc:null,sbl:null,ma5:937.6,ma10:928.8,k:64.4,d9:56.3,rsi:73.8,osc:8.5,ev:{lbl:'破月線995',col:'#ef4444',txt:'12/29 爆量 2,838 張攻觸 1,010 收 995(+7.68%) 站上月線(979.9)！外資連3買+204，但投信重砍-285張；資券與借券待07:00補齊。'}}
     ];
     const YTD_MONTHS = [
       {m:'01月',p:1785,rev:9.55,mom:-19.5},{m:'02月',p:2145,rev:7.39,mom:-22.6},{m:'03月',p:1900,rev:10.13,mom:37.1},
       {m:'04月',p:2110,rev:8.86,mom:-12.5},{m:'05月',p:1845,rev:17.26,mom:94.7},{m:'06月',p:1640,rev:10.69,mom:-38.0},
       {m:'07月',p:1155,rev:12.29,mom:15.0},{m:'08月',p:1630,rev:16.28,mom:32.4},{m:'09月',p:1490,rev:20.61,mom:26.6},
-      {m:'10月',p:1230,rev:18.37,mom:-10.9},{m:'11月',p:1040,rev:16.27,mom:-11.5},{m:'12月',p:924,rev:null,mom:null}
+      {m:'10月',p:1230,rev:18.37,mom:-10.9},{m:'11月',p:1040,rev:16.27,mom:-11.5},{m:'12月',p:995,rev:null,mom:null}
     ];
     const CHIPS_WEEKLY = [
       {d:'W1 (12/01-04)',C:1115,pct:7.21,f:-802,t:100,dl:27,instSum:-675,mc:159,mb:3132,rc:1,sbl:26,note:'千張大戶 35.73%'},
       {d:'W2 (12/07-11)',C:898,pct:-19.46,f:491,t:-444,dl:-68,instSum:-21,mc:-26,mb:3106,rc:-2,sbl:57,note:'外資接 vs 投信重砍'},
       {d:'W3 (12/14-18)',C:942,pct:4.90,f:355,t:-451,dl:-53,instSum:-149,mc:-185,mb:2921,rc:8,sbl:44,note:'千張大戶 35.02%'},
       {d:'W4 (12/21-24)',C:893,pct:-5.20,f:120,t:-295,dl:11,instSum:-164,mc:-137,mb:2784,rc:-8,sbl:38,note:'千張大戶升至 36.02% (+1.00%)'},
-      {d:'W5 (12/28起)',C:924,pct:3.47,f:95,t:-50,dl:9,instSum:55,mc:42,mb:2826,rc:2,sbl:20,note:'外資+95/融資+42/當沖75.26%/借券+20(3,317)'}
+      {d:'W5 (12/28-29)',C:995,pct:11.42,f:299,t:-335,dl:23,instSum:-12,mc:null,mb:null,rc:null,sbl:null,note:'外資連買+299 vs 投信砍-335（12/29資券待07:00補）'}
     ];
     const CHIPS_MONTHLY = [
       {d:'2026/01-11累計',C:1040,pct:-23.53,f:-384,t:-4076,dl:-325,instSum:-4785,mc:0,mb:2973,rc:0,sbl:0,note:'前11月投信逢高大結帳'},
-      {d:'2026/12累計',C:924,pct:-11.15,f:259,t:-1140,dl:-74,instSum:-954,mc:-147,mb:2826,rc:1,sbl:185,note:'含12/28證交所官方終值'},
-      {d:'2026全年(YTD)',C:924,pct:-32.06,f:-125,t:-5216,dl:-399,instSum:-5739,mc:-147,mb:2826,rc:1,sbl:185,note:'2026年度累計(截至12/28)'}
+      {d:'2026/12累計',C:995,pct:-4.33,f:463,t:-1425,dl:-60,instSum:-1021,mc:null,mb:null,rc:null,sbl:null,note:'含12/29三大法人(資券待補)'},
+      {d:'2026全年(YTD)',C:995,pct:-26.84,f:79,t:-5501,dl:-385,instSum:-5806,mc:null,mb:null,rc:null,sbl:null,note:'外資全年轉正+79張(截至12/29)'}
     ];
     const BT_YTD = [
       {d:'26/01',act:1785,actRet:31.25,sim:1559.1,simRet:14.64,prevDot:1551.2,err:-12.66,note:'開年強攻'},
@@ -670,7 +686,7 @@
       {d:'26/09',act:1490,actRet:-8.59,sim:1524.3,simRet:-6.49,prevDot:1601.5,err:2.30,note:'Fed首升息'},
       {d:'26/10',act:1230,actRet:-17.45,sim:1402.1,simRet:-5.90,prevDot:1426.7,err:13.99,note:'創高利多出盡'},
       {d:'26/11',act:1040,actRet:-15.45,sim:1087.1,simRet:-11.62,prevDot:1074.1,err:4.53,note:'首月減＋借券'},
-      {d:'26/12',act:924,actRet:-11.15,sim:908.7,simRet:-12.63,prevDot:881.5,err:-1.66,note:'暫計12/28實收'}
+      {d:'26/12',act:995,actRet:-4.33,sim:908.7,simRet:-12.63,prevDot:881.5,err:-8.67,note:'暫計12/29實收'}
     ];
     const BT_DEC = [
       {d:'12/02',act:1095,actRet:-3.95,sim:1108.9,simRet:-2.73,prevDot:1106.9,err:1.27,dh:true,ah:false},
@@ -690,57 +706,53 @@
       {d:'12/22',act:987,actRet:-2.28,sim:978.5,simRet:-3.12,prevDot:985.2,err:-0.86,dh:true,ah:true},
       {d:'12/23',act:889,actRet:-9.93,sim:930.5,simRet:-5.72,prevDot:961.2,err:4.67,dh:true,ah:true},
       {d:'12/24',act:893,actRet:0.45,sim:883.8,simRet:-0.59,prevDot:886.8,err:-1.03,dh:false,ah:false},
-      {d:'12/28',act:924,actRet:3.47,sim:909.0,simRet:1.79,prevDot:914.0,err:-1.62,dh:true,ah:true}
+      {d:'12/28',act:924,actRet:3.47,sim:909.0,simRet:1.79,prevDot:914.0,err:-1.62,dh:true,ah:true},
+      {d:'12/29',act:995,actRet:7.68,sim:932.0,simRet:0.87,prevDot:892.0,err:-6.33,dh:true,ah:true}
     ];
-    const PEER_DATES = ['12/21','12/22','12/23','12/24','12/28'], EZ_5D = [{c:1010,p:7.22},{c:987,p:-2.28},{c:889,p:-9.93},{c:893,p:0.45},{c:924,p:3.47}];
+    const PEER_DATES = ['12/22','12/23','12/24','12/28','12/29'], EZ_5D = [{c:987,p:-2.28},{c:889,p:-9.93},{c:893,p:0.45},{c:924,p:3.47},{c:995,p:7.68}];
     const PEERS = {
-      '4979':{name:'華星光(4979)',yahoo:'https://tw.stock.yahoo.com/quote/4979.TWO',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=4979',data:[{c:297,p:10.00},{c:309,p:4.04},{c:278.5,p:-9.87},{c:269,p:-3.41},{c:268,p:-0.37}]},
-      '3363':{name:'上詮(3363)',yahoo:'https://tw.stock.yahoo.com/quote/3363.TWO',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=3363',data:[{c:243,p:2.97},{c:239,p:-1.65},{c:215.5,p:-9.83},{c:218,p:1.16},{c:222,p:1.83}]},
-      '3450':{name:'聯鈞(3450)',yahoo:'https://tw.stock.yahoo.com/quote/3450.TW',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=3450',data:[{c:287,p:9.96},{c:276,p:-3.83},{c:248.5,p:-9.96},{c:248.5,p:0.00},{c:248.5,p:0.00}]},
-      '3163':{name:'波若威(3163)',yahoo:'https://tw.stock.yahoo.com/quote/3163.TWO',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=3163',data:[{c:379.5,p:10.00},{c:374.5,p:-1.32},{c:337.5,p:-9.88},{c:337.5,p:0.00},{c:323,p:-4.30}]},
-      '3081':{name:'聯亞(3081)',yahoo:'https://tw.stock.yahoo.com/quote/3081.TWO',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=3081',data:[{c:1580,p:0.00},{c:1490,p:-5.70},{c:1345,p:-9.73},{c:1285,p:-4.46},{c:1320,p:2.73}]}
+      '4979':{name:'華星光(4979)',yahoo:'https://tw.stock.yahoo.com/quote/4979.TWO',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=4979',data:[{c:309,p:4.04},{c:278.5,p:-9.87},{c:269,p:-3.41},{c:268,p:-0.37},{c:294.5,p:9.89}]},
+      '3363':{name:'上詮(3363)',yahoo:'https://tw.stock.yahoo.com/quote/3363.TWO',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=3363',data:[{c:239,p:-1.65},{c:215.5,p:-9.83},{c:218,p:1.16},{c:222,p:1.83},{c:244,p:9.91}]},
+      '3450':{name:'聯鈞(3450)',yahoo:'https://tw.stock.yahoo.com/quote/3450.TW',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=3450',data:[{c:276,p:-3.83},{c:248.5,p:-9.96},{c:248.5,p:0.00},{c:248.5,p:0.00},{c:273,p:9.86}]},
+      '3163':{name:'波若威(3163)',yahoo:'https://tw.stock.yahoo.com/quote/3163.TWO',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=3163',data:[{c:374.5,p:-1.32},{c:337.5,p:-9.88},{c:337.5,p:0.00},{c:323,p:-4.30},{c:355,p:9.91}]},
+      '3081':{name:'聯亞(3081)',yahoo:'https://tw.stock.yahoo.com/quote/3081.TWO',goodinfo:'https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=3081',data:[{c:1490,p:-5.70},{c:1345,p:-9.73},{c:1285,p:-4.46},{c:1320,p:2.73},{c:1390,p:5.30}]}
     };
     const AUDIT_DATA = [
-      {status:'right',badge:'✅ 正確預估',title:'12/28 逆勢收紅方向＆收盤誤差 -1.62%',detail:'預估基準 909.0（+1.79%、區間 896–922）vs 實收 924.0（+3.47%），在大盤收跌 169 點逆境下準確命中逆勢收紅且誤差優於 ±2.5%。'},
-      {status:'right',badge:'✅ 正確預估',title:'12/28 震幅帶 6.4%–10.5% 與下緣 870 命中',detail:'實際開盤 872 精準落於預估下緣 870，實測震幅 8.96% 完美落於自適應震幅帶中央。'},
-      {status:'right',badge:'✅ 正確預估',title:'川普清晨發文 Δ 成功預警早盤承壓',detail:'07:57 納入川普放行出口法案與涉台雜音，預警壓抑早盤；實盤開低 872 並隨大盤重挫 831 點探底 852。'},
-      {status:'right',badge:'✅ 正確預估',title:'12/23 順延 T+2 交割與當沖踩踏風險命中',detail:'盤後櫃買證實同業華星光（1,077 萬）與穩懋（1,482 萬）爆違約交割，印證當沖踩踏風險。'},
-      {status:'right',badge:'✅ 正確預估',title:'5MA（940.6）近身反壓判斷有效',detail:'量縮 1,578 張下最高 932 止步於 5MA 之前，符合無量難直衝均線反壓之研判。'},
-      {status:'right',badge:'🔎 證交所終值解密',title:'12/28 盤中急拉推手已由 TWSE API 確認',detail:'官方 T86/MI_MARGN/TWTB4U/TWT93U 證實：由外資 +95、自營 +9、融資 +42 與 75.26% 超高當沖共振推升；借券還券 0 反增空 +20 至 3,317。'},
-      {status:'right',badge:'⚡ 07:17 雙時段校正',title:'昨夜預警 892 → 今晨隨夜盤 V 轉 +644 點即時修正至 932',detail:'昨夜台指夜盤殺 550 點觸發黑天鵝覆寫至 892；今晨夜盤狂飆 V 轉 +644 點且費半 +0.84% 已消化古巴衝擊，展現 07:00＋20:00 雙時段校準價值。'},
-      {status:'wrong',badge:'❌ 錯誤預估',title:'12/28 盤中節奏誤判（以為開高走低，實為開低走高）',detail:'07:57 劇本預估開高 911 再回落 896；實際完全相反，開低 872 測 852 再強拉收 924。'},
-      {status:'wrong',badge:'❌ 錯誤評論',title:'12/28 早盤舊版曾誤將「台幣破 33」列為新利空',detail:'央行數據顯示台幣已盤整逾 1 月，12/28 收 33.031 反升 1.2 分（已改採 >33.20 邊際 Δ）。'},
-      {status:'wrong',badge:'❌ 錯誤歸因',title:'20:00 初版曾硬湊「矽光子國家隊＋12/21 舊信」當拉升主因',detail:'已訂立「不知道漲跌理由即誠實寫未知/待定」＆ A+B+C+D 計分卡防呆。'},
-      {status:'wrong',badge:'❌ 重大漏抓',title:'20:00 初版漏抓川普空襲古巴與台指夜盤殺 500 點',detail:'已升級 v1.3 強制「固定 6 軌雙語雷達」與黑天鵝覆寫開關。'},
-      {status:'wrong',badge:'❌ 重大漏抓',title:'22:21 版漏抓 12/28 伊朗拒絕范斯／貝森特直談信',detail:'已建立「5 大全球進行中主線追蹤表」，每次更新逐項勾稽新 Δ。'}
+      {status:'right',badge:'✅ 正確預估',title:'07:17 隨夜盤 V 轉 +644 點翻多預估（方向命中）',detail:'昨夜曾因夜盤跌 500 點下修至 892；今晨隨夜盤 V 轉 +644 點＆費半 +0.84% 及時校正為看漲收 932，實盤大漲 +7.68% 收 995，方向命中 (True)！'},
+      {status:'right',badge:'✅ 正確預估',title:'12/29 震幅帶 6.5%–10.8% 精準命中',detail:'實際開低 929／高 1,010／低 929，實測震幅 8.77% 完美落於自適應震幅帶正中 (True)。'},
+      {status:'right',badge:'✅ 正確預估',title:'偏強軋空條件（量 &gt; 2,300 張突破 5MA 940.6）精準觸發',detail:'實際爆量 2,838 張，開盤 929 即最低點一路衝上 1,010，完全驗證早盤偏強劇本「量過 2,300 張即軋空」條件！'},
+      {status:'right',badge:'✅ 正確預估',title:'外資連買延續（T86 實測 +204.31 張）＆ 非注意股',detail:'外資連續 3 日買超，今日擴大加碼 +204 張，且週轉率 3.47% 未觸及注意股。'},
+      {status:'wrong',badge:'❌ 錯誤低估',title:'收盤基準 932 過於保守（實收 995，誤差 -6.33%）',detail:'過度看重美股 LITE -1.95%/COHR -2.10% 壓抑，低估大盤暴漲 904 點（外資買 224 億）＋台股華星光/上詮/聯鈞/波若威 4 檔齊鎖漲停的族群集體共振力道。'},
+      {status:'wrong',badge:'❌ 錯誤低估',title:'低估投信年底結帳砍盤力道（實賣 -285 張）',detail:'投信單日竟重砍 -285 張（遠高於昨日 -50），導致衝觸 1,010 後留 15 元上影線，成為明日首要警戒因子！'},
+      {status:'unknown',badge:'❓ 未知待定',title:'12/29 急漲 7.68% 下 3,317 張借券空單是否已踩踏回補？',detail:'20:02 證交所尚未釋出 12/29 資券 (MI_MARGN) 與借券 (TWT93U) 表單，嚴禁填 0，列為「待明早 07:00 API 確認」。'}
     ];
     const WEEKLY = [
-      {d:'12/28（一・實）',tag:'雙命中 +3.47%',close:924,ret:+3.47,rng:'852～932',reasons:['外資+95/融資+42/當沖75.26%從852強拉至932，收盤誤差僅 -1.62%。','借券還券0反增空+20(3,317)，未過5MA(940.6)。'],action:'雙命中後迎今晨夜盤+644點考驗。'},
-      {d:'12/29（二・定案）',tag:'開高換手 +0.87%',close:932,ret:+0.87,rng:'888～958',reasons:['台指夜盤狂飆V轉+644點、費半+0.84%、AVGO+1.44%，帶動早盤上測5MA(940.6)。','但LITE(-1.95%)/COHR(-2.10%)收黑＋當沖75.26%＋今日T+2交割，易開高震盪。'],action:'量未破2,000張勿在940+追高，守穩916-922小紅換手。'},
-      {d:'12/30（三）',tag:'挑戰站穩5MA',close:942,ret:+1.07,rng:'915～965',reasons:['若站穩5MA(940.6)可望逼退3,317張借券空單回補。','投信年底倒數第二天結帳壓力遞減。'],action:'帶量站穩941可視為🟡黃燈短波段觀察轉折。'},
-      {d:'12/31（四）',tag:'2026 封關日',close:948,ret:+0.64,rng:'920～972',reasons:['封關作帳護盤＋提前卡位 1/10 前 12 月營收。','元旦連假＋1/1美出口法案生效前夕短線傾向降倉。'],action:'短線獲利先減碼，保留資金彈性過連假。'},
-      {d:'01/01（五）',tag:'元旦休市',close:null,ret:0,rng:'休市',reasons:['元旦全球休市（美《2026 出口管制現代化法案》正式生效日）。'],action:'追蹤中方磷化銦(InP)與古巴/美伊動向。'},
-      {d:'01/04（一）',tag:'2027 開紅盤',close:968,ret:+2.11,rng:'935～1,000',reasons:['歐美外資歸隊、投信結帳壓力歸零。','12 月營收倒數挑戰站穩月線(983)轉🟢綠燈。'],action:'放量攻向983迎接1/10營收翻正檢驗。'}
+      {d:'12/28（一・實）',tag:'實收 +3.47%',close:924,ret:+3.47,rng:'852～932',reasons:['外資+95/融資+42/當沖75.26%推動收924。','收盤誤差僅 -1.62%，站上10MA。'],action:'完成雙命中復盤。'},
+      {d:'12/29（二・實）',tag:'爆量站月線 +7.68%',close:995,ret:+7.68,rng:'929～1,010',reasons:['台指夜盤+644＆大盤+904點、4同業齊漲停，爆量2,838張攻破5MA與月線(979.9)。','外資連3買+204張 vs 投信重砍-285張（沖1,010留上影）。'],action:'亮🟡黃燈短波段！資券/借券待明早07:00補。'},
+      {d:'12/30（三・初版）',tag:'測月線換手 -1.31%',close:982,ret:-1.31,rng:'950～1,035',reasons:['12月前4次急漲≥6.5%後隔日100%回測整理，疊加投信-285與夜盤回落至38,859。','UN安理會召開古巴緊急會＋荷莫茲遇襲＋1/1法案倒數2天。'],action:'不追千元5元Tick，回測975-982守穩月線再低接。'},
+      {d:'12/31（四）',tag:'2026 封關日',close:998,ret:+1.63,rng:'968～1,035',reasons:['封關作帳護盤＋提前卡位 1/10 前 12 月營收。','元旦休市＋1/1出口法案落地前夕部分短打先降倉。'],action:'短線獲利先調節，避免滿倉過元旦地緣連假。'},
+      {d:'01/01（五）',tag:'元旦休市',close:null,ret:0,rng:'休市',reasons:['元旦全球休市（美《2026 出口管制現代化法案》正式生效日）。'],action:'追蹤歐美外資對 1/1 法案與古巴/中東最新反應。'},
+      {d:'01/04（一）',tag:'2027 開紅盤',close:1025,ret:+2.71,rng:'980～1,070',reasons:['歐美外資長假結束歸隊首日＋投信結帳壓力歸零。','站穩月線兩日＋12月營收倒數可望轉🟢綠燈月持！'],action:'外資續買站穩1,000即轉🟢綠燈波段持有。'}
     ];
     const NEWS_DATA = [
-      {horizon:'short',rank:1,score:8.5,rubric:'A1+B2+C2+D2',sign:'+',direction:'bull',tag:'跨市場急轉Δ／費半＆夜盤',date:'2026/12/29 清晨 05:00 收盤',source:'民視新聞網 / 聚財網 / MoneyDJ',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEwfZXlD18ooeVfC4cb6iC6vltHg9_bzVrYHgOuAjuv-l2vCPemPP9pg09rdEtxSSvhQNvhCBgqU_jO5G7IaH6DlQBn05AE66K6I7XCNUXZcH987JsA_GETOlNPLcVBa1gdn0nQHEHJsXvCT32C',title:'【V轉大驚奇】台指夜盤殺 550 點後狂飆 +644 點收 38,627！美股費半 ^SOX 逆勢翻紅 +0.84% (9,825)',summary:'美股早盤消化古巴空襲後，半導體設備與網通（AVGO +1.44%、FN +0.07%）率費半收紅 +0.84%；台指期夜盤從低檔拉抬逾千點大漲 +644 點（台積電期 +27 點），直接扭轉今日台股開低危機。'},
-      {horizon:'short',rank:2,score:8.0,rubric:'A1+B2+C2+D1',sign:'-',direction:'bear',tag:'🚨 軍事地緣／古巴斷交',date:'2026/12/28 下午 – 12/29 清晨（美東 12/28）',source:'半島電視台 / 洛杉磯時報 / 中央社',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGs792KdnmYJppytlOUd4sKiJcIf6kr5WdnT0x4b63_vOvYGhXyqlwqw3Un0GSBMXf_SC7aN7EQ_GvKGeJ-44zvpfLIZaZnrWsrxINCg-_hHy8jKLRs0rX6veKbyDoVOHYOurWjnqamJEwslQGB6s4ags3y3Bs30Lii4I_34YwcyCOELal1TovXOiAW6JroeLqH9UlgQBDdLCOTSq7s-Q==',title:'美軍 F-35 空襲古巴哈瓦那港後續：古巴宣布與美國全面斷交並驅逐外交官，川普稱僅「第一階段」',summary:'1961 年豬灣事件以來首次直接打擊，馬克宏呼籲克制遭川普回嗆；惟美股現貨最終僅微跌（S&P -0.16%、Nasdaq -0.38%），第一波系統性恐慌已暫時定價，後續視有無第二階段軍事升級而定。'},
-      {horizon:'short',rank:3,score:7.5,rubric:'A2+B2+C2+D2',sign:'-',direction:'bear',tag:'矽光子同業／出口法案',date:'2026/12/29 05:00（美股 12/28 收盤）',source:'Motley Fool / Investing / StockAnalysis',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVcNEr17-C2KzayM_x8JoN26FSUHjnCLWT9tlwk77uayLAKykD1nPcHYN_Ku5AlYZkaIXmkTTBUJj8mlciDYaGxY6rvbhJ3w0aVcAL0jLNy0M7N7MrDqKhuojRo4tq4su5w2q49olzRQDkAfQVq4g63Itjx1dM7eKn5WT5fjnq45G3vxXEnYSqrx9IUAmg5PCSpfQ5_eX5kxQIN1-GP2lg1T5hWQ1IXt2c_zASfSO7bOtEdcxr9IOt',title:'1/1 美出口管制法案倒數：美股純光通訊 COHR (-2.10%)、LITE (-1.95%)、MRVL (-1.1%) 仍收黑',summary:'雖然費半大盤翻紅且同業 Fabrinet 微紅 (+0.07%)、AVGO 漲 +1.44%，但受 InP 管制與對中晶片限制直接衝擊的光收發器領頭羊 COHR/LITE 雙雙收跌 ~2%，恐限縮今日光聖開高後的追價續航力。'},
-      {horizon:'short',rank:4,score:7.5,rubric:'A1+B2+C2+D1',sign:'-',direction:'bear',tag:'🌍 中東地緣／美伊角力',date:'2026/12/28 21:00 – 12/29 清晨',source:'中央社 / 聯合報 / ANI / Reuters',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExkbr4Pwt3SDz8VQSM90PlJ2P3MXYLm__0-uGxMC2QlNP6LNZlQ8Ewl7jVcX54I4cpRuZkO1_KKzGX3cWoCcsQIFIP0vvmeVCiHhI8c7U5DMLuAa_BS8kmxyPfIKR7E7rWN_K56CVcR3ksGHVoDTkrAjGhi17YIZbYOTi3mZCS83Q=',title:'伊朗拒絕范斯／貝森特直談信；川普海湖莊園宣稱「完全掌控荷莫茲海峽、衝突入最後階段」，WTI ~$80.96',summary:'伊朗痛批美方不談解禁屬「認知心理戰」並拒談；川普則強硬回應伊朗衝突進入最後期並點名核設施。所幸 WTI 原油收於 $80.40–$81.08 並未飆破 85，能源通膨暫受控。'},
-      {horizon:'short',rank:5,score:7.0,rubric:'A3+B3+C2+D2',sign:'-',direction:'bear',tag:'官方 API 籌碼／交割預警',date:'2026/12/28 盤後 – 12/29 盤前',source:'臺灣證券交易所 API / 櫃買中心',url:'https://www.twse.com.tw/zh/trading/sbl/t13sa710.html',title:'12/28 證交所終值：外資連買 +95 張，但當沖比飆 75.26%、借券反加空至 3,317＋今日迎順延 T+2 交割',summary:'昨日急拉雖有外資 +95 張助陣，但融資同步大增 +42 張、當沖比衝上 75.26% 且 3,317 張借券零回補，疊加華星光/穩懋違約餘波與今日 T+2 交割，開高若無量慎防震盪翻黑。'},
-      {horizon:'long',rank:1,score:9.0,rubric:'A3+B3+C1+D2',sign:'+',direction:'bull',tag:'官方重訊＋大戶＋CSP',date:'2026/12/24 16:11 – 12/27（原文僅載日期）',source:'公開資訊觀測站 / 集保 / SDxCentral',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJrz-oy21Q3YBNRx2irEM4Era2k6fmdQ48yVsuuqsnfZx48RGkpLyHMqM_hsLzBfuIkRnH-7ejaRcQPH5x4D57FFnITjzZM9HPKI8vZwpk3ig_hgkM8W0ux96IiO-wZdbVWEEVOt-z5IVUzDgO-f6Mo4WghVU_vEaxFgo4-qnJgp95vVTxQBnQkYk48E04AGlavYe7OkD6Zm29HBDaOzC-by8S3gz19HIg',title:'光聖撤銷 GDR 解除稀釋＋千張大戶升至 36.02%＋Alphabet 2026 CapEx 鎖定 1,950–2,050 億美元',summary:'基本面純度最高、PE 壓縮至 18.9x；靜待 1/10 前公布之 12 月營收能否終結連兩月月減（MoM 翻正）。'},
-      {horizon:'long',rank:2,score:8.5,rubric:'A1+B3+C2+D2',sign:'-',direction:'bear',tag:'美日央行政策／美債',date:'2026/12/10 03:00 (Fed) ＆ 12/18 11:00 (BOJ) ＆ 12/29',source:'Federal Reserve / Bank of Japan / Nasdaq',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEislevLmpS_AnhmqnjVT7O2QTdRmsM61oLiwZmXbAnQNUsoxihpdBj_xgf2eJfVWutw3rP39RXJrhhM0JYzi1WgAqAR94j6KrtI7ZEhG5VPdiJYQEequaeT4kfjf_jS5mElgoiEU4m5XeJCuDbB9KE2-FIsfy1OOYLYSFMGHKtb-IC',title:'美日雙升息夾擊：Fed 4.25%（點陣圖指 2027 4.6%）＋ BOJ 1.5% 創 31 年新高，美債 10Y 穩居 5.03%',summary:'無風險利率高企與日圓套利緊縮持續壓抑高本益比成長股評價上限，緊盯 2027/01/26–27 FOMC 會議。'},
-      {horizon:'long',rank:3,score:8.0,rubric:'A2+B2+C2+D2',sign:'+',direction:'bull',tag:'產業併購／非中雙廠',date:'2026/12 月（原文僅載日期）',source:'SDxCentral / 財報狗',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEv22Vs8aZa70gtI-8ykMivgLvOe5lWSybo4eN5Wpz5ln9LircRG5-rHxG_UzTz4Hw5rbJRPxZkdKj6HMGeG3_ZSkeFj2c_qG2FVCwNXDjYm-GI33N_Y7jcqfZOmKpS2xL9qweE_cZsiE8ms_dG7tAhe_hovblHwF4r1ZJPKKJwmxPaFdMDjqmRZKFjbngVU_WPt9dFJxY=',title:'Marvell 併購 Lumentum 印證 AI 光互連商轉；光聖前三季 EPS 34.90＋美德州／菲律賓雙廠避關稅',summary:'AI 推論時代帶動 CPO/NPO 與高芯數光纜需求，非中雙基地大幅降低 1/1 美國出口法案與對等關稅風險。'},
-      {horizon:'long',rank:4,score:6.5,rubric:'A1+B2+C2+D1',sign:'±',direction:'bull',tag:'美中貿易／磷化銦',date:'2026/12/23–12/28（官方聲明＆報導）',source:'中央社 / 經濟部 / UDN',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFdYbKTxOoBHlAsJW7opAz-VL0BdgAQAYZooSFn9Fbkh1PaAFqriEay-VG3EtGtMHDoQU7kTDlzLtJD3EBFoSXU06Hl6Hv9SfLhI3-gchzI7WF4aHbrxGc7xX2IRpl7_6MTE2XJcIoY',title:'美中《釜山貿易休戰協議》延至 2027/07/10 vs 中國磷化銦（InP）出口許可嚴審反制',summary:'關稅暫獲緩衝，但關鍵化合物基板 InP 審查持續考驗上游雷射光源同業（聯亞/全新），須觀察轉單或斷料效應。'},
-      {horizon:'long',rank:5,score:5.5,rubric:'A1+B2+C2+D0',sign:'-',direction:'bear',tag:'國際外媒／產業競爭',date:'2026/12/26（原文僅載通線日期）',source:'鉅亨網 / 科技日報',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNH4WK0KOS8PNhI0n9p1z1ViCXmNeatmn1lSo0vgGL2UBKyImlSatYZccHIHRvRjYOU7ITb_VEg2wXgyS-YXeC6i4ayg-L2xTrT3gH85PUheE1vJVQlSQ=',title:'中國首條 8 吋 90nm 矽光子量產線於蘇州星鑰光子通線（一期年產 6 萬片晶圓）',summary:'長期填補中國高端矽光代工空白；美系 CSP 因法規與資安仍優先採用非中供應鏈，暫無即期財務衝擊。'}
+      {horizon:'short',rank:1,score:8.5,rubric:'A2+B3+C2+D2',sign:'+',direction:'bull',tag:'族群集體噴出／台股轉強',date:'2026/12/29 13:30 收盤',source:'中央社 / 證交所 API / 鉅亨網',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFO9NOiFFJZbJ7op09btfh6LpnfX5f_dxj1GI5wQ1J_YbNUVMJ55ZoZA2L7IxT2ADLo-HnB5_bd6J-OPSbwIc2LuV6f1m_Ikh8wLbpdqz-KbvqY7Xa_5SxLnicHuvyJ-pSycFRTffc=',title:'台股暴漲 904 點收復月線（外資買 224 億）！光通訊華星光/上詮/聯鈞/波若威 4 檔漲停、光聖收 995 (+7.68%)',summary:'台積電漲 20 元、三大法人全市場大買 378 億；昨日華星光違約陰影一掃而空，光通訊 4 檔強鎖漲停，帶動光聖爆量 2,838 張攻破 5MA 與月線 979.9。'},
+      {horizon:'short',rank:2,score:8.0,rubric:'A3+B3+C2+D2',sign:'-',direction:'bear',tag:'官方 API 籌碼警訊',date:'2026/12/29 20:02 證交所 API',source:'臺灣證券交易所 T86 / TWTB4U',url:'https://goodinfo.tw/tw/ShowBuySaleChart.asp?STOCK_ID=6442',title:'【籌碼警訊】光聖創高 1,010 之際投信反手重砍 -285 張（三大合計 -67 張）！資券／借券待 07:00 補齊',summary:'外資雖連 3 買再加碼 +204 張，但投信繼 12/10(-470)、12/18(-316) 後於封關倒數第 3 天再度重砍 -285 張，當沖比仍達 67.83%，為明日千關攻防最大變數。'},
+      {horizon:'short',rank:3,score:8.0,rubric:'A1+B2+C2+D1',sign:'-',direction:'bear',tag:'🚨 荷莫茲海峽遇襲／油價',date:'2026/12/29 晚間（倫敦／紐約）',source:'UKMTO / OilPrice / FXStreet',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQENo7vzaXu6_F7-qGEyG3OLPda8v48jJNYy27Msq7CAuHgJGsCatbJyFnuPo-7fY8DM_NjRnBJ3dmkAr2Cxf3ryP_DJjIlkR-kH49d1i9uGhz5woq4iZ6ZEe1bX6yG-ea3xTTmBw1rV6y-pZuyJ8ykIZADmlJVlBQybQKDEvChTXbuWjlol4NPDAehGqz-zav8AiAn7otRcJcpI150ekp9JoKddd2zyZQNW5Ok-vGI=',title:'UKMTO 通報荷莫茲海峽多艘商船遇襲／水雷，美軍擊毀伊朗佈雷無人艇；美 SPR 儲備跌至 1982 年新低',summary:'美伊外交陷僵局之際海上摩擦升溫，支撐 Brent 維持 $91、WTI 在 $80.10–$81.07；雖未衝破 $85 失控線，但中東能源通膨風險尚未解除。'},
+      {horizon:'short',rank:4,score:7.5,rubric:'A1+B2+C2+D1',sign:'-',direction:'bear',tag:'🚨 UN安理會／古巴＆夜盤',date:'2026/12/29 晚間 20:00',source:'The Guardian / TVBS / 期交所',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFJ8yjwKBeVbn7VFloew-Kx45ULsxzaZWrpB6msQiYxF0zjnIcupxErywtOZnrUmigiOutv3YFZP3iPOfCjfLZD2yvtHOQzteolHdA2o3bdjvkHndYUZjKE1Jtq1w==',title:'UN 安理會 12/29 召開古巴遇襲緊急會議；台指期夜盤衝 39,303 後翻黑震盪回落 38,859',summary:'古巴總統斷交並誓言軍事回應，川普警告報復將遭毀滅性打擊並透露魯比奧與古巴高層通話；美指期盤前微黑（NQ -0.34%），台指夜盤高檔漲幅收斂。'},
+      {horizon:'short',rank:5,score:7.5,rubric:'A2+B2+C2+D1',sign:'-',direction:'bear',tag:'1/1 出口法案／美股盤前',date:'2026/12/29 19:30 美股盤前',source:'TradingKey / KELO / CapitalFutures',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCITV0VOrKXbBwRBJ7xx687sWlzQ-Wafje2CgCvUNpizYgPsYVjDcR1zRCaYI4_50S7yrd7_kwktGeqPeuntiQll-OWB1y-U6Wzs3Nr3grZdADxm1uOROIGrgoJJUBPCaUdsN7d7DLSgdV_VZ74FEdrG7cFT43AFkj-04SQ8_S4C6eSQx1J32M4vIRC7g2g3NyeNjjDWBeiKl2vEQ6EDT96_hmgaWI0zuWT5Zu4CKeVlGqm3V3AdFGn_fjm48hMQ==',title:'距 1/1 美《出口管制現代化法案》僅剩 2 天！美債 10Y 盤中觸 5.06% 收 5.023%、費半盤前權重跌 ~1%',summary:'美股 12/29 盤前 AMD/INTC/MU 微跌 ~1%、LITE 穩於 mid-$630s、NVDA $142.50 (+0.46%)；須高度警戒 01/04 歐美外資長假結束後的集中反應。'},
+      {horizon:'long',rank:1,score:9.0,rubric:'A3+B3+C1+D2',sign:'+',direction:'bull',tag:'官方重訊＋大戶＋CSP',date:'2026/12/24 – 12/27（原文僅載日期）',source:'公開資訊觀測站 / 集保 / SDxCentral',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJrz-oy21Q3YBNRx2irEM4Era2k6fmdQ48yVsuuqsnfZx48RGkpLyHMqM_hsLzBfuIkRnH-7ejaRcQPH5x4D57FFnITjzZM9HPKI8vZwpk3ig_hgkM8W0ux96IiO-wZdbVWEEVOt-z5IVUzDgO-f6Mo4WghVU_vEaxFgo4-qnJgp95vVTxQBnQkYk48E04AGlavYe7OkD6Zm29HBDaOzC-by8S3gz19HIg',title:'光聖撤銷 GDR 解除稀釋＋千張大戶升至 36.02%＋Alphabet 2026 CapEx 鎖定 1,950–2,050 億美元',summary:'基本面純度最高、995 元本益比僅 20.3x；靜待 1/10 前公布之 12 月營收能否終結連兩月月減（MoM 翻正）。'},
+      {horizon:'long',rank:2,score:8.5,rubric:'A1+B3+C2+D2',sign:'-',direction:'bear',tag:'美日央行政策／美債',date:'2026/12/10 03:00 (Fed) ＆ 12/18 11:00 (BOJ) ＆ 12/29',source:'Federal Reserve / Bank of Japan / CapitalFutures',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEislevLmpS_AnhmqnjVT7O2QTdRmsM61oLiwZmXbAnQNUsoxihpdBj_xgf2eJfVWutw3rP39RXJrhhM0JYzi1WgAqAR94j6KrtI7ZEhG5VPdiJYQEequaeT4kfjf_jS5mElgoiEU4m5XeJCuDbB9KE2-FIsfy1OOYLYSFMGHKtb-IC',title:'美日雙升息夾擊：Fed 4.25%＋BOJ 1.5% 創 31 年新高；美債 10Y 收 5.023% 守於 5% 壓力線之上',summary:'無風險利率高企與日圓套利緊縮持續壓抑高 PE 評價上限，緊盯 2027/01/26–27 FOMC 利率決議。'},
+      {horizon:'long',rank:3,score:8.0,rubric:'A2+B2+C2+D2',sign:'+',direction:'bull',tag:'產業併購／非中雙廠',date:'2026/12 月（原文僅載日期）',source:'SDxCentral / 財報狗',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEv22Vs8aZa70gtI-8ykMivgLvOe5lWSybo4eN5Wpz5ln9LircRG5-rHxG_UzTz4Hw5rbJRPxZkdKj6HMGeG3_ZSkeFj2c_qG2FVCwNXDjYm-GI33N_Y7jcqfZOmKpS2xL9qweE_cZsiE8ms_dG7tAhe_hovblHwF4r1ZJPKKJwmxPaFdMDjqmRZKFjbngVU_WPt9dFJxY=',title:'Marvell 併購 Lumentum 印證 AI 光互連商轉；光聖前三季 EPS 34.90＋美德州／菲律賓雙廠避關稅',summary:'AI 推論時代帶動 CPO/NPO 與高芯數光纜需求，非中雙基地大幅降低 1/1 美國出口法案與關稅風險。'},
+      {horizon:'long',rank:4,score:6.5,rubric:'A1+B2+C2+D1',sign:'±',direction:'bull',tag:'美中貿易／磷化銦',date:'2026/12/23–12/28',source:'中央社 / 經濟部 / UDN',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFdYbKTxOoBHlAsJW7opAz-VL0BdgAQAYZooSFn9Fbkh1PaAFqriEay-VG3EtGtMHDoQU7kTDlzLtJD3EBFoSXU06Hl6Hv9SfLhI3-gchzI7WF4aHbrxGc7xX2IRpl7_6MTE2XJcIoY',title:'美中《釜山貿易休戰協議》延至 2027/07/10 vs 中國磷化銦（InP）出口許可嚴審反制',summary:'關稅暫獲緩衝，但關鍵化合物基板 InP 審查持續考驗上游雷射光源同業，須追蹤轉單效應。'},
+      {horizon:'long',rank:5,score:5.5,rubric:'A1+B2+C2+D0',sign:'-',direction:'bear',tag:'國際外媒／產業競爭',date:'2026/12/26（原文僅載通線日期）',source:'鉅亨網 / 科技日報',url:'https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGNH4WK0KOS8PNhI0n9p1z1ViCXmNeatmn1lSo0vgGL2UBKyImlSatYZccHIHRvRjYOU7ITb_VEg2wXgyS-YXeC6i4ayg-L2xTrT3gH85PUheE1vJVQlSQ=',title:'中國首條 8 吋 90nm 矽光子量產線於蘇州星鑰光子通線（一期年產 6 萬片晶圓）',summary:'長期填補中國高端矽光代工空白；美系 CSP 仍優先採用非中供應鏈，暫無即期財務衝擊。'}
     ];
 
-    // Intraday 271-min series for 2026/12/29 (Prev Close = 924.0, Morning Finalized = 932.0)
-    const PREV_CLOSE = 924.0;
+    // Intraday 271-min series for 2026/12/30 (Prev Close = 995.0, Base = 982.0)
+    const PREV_CLOSE = 995.0;
     const SCENARIOS = {
-      base: { kf: [[0,938,4.6,'09:00 受台指夜盤+644點＆費半+0.84%激勵跳空開高 +1.5%'],[18,944,4.1,'09:18 衝測試 5MA(940.6) 遇 75.3% 當沖＆借券賣壓'],[45,926,2.9,'09:45 回測平盤 924 與 VWAP 尋求換手'],[90,920,1.9,'10:30 回測 10MA(916.3) 上方低接買盤承接'],[150,928,1.3,'11:30 午盤緩步站回平盤 924 上方整理'],[220,934,1.6,'12:40 尾盤前再度試探 935–938 區間'],[265,931,2.2,'13:25 進入最後 5 分鐘集合競價'],[270,932,3.5,'13:30 收 932 (+0.87%) 開高震盪小紅換手']] },
-      bull: { kf: [[0,942,4.8,'09:00 隨夜盤+644點直接跳空站上 5MA 940.6'],[22,955,4.2,'09:22 成交量爆出迫使 3,317 張借券開始回補'],[65,948,2.6,'10:05 回踩 5MA(940.6) 不破確認有效支撐'],[135,956,1.8,'11:15 鎖定強勢盤格局沿 VWAP 走高'],[225,960,1.9,'12:45 挑戰當日高點 960 關卡'],[265,957,2.4,'13:25 集合競價'],[270,958,3.9,'13:30 強收 958 (+3.68%) 帶量站穩 5MA 亮🟡黃燈']] },
-      bear: { kf: [[0,936,4.6,'09:00 隨大盤跳空開高至 936 測試 5MA 失敗'],[15,922,4.1,'09:15 LITE/COHR -2% 領跌＋75.3%當沖獲利出逃翻黑'],[48,906,3.3,'09:48 跌破 10MA(916.3) 引發 12/24 T+2 停損賣壓'],[105,912,2.0,'10:45 弱勢反抽受制 VWAP 下彎'],[175,895,1.6,'12:00 回測 888–895 支撐區間'],[235,899,1.5,'12:55 低檔整理無力翻紅'],[265,895,2.1,'13:25 集合競價'],[270,896,3.3,'13:30 開高走低收 896 (-3.03%) 嚴守 10MA 防線']] }
+      base: { kf: [[0,1005,4.6,'09:00 受同業漲停餘溫開高 1,005 挑戰千元 5 元 Tick 區'],[18,1012,4.1,'09:18 遇投信 -285 餘壓＋急漲隔日獲利回吐壓回'],[48,988,2.9,'09:48 回落平盤 995 下方測試 988 與 VWAP'],[95,976,1.9,'10:35 回測月線 20MA(979.9) 尋求低接買盤守穩'],[165,984,1.3,'11:45 守穩月線後縮量於 978–988 區間換手'],[225,986,1.5,'12:45 尾盤買盤支撐維持在月線之上'],[265,981,2.1,'13:25 進入最後 5 分鐘集合競價'],[270,982,3.4,'13:30 收 982 (-1.31%) 守穩月線 980 完成強勢換手']] },
+      bull: { kf: [[0,1005,4.8,'09:00 隨買盤氣勢直接開上 1,005 千元關卡之上'],[24,1025,4.3,'09:24 若借券大回補＋同業續強放量衝過前高 1,010'],[75,1015,2.7,'10:15 回踩 1,005–1,010 不破確認站穩千關'],[150,1028,1.9,'11:30 沿 VWAP 溫和墊高鎖定強勢'],[230,1035,1.8,'12:50 挑戰 1,035 區間上緣'],[265,1029,2.4,'13:25 集合競價'],[270,1030,3.9,'13:30 大漲收 1,030 (+3.52%) 站穩千元']] },
+      bear: { kf: [[0,998,4.6,'09:00 開高微摸平盤附近隨即遭投信與當沖賣壓摜破'],[22,976,4.1,'09:22 跌破月線 20MA(979.9) 觸發急漲隔日停利潮'],[58,956,3.2,'09:58 隨同業開高翻黑擴大回吐'],[120,962,1.9,'11:00 弱勢反抽受制下彎 VWAP'],[185,944,1.6,'12:05 下探 5MA(937.6)–945 支撐區'],[240,946,1.5,'13:00 低檔量縮橫盤整理'],[265,941,2.1,'13:25 集合競價'],[270,942,3.3,'13:30 重挫吐回收 942 (-5.33%) 回防 5MA']] }
     };
     function fmtMin(m) { return String(Math.floor((540+m)/60)).padStart(2,'0')+':'+String((540+m)%60).padStart(2,'0'); }
     function buildIntraday(k) {
@@ -770,8 +782,8 @@
     function isLight() { return document.documentElement.classList.contains('light'); }
     function twColors() {
       return isLight()
-        ? {up:'#dc2626',upStroke:'#991b1b',down:'#059669',downStroke:'#065f46',ma5:'#2563eb',ma10:'#d97706',ma20:'#9333ea',sim:'#2563eb'}
-        : {up:'#ef4444',upStroke:'#fca5a5',down:'#10b981',downStroke:'#6ee7b7',ma5:'#3b82f6',ma10:'#f59e0b',ma20:'#a855f7',sim:'#3b82f6'};
+        ? {up:'#dc2626',upStroke:'#991b1b',down:'#059669',downStroke:'#065f46',ma5:'#2563eb',ma10:'#d97706',ma20:'#059669',sim:'#2563eb'}
+        : {up:'#ef4444',upStroke:'#fca5a5',down:'#10b981',downStroke:'#6ee7b7',ma5:'#3b82f6',ma10:'#f59e0b',ma20:'#10b981',sim:'#3b82f6'};
     }
     function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888'; }
     function setupHiDPI(canvas, logicalH) {
@@ -787,9 +799,9 @@
     }
     function runCalc() {
       const maxLoss=Math.max(1000,parseFloat(document.getElementById('c-maxloss').value)||15000);
-      const entry=Math.max(1,parseFloat(document.getElementById('c-entry').value)||922);
-      const stop=Math.max(1,parseFloat(document.getElementById('c-stop').value)||905);
-      const target=Math.max(1,parseFloat(document.getElementById('c-target').value)||954);
+      const entry=Math.max(1,parseFloat(document.getElementById('c-entry').value)||978);
+      const stop=Math.max(1,parseFloat(document.getElementById('c-stop').value)||958);
+      const target=Math.max(1,parseFloat(document.getElementById('c-target').value)||1020);
       const disc=Math.max(0.05,Math.min(1,parseFloat(document.getElementById('c-disc').value)||0.28));
       const side=document.getElementById('c-side').value;
       const taxRate=calcMode==='daytrade'?0.0015:0.003, feeRate=0.001425*disc;
@@ -813,7 +825,7 @@
       const rCanvas=document.getElementById('radar-canvas'); if(!rCanvas||!rCanvas.offsetParent) return;
       const {ctx,w,h}=setupHiDPI(rCanvas,215); ctx.clearRect(0,0,w,h);
       const cx=w/2,cy=h/2+4,R=Math.min(w,h)*0.34,cMuted=cssVar('--muted-foreground'),cBorder=cssVar('--border'),tc=twColors();
-      const fs=[{l:'F7地緣(42)',v:42},{l:'F1事件(62)',v:62},{l:'F3夜盤(58)',v:58},{l:'F2法人(50)',v:50},{l:'F4技術(56)',v:56},{l:'F5當沖(32)',v:32},{l:'F6大戶(86)',v:86}];
+      const fs=[{l:'F7地緣(40)',v:40},{l:'F1事件(64)',v:64},{l:'F3夜盤(58)',v:58},{l:'F2投信(44)',v:44},{l:'F4月線(62)',v:62},{l:'F5當沖(45)',v:45},{l:'F6大戶(86)',v:86}];
       const N=fs.length;
       [25,50,75,100].forEach(lv=>{ctx.strokeStyle=lv===50?cMuted:cBorder;ctx.setLineDash(lv===50?[4,3]:[]);ctx.beginPath();for(let i=0;i<N;i++){const a=-Math.PI/2+i*2*Math.PI/N,r=lv/100*R;if(i===0)ctx.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a));else ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));}ctx.closePath();ctx.stroke();ctx.setLineDash([]);});
       ctx.font='bold 10px sans-serif';
@@ -830,7 +842,7 @@
         [{lo:40,hi:50,c:'rgba(239,68,68,0.28)',l:'50x'},{lo:30,hi:40,c:'rgba(245,158,11,0.25)',l:'40x'},{lo:20,hi:30,c:'rgba(59,130,246,0.22)',l:'30x'},{lo:15,hi:20,c:'rgba(16,185,129,0.28)',l:'20x'}].forEach(b=>{const yt=yOf(b.hi*eps),yb=yOf(b.lo*eps);ctx.fillStyle=b.c;ctx.fillRect(padL,yt,plotW,yb-yt);ctx.fillStyle=cssVar('--muted-foreground');ctx.font='11px monospace';ctx.textAlign='left';ctx.fillText(b.l,w-padR+4,yt+4);});
         [800,1400,2000].forEach(p=>{ctx.fillStyle=cssVar('--muted-foreground');ctx.textAlign='right';ctx.fillText(p.toString(),padL-5,yOf(p)+4);});
         const cFg=cssVar('--foreground'); ctx.strokeStyle=cFg;ctx.lineWidth=2.5;ctx.beginPath();YTD_MONTHS.forEach((m,i)=>{if(i===0)ctx.moveTo(xOf(i),yOf(m.p));else ctx.lineTo(xOf(i),yOf(m.p));});ctx.stroke();
-        YTD_MONTHS.forEach((m,i)=>{ctx.fillStyle=i===11?'#10b981':cFg;ctx.beginPath();ctx.arc(xOf(i),yOf(m.p),i===11?4.5:2.8,0,Math.PI*2);ctx.fill();if(i%2===0||i===11){ctx.fillStyle=cssVar('--muted-foreground');ctx.textAlign='center';ctx.font='11px sans-serif';ctx.fillText(m.m,xOf(i),h-5);}});
+        YTD_MONTHS.forEach((m,i)=>{ctx.fillStyle=i===11?'#3b82f6':cFg;ctx.beginPath();ctx.arc(xOf(i),yOf(m.p),i===11?4.5:2.8,0,Math.PI*2);ctx.fill();if(i%2===0||i===11){ctx.fillStyle=cssVar('--muted-foreground');ctx.textAlign='center';ctx.font='11px sans-serif';ctx.fillText(m.m,xOf(i),h-5);}});
       }
       const rvCanvas=document.getElementById('rev-price-canvas');
       if(rvCanvas&&rvCanvas.offsetParent){
@@ -856,7 +868,7 @@
       [750,850,950,1050,1150,1250].forEach(p=>{const y=yOf(p);ctx.strokeStyle=cBorder;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+plotW,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=cMuted;ctx.textAlign='right';ctx.fillText(p.toString(),padL-6,y+4);});
       if(showVP){
         const vpX=padL+plotW+6, vpMaxW=padR-12, maxV=Math.max(...VP_BINS.map(b=>b.vol));
-        VP_BINS.forEach(b=>{const yt=yOf(b.hi),yb=yOf(b.lo),bw=(b.vol/maxV)*vpMaxW,isPOC=b.vol===maxV;ctx.fillStyle=isPOC?'#f59e0b':(b.mid>924?'rgba(168,85,247,0.48)':'rgba(59,130,246,0.48)');ctx.fillRect(vpX,yt+1,bw,Math.max(2,yb-yt-2));if(isPOC){ctx.fillStyle='#f59e0b';ctx.font='bold 10px monospace';ctx.textAlign='left';ctx.fillText('POC '+b.lo+'-'+b.hi,vpX+2,yt-2);}});
+        VP_BINS.forEach(b=>{const yt=yOf(b.hi),yb=yOf(b.lo),bw=(b.vol/maxV)*vpMaxW,isPOC=b.vol===maxV;ctx.fillStyle=isPOC?'#f59e0b':(b.mid>995?'rgba(168,85,247,0.48)':'rgba(59,130,246,0.48)');ctx.fillRect(vpX,yt+1,bw,Math.max(2,yb-yt-2));if(isPOC){ctx.fillStyle='#f59e0b';ctx.font='bold 10px monospace';ctx.textAlign='left';ctx.fillText('POC '+b.lo+'-'+b.hi,vpX+2,yt-2);}});
       }
       const cw=Math.max(8,Math.min(18,stepX*0.6));
       DAILY.forEach((r,i)=>{
@@ -888,7 +900,7 @@
         subLeg.innerHTML=activeSub==='kd'?`<span style="color:#3b82f6;">━━K9</span> <span style="color:#a855f7;">━━D9</span>`:`<span style="color:#f59e0b;">━━RSI6</span>`;
         const sy=v=>sPadT+((100-v)/100)*sPlotH; [20,50,80].forEach(lv=>{const y=sy(lv);sctx.strokeStyle=cBorder;sctx.setLineDash([3,3]);sctx.beginPath();sctx.moveTo(padL,y);sctx.lineTo(padL+plotW,y);sctx.stroke();sctx.setLineDash([]);sctx.fillStyle=cMuted;sctx.textAlign='right';sctx.fillText(lv.toString(),padL-5,y+4);});
         const ps=(k,c)=>{sctx.strokeStyle=c;sctx.lineWidth=2;sctx.beginPath();DAILY.forEach((r,i)=>{if(i===0)sctx.moveTo(xOf(i),sy(r[k]));else sctx.lineTo(xOf(i),sy(r[k]));});sctx.stroke();};
-        if(activeSub==='kd'){ps('k',tc.ma5);ps('d9',tc.ma20);}else ps('rsi',tc.ma10);
+        if(activeSub==='kd'){ps('k',tc.ma5);ps('d9','#a855f7');}else ps('rsi',tc.ma10);
       } else {
         subLeg.innerHTML=`MACD OSC：紅多／綠空`; const sy=v=>sPadT+((16-v)/42)*sPlotH, y0=sy(0); sctx.strokeStyle=cBorder;sctx.beginPath();sctx.moveTo(padL,y0);sctx.lineTo(padL+plotW,y0);sctx.stroke();
         DAILY.forEach((r,i)=>{const yv=sy(r.osc);sctx.fillStyle=r.osc>=0?tc.up:tc.down;sctx.fillRect(xOf(i)-cw/2,Math.min(y0,yv),cw,Math.max(2,Math.abs(yv-y0)));});
@@ -932,9 +944,9 @@
       if(!pCanvas||!pCanvas.offsetParent) return;
       const series=INTRADAY_CACHE[activeScen], tc=twColors(), cFg=cssVar('--foreground'), cMuted=cssVar('--muted-foreground'), cBorder=cssVar('--border');
       const padL=54,padR=18,padT=14,padB=22, p1=setupHiDPI(pCanvas,225), ctx=p1.ctx; ctx.clearRect(0,0,p1.w,p1.h);
-      const plotW=p1.w-padL-padR, plotH=p1.h-padT-padB, xOf=m=>padL+(m/270)*plotW, yOf=p=>padT+((975-p)/95)*plotH, yPrev=yOf(PREV_CLOSE);
+      const plotW=p1.w-padL-padR, plotH=p1.h-padT-padB, xOf=m=>padL+(m/270)*plotW, yOf=p=>padT+((1045-p)/115)*plotH, yPrev=yOf(PREV_CLOSE);
       ctx.font='11px monospace';
-      [890,916.3,924,940.6,960].forEach(lv=>{const y=yOf(lv);ctx.strokeStyle=lv===924?cMuted:lv===940.6?tc.ma20:cBorder;ctx.lineWidth=lv===924||lv===940.6?1.4:1;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(p1.w-padR,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=lv===940.6?tc.ma20:cMuted;ctx.textAlign='right';ctx.fillText(lv===924?'平924':lv===940.6?'5MA':lv===916.3?'10MA':lv.toString(),padL-5,y+4);});
+      [937.6,960,979.9,995,1020].forEach(lv=>{const y=yOf(lv);ctx.strokeStyle=lv===995?cMuted:lv===979.9?tc.down:cBorder;ctx.lineWidth=lv===995||lv===979.9?1.4:1;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(p1.w-padR,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=lv===979.9?tc.down:cMuted;ctx.textAlign='right';ctx.fillText(lv===995?'平995':lv===979.9?'月線':lv===937.6?'5MA':lv.toString(),padL-5,y+4);});
       ctx.save();ctx.beginPath();ctx.rect(padL,padT,plotW,yPrev-padT);ctx.clip();ctx.fillStyle=tc.up+'26';ctx.beginPath();ctx.moveTo(xOf(0),yPrev);series.forEach(pt=>ctx.lineTo(xOf(pt.m),yOf(pt.price)));ctx.lineTo(xOf(270),yPrev);ctx.closePath();ctx.fill();ctx.restore();
       ctx.save();ctx.beginPath();ctx.rect(padL,yPrev,plotW,padT+plotH-yPrev);ctx.clip();ctx.fillStyle=tc.down+'26';ctx.beginPath();ctx.moveTo(xOf(0),yPrev);series.forEach(pt=>ctx.lineTo(xOf(pt.m),yOf(pt.price)));ctx.lineTo(xOf(270),yPrev);ctx.closePath();ctx.fill();ctx.restore();
       ctx.strokeStyle=tc.ma10;ctx.lineWidth=1.8;ctx.beginPath();series.forEach((pt,i)=>{if(i===0)ctx.moveTo(xOf(pt.m),yOf(pt.vwap));else ctx.lineTo(xOf(pt.m),yOf(pt.vwap));});ctx.stroke();
@@ -954,10 +966,10 @@
       const canvas=document.getElementById('weekly-canvas'); if(!canvas||!canvas.offsetParent) return;
       const {ctx,w,h}=setupHiDPI(canvas,185); ctx.clearRect(0,0,w,h);
       const tc=twColors(),cMuted=cssVar('--muted-foreground'),cBorder=cssVar('--border');
-      const pts=[{lbl:'12/24(實)',p:893,lo:862,hi:909,real:true},{lbl:'12/28(實)',p:924,lo:852,hi:932,real:true},{lbl:'12/29(定案)',p:932,lo:888,hi:958},{lbl:'12/30(三)',p:942,lo:915,hi:965},{lbl:'12/31(封關)',p:948,lo:920,hi:972},{lbl:'01/04(紅盤)',p:968,lo:935,hi:1000}];
-      const padL=52,padR=20,padT=16,padB=26,plotW=w-padL-padR,plotH=h-padT-padB,xOf=i=>padL+(i/5)*plotW,yOf=p=>padT+((1020-p)/175)*plotH;
-      ctx.font='11px monospace'; [860,900,940.6,983].forEach(lv=>{const y=yOf(lv);ctx.strokeStyle=lv===940.6?tc.ma10:lv===983?tc.down:cBorder;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(w-padR,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=lv===940.6?tc.ma10:lv===983?tc.down:cMuted;ctx.textAlign='right';ctx.fillText(lv===940.6?'5MA':lv===983?'月線':lv.toString(),padL-5,y+4);});
-      ctx.fillStyle=tc.sim+'26';ctx.beginPath();pts.forEach((pt,i)=>{if(i===0)ctx.moveTo(xOf(i),yOf(pt.hi));else ctx.lineTo(xOf(i),yOf(pt.hi));});for(let i=5;i>=0;i--)ctx.lineTo(xOf(i),yOf(pts[i].lo));ctx.closePath();ctx.fill();
+      const pts=[{lbl:'12/28(實)',p:924,lo:852,hi:932,real:true},{lbl:'12/29(實)',p:995,lo:929,hi:1010,real:true},{lbl:'12/30(初版)',p:982,lo:950,hi:1035},{lbl:'12/31(封關)',p:998,lo:968,hi:1035},{lbl:'01/04(紅盤)',p:1025,lo:980,hi:1070}];
+      const padL=52,padR=20,padT=16,padB=26,plotW=w-padL-padR,plotH=h-padT-padB,xOf=i=>padL+(i/4)*plotW,yOf=p=>padT+((1090-p)/250)*plotH;
+      ctx.font='11px monospace'; [880,937.6,979.9,1020,1060].forEach(lv=>{const y=yOf(lv);ctx.strokeStyle=lv===937.6?tc.ma10:lv===979.9?tc.down:cBorder;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(w-padR,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=lv===937.6?tc.ma10:lv===979.9?tc.down:cMuted;ctx.textAlign='right';ctx.fillText(lv===937.6?'5MA':lv===979.9?'月線':lv.toString(),padL-5,y+4);});
+      ctx.fillStyle=tc.sim+'26';ctx.beginPath();pts.forEach((pt,i)=>{if(i===0)ctx.moveTo(xOf(i),yOf(pt.hi));else ctx.lineTo(xOf(i),yOf(pt.hi));});for(let i=4;i>=0;i--)ctx.lineTo(xOf(i),yOf(pts[i].lo));ctx.closePath();ctx.fill();
       ctx.strokeStyle=tc.up;ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(xOf(0),yOf(pts[0].p));ctx.lineTo(xOf(1),yOf(pts[1].p));ctx.stroke();
       ctx.strokeStyle=tc.sim;ctx.lineWidth=2.5;ctx.setLineDash([7,4]);ctx.beginPath();pts.slice(1).forEach((pt,i)=>{if(i===0)ctx.moveTo(xOf(1),yOf(pt.p));else ctx.lineTo(xOf(i+1),yOf(pt.p));});ctx.stroke();ctx.setLineDash([]);
       pts.forEach((pt,i)=>{const x=xOf(i),y=yOf(pt.p);ctx.fillStyle=pt.real?tc.up:tc.sim;ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();ctx.fillStyle=pt.real?tc.up:cssVar('--foreground');ctx.textAlign='center';ctx.font='bold 11px monospace';ctx.fillText(pt.p.toString(),x,y-8);ctx.fillStyle=cMuted;ctx.font='11px sans-serif';ctx.fillText(pt.lbl,x,h-5);});
@@ -990,8 +1002,8 @@
     }
     function renderBtMeta() {
       const kpis=document.getElementById('bt-kpis');
-      if(btMode==='ytd'){document.getElementById('bt-chart-title').textContent='2026 全年（01月–12月）月度回測';document.getElementById('bt-table-title').textContent='2026 全年 12 個月明細（v1.3）';kpis.innerHTML=`<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">全年方向命中</div><div class="text-xl font-bold font-mono" style="color:#ef4444;">100%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">全年月 MAE</div><div class="text-xl font-bold font-mono" style="color:#3b82f6;">7.40%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">全年月 RMSE</div><div class="text-xl font-bold font-mono">9.24%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">PE 估值壓縮</div><div class="text-xl font-bold font-mono">50.8x→18.9x</div></div>`;document.getElementById('bt-table-head').innerHTML=`<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5 pr-2 text-left">月份</th><th class="py-1.5 px-1.5">實際</th><th class="py-1.5 px-1.5">v1.3</th><th class="py-1.5 px-1.5">v1.2點</th><th class="py-1.5 px-1.5">實際%</th><th class="py-1.5 px-1.5">模擬%</th><th class="py-1.5 px-1.5">誤差</th><th class="py-1.5 pl-2 text-left">轉折</th></tr>`;document.getElementById('bt-table-body').innerHTML=[...BT_YTD].reverse().map(r=>`<tr><td class="py-1.5 pr-2 text-left font-sans font-bold">${r.d}</td><td class="py-1.5 px-1.5 font-bold">${r.act}</td><td class="py-1.5 px-1.5 font-bold" style="color:#3b82f6;">${r.sim.toFixed(1)}</td><td class="py-1.5 px-1.5 text-[var(--muted-foreground)]">${r.prevDot.toFixed(1)}</td><td class="py-1.5 px-1.5" style="color:${r.actRet>=0?'#ef4444':'#10b981'}">${r.actRet>0?'+':''}${r.actRet.toFixed(2)}%</td><td class="py-1.5 px-1.5" style="color:${r.simRet>=0?'#ef4444':'#10b981'}">${r.simRet>0?'+':''}${r.simRet.toFixed(2)}%</td><td class="py-1.5 px-1.5">${r.err>0?'+':''}${r.err.toFixed(2)}%</td><td class="py-1.5 pl-2 text-left font-sans text-[var(--muted-foreground)]">${r.note}</td></tr>`).join('');}
-      else{document.getElementById('bt-chart-title').textContent='2026年12月 18 日逐日回測（含 12/28 實戰）';document.getElementById('bt-table-title').textContent='2026年12月 18 日明細（v1.2+Δ）';kpis.innerHTML=`<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">12月逐日 MAE</div><div class="text-xl font-bold font-mono" style="color:#3b82f6;">3.12%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">12月逐日 RMSE</div><div class="text-xl font-bold font-mono" style="color:#3b82f6;">3.90%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">方向命中率</div><div class="text-xl font-bold font-mono" style="color:#ef4444;">83.3% (15/18)</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">12/28 實戰誤差</div><div class="text-xl font-bold font-mono" style="color:#ef4444;">-1.62% ✅</div></div>`;document.getElementById('bt-table-head').innerHTML=`<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5 pr-2 text-left">日期</th><th class="py-1.5 px-1.5">實際</th><th class="py-1.5 px-1.5">v1.2+Δ</th><th class="py-1.5 px-1.5">上一版點</th><th class="py-1.5 px-1.5">實際%</th><th class="py-1.5 px-1.5">模擬%</th><th class="py-1.5 px-1.5">誤差</th><th class="py-1.5 pl-1.5 text-center">命中</th></tr>`;document.getElementById('bt-table-body').innerHTML=[...BT_DEC].reverse().map(r=>`<tr><td class="py-1.5 pr-2 text-left font-sans font-bold">${r.d}</td><td class="py-1.5 px-1.5 font-bold">${r.act}</td><td class="py-1.5 px-1.5 font-bold" style="color:#3b82f6;">${r.sim.toFixed(1)}</td><td class="py-1.5 px-1.5 text-[var(--muted-foreground)]">${r.prevDot.toFixed(1)}</td><td class="py-1.5 px-1.5" style="color:${r.actRet>=0?'#ef4444':'#10b981'}">${r.actRet>0?'+':''}${r.actRet.toFixed(2)}%</td><td class="py-1.5 px-1.5" style="color:${r.simRet>=0?'#ef4444':'#10b981'}">${r.simRet>0?'+':''}${r.simRet.toFixed(2)}%</td><td class="py-1.5 px-1.5">${r.err>0?'+':''}${r.err.toFixed(2)}%</td><td class="py-1.5 pl-1.5 text-center">${r.dh?'✅':'❌'}${r.ah?'✅':'—'}</td></tr>`).join('');}
+      if(btMode==='ytd'){document.getElementById('bt-chart-title').textContent='2026 全年（01月–12月）月度回測';document.getElementById('bt-table-title').textContent='2026 全年 12 個月明細（v1.3）';kpis.innerHTML=`<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">全年方向命中</div><div class="text-xl font-bold font-mono" style="color:#ef4444;">100%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">全年月 MAE</div><div class="text-xl font-bold font-mono" style="color:#3b82f6;">7.98%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">全年月 RMSE</div><div class="text-xl font-bold font-mono">9.56%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">PE 估值修復</div><div class="text-xl font-bold font-mono">50.8x→20.3x</div></div>`;document.getElementById('bt-table-head').innerHTML=`<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5 pr-2 text-left">月份</th><th class="py-1.5 px-1.5">實際</th><th class="py-1.5 px-1.5">v1.3</th><th class="py-1.5 px-1.5">v1.2點</th><th class="py-1.5 px-1.5">實際%</th><th class="py-1.5 px-1.5">模擬%</th><th class="py-1.5 px-1.5">誤差</th><th class="py-1.5 pl-2 text-left">轉折</th></tr>`;document.getElementById('bt-table-body').innerHTML=[...BT_YTD].reverse().map(r=>`<tr><td class="py-1.5 pr-2 text-left font-sans font-bold">${r.d}</td><td class="py-1.5 px-1.5 font-bold">${r.act}</td><td class="py-1.5 px-1.5 font-bold" style="color:#3b82f6;">${r.sim.toFixed(1)}</td><td class="py-1.5 px-1.5 text-[var(--muted-foreground)]">${r.prevDot.toFixed(1)}</td><td class="py-1.5 px-1.5" style="color:${r.actRet>=0?'#ef4444':'#10b981'}">${r.actRet>0?'+':''}${r.actRet.toFixed(2)}%</td><td class="py-1.5 px-1.5" style="color:${r.simRet>=0?'#ef4444':'#10b981'}">${r.simRet>0?'+':''}${r.simRet.toFixed(2)}%</td><td class="py-1.5 px-1.5">${r.err>0?'+':''}${r.err.toFixed(2)}%</td><td class="py-1.5 pl-2 text-left font-sans text-[var(--muted-foreground)]">${r.note}</td></tr>`).join('');}
+      else{document.getElementById('bt-chart-title').textContent='2026年12月 19 日逐日回測（含 12/29 實戰 995）';document.getElementById('bt-table-title').textContent='2026年12月 19 日明細（v1.3）';kpis.innerHTML=`<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">12月逐日 MAE</div><div class="text-xl font-bold font-mono" style="color:#3b82f6;">3.29%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">12月逐日 RMSE</div><div class="text-xl font-bold font-mono" style="color:#3b82f6;">4.06%</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">方向命中率</div><div class="text-xl font-bold font-mono" style="color:#ef4444;">84.2% (16/19)</div></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3"><div class="text-[var(--muted-foreground)]">12/29 雙命中</div><div class="text-xl font-bold font-mono" style="color:#f59e0b;">方向/震幅✅ (-6.33%)</div></div>`;document.getElementById('bt-table-head').innerHTML=`<tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans"><th class="py-1.5 pr-2 text-left">日期</th><th class="py-1.5 px-1.5">實際</th><th class="py-1.5 px-1.5">當版預測</th><th class="py-1.5 px-1.5">前版點</th><th class="py-1.5 px-1.5">實際%</th><th class="py-1.5 px-1.5">模擬%</th><th class="py-1.5 px-1.5">誤差</th><th class="py-1.5 pl-1.5 text-center">命中</th></tr>`;document.getElementById('bt-table-body').innerHTML=[...BT_DEC].reverse().map(r=>`<tr><td class="py-1.5 pr-2 text-left font-sans font-bold">${r.d}</td><td class="py-1.5 px-1.5 font-bold">${r.act}</td><td class="py-1.5 px-1.5 font-bold" style="color:#3b82f6;">${r.sim.toFixed(1)}</td><td class="py-1.5 px-1.5 text-[var(--muted-foreground)]">${r.prevDot.toFixed(1)}</td><td class="py-1.5 px-1.5" style="color:${r.actRet>=0?'#ef4444':'#10b981'}">${r.actRet>0?'+':''}${r.actRet.toFixed(2)}%</td><td class="py-1.5 px-1.5" style="color:${r.simRet>=0?'#ef4444':'#10b981'}">${r.simRet>0?'+':''}${r.simRet.toFixed(2)}%</td><td class="py-1.5 px-1.5">${r.err>0?'+':''}${r.err.toFixed(2)}%</td><td class="py-1.5 pl-1.5 text-center">${r.dh?'✅':'❌'}${r.ah?'✅':'—'}</td></tr>`).join('');}
     }
     function drawBacktestCharts() {
       const cCanvas=document.getElementById('bt-close-canvas'), bCanvas=document.getElementById('bt-bar-canvas'); if(!cCanvas||!cCanvas.offsetParent) return;
@@ -1007,7 +1019,7 @@
       const minR=btMode==='ytd'?-36:-11.5, maxR=btMode==='ytd'?46:11.5, byOf=v=>14+((maxR-v)/(maxR-minR))*142, y0=byOf(0), barW=Math.max(6,Math.min(16,stepX*0.34));
       bctx.font='11px monospace'; (btMode==='ytd'?[-30,-15,0,15,30]:[-10,-5,0,5,10]).forEach(lv=>{const y=byOf(lv);bctx.strokeStyle=lv===0?cFg:cBorder;bctx.setLineDash(lv===0?[]:[3,3]);bctx.beginPath();bctx.moveTo(padL,y);bctx.lineTo(c2.w-padR,y);bctx.stroke();bctx.setLineDash([]);bctx.fillStyle=cMuted;bctx.textAlign='right';bctx.fillText((lv>0?'+':'')+lv+'%',padL-5,y+4);});
       arr.forEach((r,i)=>{const cx=xOf(i);bctx.fillStyle=r.actRet>=0?tc.up:tc.down;bctx.fillRect(cx-barW-1,Math.min(y0,byOf(r.actRet)),barW,Math.max(2,Math.abs(byOf(r.actRet)-y0)));bctx.fillStyle=tc.sim;bctx.fillRect(cx+1,Math.min(y0,byOf(r.simRet)),barW,Math.max(2,Math.abs(byOf(r.simRet)-y0)));if(btMode==='ytd'||i%2===0||i===arr.length-1){bctx.fillStyle=cMuted;bctx.textAlign='center';bctx.fillText(r.d,cx,c2.h-5);}});
-      const r=arr[btHoverIdx]; document.getElementById('bt-readout').innerHTML=`<span class="font-bold">${r.d}</span><span>實際：<strong>${r.act} (${r.actRet>0?'+':''}${r.actRet.toFixed(2)}%)</strong></span><span>模擬：<strong style="color:${tc.sim}">${r.sim.toFixed(1)} (${r.simRet>0?'+':''}${r.simRet.toFixed(2)}%)</strong></span><span>誤差：<strong>${r.err>0?'+':''}${r.err.toFixed(2)}%</strong></span><span class="text-[var(--muted-foreground)]">上一版點：${r.prevDot.toFixed(1)}</span>`;
+      const r=arr[btHoverIdx]; document.getElementById('bt-readout').innerHTML=`<span class="font-bold">${r.d}</span><span>實際：<strong>${r.act} (${r.actRet>0?'+':''}${r.actRet.toFixed(2)}%)</strong></span><span>模擬：<strong style="color:${tc.sim}">${r.sim.toFixed(1)} (${r.simRet>0?'+':''}${r.simRet.toFixed(2)}%)</strong></span><span>誤差：<strong>${r.err>0?'+':''}${r.err.toFixed(2)}%</strong></span><span class="text-[var(--muted-foreground)]">前版點：${r.prevDot.toFixed(1)}</span>`;
     }
 
     document.getElementById('weekly-cards').innerHTML=WEEKLY.map(w=>{const col=w.close===null?'var(--muted-foreground)':w.ret>=0?'#ef4444':'#10b981';return `<div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5"><div class="flex items-center justify-between"><span class="font-bold">${w.d}</span><span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] font-semibold">${w.tag}</span></div><div class="flex justify-between font-mono"><span class="font-bold" style="color:${col};">${w.close===null?'休市':w.close+' 元'}</span><span class="font-bold" style="color:${col};">${w.close===null?'—':(w.ret>0?'+':'')+w.ret.toFixed(2)+'%'}</span></div><ul class="list-disc pl-4 space-y-0.5 text-[var(--muted-foreground)]">${w.reasons.map(rs=>`<li>${rs}</li>`).join('')}</ul><div class="pt-1 border-t border-[var(--border)]"><strong>操作：</strong>${w.action}</div></div>`;}).join('');
